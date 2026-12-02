@@ -1,20 +1,24 @@
 <html lang="en" style="--safe-area-inset-top: 0px; --safe-area-scroll-padding-top: 138px;"><head><!-- === FINAL 3 UPDATES - CASHFREE + COLOR + LANGUAGE === -->
 <style>
-html,body,main,header,footer,section,article,div,nav{background:#FFF8E7!important;background-color:#FFF8E7!important}
-h1,h2,h3,h4,h5,h6,p,span,a,li,div,strong,b{color:#800020!important}
-.card,.story,article,section{background:#FFF8E7!important;border:1px solid rgba(128,0,32,0.15)!important}
+html,body,header,footer,main,section,article,div,nav,aside,h1,h2,h3,h4,h5,h6,p,span,a,li,ul,ol,strong,b,em,i,button{ background:#FFF8E7 !important; background-color:#FFF8E7 !important; color:#800020 !important; border-color:rgba(128,0,32,0.15) !important; }
+img,svg,video{ background:transparent !important; }
+[style*="brown"],[style*="#8B"],[style*="#A52"],[style*="#7955"],[style*="#654"],[style*="rgb(139"],[style*="rgb(121"]{ background:#FFF8E7 !important; color:#800020 !important; }
 </style>
 
-<div style="position:fixed; top:10px; right:10px; z-index:9999; display:flex; gap:8px; align-items:center; background:#FFF8E7; padding:6px 10px; border-radius:20px; border:1px solid #800020;">
-  <button onclick="setLang('hi')" style="background:#800020; color:#FFF8E7; border:none; padding:6px 12px; border-radius:15px; font-weight:bold;">हिंदी</button>
-  <button onclick="setLang('en')" style="background:#FFF8E7; color:#800020; border:1px solid #800020; padding:6px 12px; border-radius:15px;">English</button>
-  <div id="google_translate_element"></div>
+<div style="position:fixed; top:10px; right:10px; z-index:9999; display:flex; gap:8px; background:#FFF8E7; padding:6px 10px; border-radius:20px; border:1px solid #800020;">
+<button onclick="setLang('hi')" style="background:#800020; color:#FFF8E7; border:none; padding:6px 12px; border-radius:15px;">हिंदी</button>
+<button onclick="setLang('en')" style="background:#FFF8E7; color:#800020; border:1px solid #800020; padding:6px 12px; border-radius:15px;">English</button>
 </div>
+<div id="google_translate_element" style="display:none;"></div>
+<script>
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi,ur',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
+function setLang(lang){var val=lang==='hi'?'/en/hi':'/en/en';document.cookie='googtrans='+val+'; path=/';window.location.hash='#googtrans'+val;location.reload();}
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 
 <div style="text-align:center; margin:40px 0;">
   <a href="PASTE_YOUR_CASHFREE_LINK_HERE" target="_blank" style="display:inline-block; background:#800020; color:#FFF8E7 !important; padding:14px 28px; border-radius:25px; text-decoration:none; font-weight:bold;">
-    Support Mushwara ❤️ - Your Choice
-  </a>
+    Support Mushwara your choice 
 </div>
 
 <script>
