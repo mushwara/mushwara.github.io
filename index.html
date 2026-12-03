@@ -1,21 +1,27 @@
 <html lang="en" style="--safe-area-inset-top: 0px; --safe-area-scroll-padding-top: 138px;"><head><!-- === FINAL 3 UPDATES - CASHFREE + COLOR + LANGUAGE === -->
 <style>
-html,body{background:#FFF8E7!important}
-h1,h2,h3,h4,h5,h6{color:#800020!important}
-p,span,a,li,div{color:#800020!important}
-.card,.story,article,section{background:#FFF8E7!important;border-color:rgba(128,0,32,0.15)!important}
+html,body{background:#FFF8E7!important;margin:0}
+header,.dark-section,.galti-box{background:#800020!important;color:#FFF8E7!important}
+header *,.dark-section *,.galti-box *{color:#FFF8E7!important}
+.card,.light-card{background:#FFF8E7!important;color:#800020!important;border:1px solid rgba(128,0,32,0.15)!important}
+.card *{color:#800020!important}
 input,textarea{background:white!important;color:#800020!important}
-.thanks-btn,.submit-btn{color:#FFF8E7!important}
+#google_translate_element{display:none!important}
 </style>
 
-<div style="position:fixed;top:10px;right:10px;z-index:99;background:#FFF8E7;padding:6px 10px;border-radius:20px;border:1px solid #800020;"><div id="google_translate_element"></div></div>
-
-<div style="text-align:center;margin:20px 0;">
-<a href="PASTE_YOUR_CASHFREE_LINK_HERE" target="_blank" style="display:inline-block;background:#800020;color:#FFF8E7!important;padding:12px 24px;border-radius:25px;text-decoration:none;font-weight:bold;">Support Mushwara ❤️ - Your Choice</a>
+<!-- Simple Language Toggle - No Google dropdown -->
+<div style="position:fixed;top:12px;left:12px;z-index:99;display:flex;gap:6px;background:#FFF8E7;padding:5px;border-radius:20px;border:1px solid #800020;">
+<button onclick="setLang('hi')" style="background:#800020;color:#FFF8E7;border:none;padding:6px 12px;border-radius:15px;font-weight:bold;cursor:pointer;">हिंदी</button>
+<button onclick="setLang('en')" style="background:white;color:#800020;border:1px solid #800020;padding:6px 12px;border-radius:15px;cursor:pointer;">English</button>
 </div>
+<div id="google_translate_element"></div>
+
+<!-- Side Support Button -->
+<a href="PASTE_YOUR_CASHFREE_LINK_HERE" target="_blank" style="position:fixed;right:0;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:right center;background:#800020;color:#FFF8E7!important;padding:12px 20px;border-radius:20px 20px 0 0;text-decoration:none;font-weight:bold;z-index:999;">Support ❤️</a>
 
 <script>
-function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi,ur',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
+function setLang(l){var v=l==='hi'?'/en/hi':'/en/en';document.cookie='googtrans='+v+';path=/';document.cookie='googtrans='+v+';path=/;domain='+location.hostname;location.hash='#googtrans'+v;location.reload();}
 </script>
 <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 <div style="text-align:center; margin:40px 0;">
