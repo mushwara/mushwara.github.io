@@ -1,25 +1,42 @@
 <html lang="en" style="--safe-area-inset-top: 0px; --safe-area-scroll-padding-top: 138px;"><head><!-- === FINAL 3 UPDATES - CASHFREE + COLOR + LANGUAGE === -->
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+document.querySelectorAll('form').forEach(f=>f.setAttribute('novalidate',''));
+document.querySelectorAll('[pattern]').forEach(e=>e.removeAttribute('pattern'));
+});
+HTMLFormElement.prototype.checkValidity=()=>true;
+HTMLInputElement.prototype.checkValidity=()=>true;
+HTMLTextAreaElement.prototype.checkValidity=()=>true;
+</script>
+
 <style>
 body{background:#FFF8E7!important}
 .card,.light-card{background:#FFF8E7!important}
 .card *,.light-card *{color:#800020!important}
 header,.dark-section,.galti-box{background:#800020!important}
 header *,.dark-section *,.galti-box *{color:#FFF8E7!important}
-input,textarea{background:white!important;color:#800020!important}
+input,textarea{background:white!important;color:#800020!important;border:1px solid #800020!important}
+.thanks-btn,.thanks-btn *{background:#800020!important;color:#FFF8E7!important;border:none!important}
+.tab,.bottom-nav,.nav-item{color:#FFF8E7!important}
 #google_translate_element{display:none!important}
 </style>
 
 <div style="position:fixed;top:12px;left:12px;z-index:99;display:flex;gap:6px;background:#FFF8E7;padding:5px;border-radius:20px;border:1px solid #800020;">
-<button onclick="setLang('hi')" style="background:#800020;color:#FFF8E7;border:none;padding:6px 12px;border-radius:15px;">हिंदी</button>
+<button onclick="setLang('hi')" style="background:#800020;color:#FFF8E7;border:none;padding:6px 12px;border-radius:15px;font-weight:bold;">हिंदी</button>
 <button onclick="setLang('en')" style="background:white;color:#800020;border:1px solid #800020;padding:6px 12px;border-radius:15px;">English</button>
 </div>
 <div id="google_translate_element"></div>
 
-<div id="supportPop" style="position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#800020;color:#FFF8E7;padding:14px 28px;border-radius:30px;z-index:999;transition:all 0.3s;">
+<div id="supportPop" style="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#800020;color:#FFF8E7;padding:14px 28px;border-radius:30px;z-index:99;transition:all 0.3s;box-shadow:0 4px 12px rgba(0,0,0,0.3);">
 <a href="PASTE_YOUR_CASHFREE_LINK_HERE" target="_blank" style="color:#FFF8E7!important;text-decoration:none;font-weight:bold;">Support ❤️ - Your Choice</a>
 </div>
 
 <script>
+function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
+function setLang(l){var v=l==='hi'?'/en/hi':'/en/en';document.cookie='googtrans='+v+';path=/';location.hash='#googtrans'+v;location.reload();}
+let lastY=0;window.addEventListener('scroll',()=>{let c=window.scrollY;let b=document.getElementById('supportPop');if(c>lastY&&c>150){b.style.transform='translateX(-50%) translateY(100px)';b.style.opacity='0';}else{b.style.transform='translateX(-50%)';b.style.opacity='1';}lastY=c;});
+</script>
+<script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 function googleTranslateElementInit(){new google.translate.TranslateElement({pageLanguage:'en',includedLanguages:'en,hi',layout:google.translate.TranslateElement.InlineLayout.SIMPLE},'google_translate_element');}
 function setLang(l){var v=l==='hi'?'/en/hi':'/en/en';document.cookie='googtrans='+v+';path=/';location.hash='#googtrans'+v;location.reload();}
 let lastY=0;window.addEventListener('scroll',()=>{let c=window.scrollY;let b=document.getElementById('supportPop');if(c>lastY&&c>150){b.style.transform='translateX(-50%) translateY(100px)';b.style.opacity='0';}else{b.style.transform='translateX(-50%)';b.style.opacity='1';}lastY=c;});
