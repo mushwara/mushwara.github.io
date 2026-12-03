@@ -57,9 +57,10 @@ textarea::placeholder{color:rgba(122,15,40,.4)}
 .submit-btn:hover{background:var(--orange2);transform:translateY(-1px)}
 .thanks-btn{background:var(--maroon);color:var(--card);border:none;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;gap:6px;margin-top:10px;transition:.2s}
 .thanks-btn:hover{background:#600018}
-.support-float{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:9998;transition:.35s cubic-bezier(.34,1.56,.64,1);pointer-events:none}
-.support-float.hide{transform:translate(-50%,150%);opacity:0}
-.support-float a{pointer-events:auto;background:var(--maroon);color:var(--card)!important;padding:12px 22px;border-radius:999px;text-decoration:none;font-weight:800;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.4);border:1px solid rgba(255,247,227,.18)}
+.support-float{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:9999;transition:.4s cubic-bezier(.34,1.56,.64,1);display:flex;justify-content:center;pointer-events:auto}
+.support-float.hide{transform:translate(-50%,180%);opacity:0;pointer-events:none}
+.support-float a{background:var(--maroon);color:var(--card)!important;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 12px 32px rgba(0,0,0,.5);border:1px solid rgba(255,247,227,.25);display:flex;align-items:center;gap:8px;cursor:pointer}
+.support-float a:active{transform:scale(.96)}
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--maroon);padding:12px 20px;border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.45);font-weight:800;font-size:13px;z-index:10000;display:none;max-width:90vw;text-align:center}
 .toast.show{display:block;animation:slideUp .4s ease}
 @keyframes slideUp{from{transform:translate(-50%,20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
@@ -75,20 +76,20 @@ textarea::placeholder{color:rgba(122,15,40,.4)}
 <div class="top-bar"><div></div><div class="lang-pill"><button id="btn-hi" class="inactive" onclick="setLang('hi')">हिंदी</button><button id="btn-en" class="active" onclick="setLang('en')">English</button></div></div>
 
 <div class="container">
-<div class="hero"><h1 id="title">Mushwara</h1><p id="subtitle">Like a Panchayat — anonymous allowed, respect stays</p><div class="badge">🔒 100% Anonymous • No login</div></div>
+<div class="hero"><h1 id="title">Mushwara</h1><p id="subtitle" style="line-height:1.6">Like a Panchayat — anonymous allowed, respect stays</p><div class="badge">🔒 100% Anonymous • No login</div></div>
 
 <div class="rule-card"><div class="rule-icon">🤝</div><div class="rule-text" id="rule-text"><strong>Community rule:</strong> We don’t judge here. Speak truth so others are saved.</div></div>
 
 <!-- 4 TABS INCLUDING POSTING -->
 <div class="tabs">
-  <div class="tab" data-tab="post" id="tab-post">📝 Post</div>
+  <div class="tab active" data-tab="post" id="tab-post">📝 Post</div>
   <div class="tab" data-tab="panchayat" id="tab-panchayat">🏘️ Panchayat</div>
   <div class="tab" data-tab="top" id="tab-top">🔥 Top Saves</div>
-  <div class="tab active" data-tab="mera" id="tab-mera">📊 My Impact</div>
+  <div class="tab" data-tab="mera" id="tab-mera">📊 My Impact</div>
 </div>
 
 <!-- TAB 1: POSTING -->
-<div class="tab-content" id="content-post">
+<div class="tab-content active" id="content-post">
 <form id="mushwaraForm" class="form-card" novalidate="">
 <div class="section-label"><span class="num n1">1</span><span id="l1">WHAT DID I DO?</span></div>
 <textarea id="q1" required="" minlength="3" maxlength="1000" placeholder="Example: Give money to someone for business partnership / Bina Jane bharosa kiya"></textarea>
@@ -143,7 +144,7 @@ textarea::placeholder{color:rgba(122,15,40,.4)}
 </div></div></div>
 
 <!-- TAB 4: MERA IMPACT -->
-<div class="tab-content active" id="content-mera"><div id="feed-mera"><h3 style="color:#E9D9B8;font-size:16px">📊 Mera Impact</h3>
+<div class="tab-content" id="content-mera"><div id="feed-mera"><h3 style="color:#E9D9B8;font-size:16px">📊 Mera Impact</h3>
 <div class="story" style="background:linear-gradient(135deg,#FFF8E7,#FFFBEB);text-align:center">
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
 <div><div style="font-size:26px;font-weight:900;color:var(--maroon)">2</div><div style="font-size:10px;color:var(--muted)">Stories</div></div>
@@ -167,13 +168,28 @@ textarea::placeholder{color:rgba(122,15,40,.4)}
 
 </div>
 
-<div class="support-float hide" id="supportFloat"><a href="PASTE_YOUR_CASHFREE_LINK_HERE" id="support-btn">❤️ Support Mushwara - Your Choice</a></div>
-<div class="toast" id="toast"></div>
+<div class="support-float hide" id="supportFloat"><a href="PASTE_YOUR_CASHFREE_LINK_HERE" id="support-btn" onclick="handleSupport(event)">❤️ Support Mushwara - Your Choice</a></div>
+<div class="toast" id="toast">Kam se kam 3 akshar likho</div>
 
 <script>
 const CONFIG={GOOGLE_SHEET_URL:"",GITHUB_WORKER_URL:"",GITHUB_REPO:"mushwara/mushwara.github.io",CASHFREE_LINK:"PASTE_YOUR_CASHFREE_LINK_HERE"};
+function handleSupport(e){
+  const link = CONFIG.CASHFREE_LINK;
+  const btn = document.getElementById('support-btn');
+  const href = btn.getAttribute('href') || link;
+  if(!href || href.includes('PASTE_YOUR') || href.length < 10){
+    e.preventDefault();
+    showToast('⚠️ Cashfree link add karo - CONFIG me apna link paste karo');
+    return false;
+  }
+  // Valid link - allow navigation in same tab (fixes new tab error)
+  e.preventDefault();
+  window.location.href = href;
+  return false;
+}
+
 const i18n={
-hi:{title:'Mushwara',subtitle:'Panchayat jaisa — anonymous bhi chalega, izzat rahegi',rule:'<strong>Community ka niyam:</strong> Hum yaha judge nahi karte. Jo hua sach bolo, taaki dusra bache.',l1:'MAINE KYA KIYA?',l2:'GALTI KYA THI?',l3:'DUSRE KAISE BACHEN? (AAP YE MAT KARNA)',nuksaan:'KITNA NUKSAAN?',cat:'CATEGORY',btn:'Community me Share Karo',support:'❤️ Support Mushwara - Your Choice',tabs:['📝 Post Karo','🏘️ Panchayat','🔥 Top Bachao','📊 Mera Impact']},
+hi:{title:'Mushwara',subtitle:'Apni galti batao, dusre ka nuksaan roko.<br>Bolo anonymously, bachao sabko.',rule:'<strong>Community ka niyam:</strong> Galti batane se paisa bachta hai, chhupane se nahi. Yahan izzat rahegi, naam nahi.',l1:'MAINE KYA KIYA?',l2:'GALTI KYA THI?',l3:'DUSRE KAISE BACHEN? (AAP YE MAT KARNA)',nuksaan:'KITNA NUKSAAN?',cat:'CATEGORY',btn:'Community me Share Karo',support:'❤️ Support Mushwara - Your Choice',tabs:['📝 Post Karo','🏘️ Panchayat','🔥 Top Bachao','📊 Mera Impact']},
 en:{title:'Mushwara',subtitle:'Like a Panchayat — anonymous allowed, respect stays',rule:'<strong>Community rule:</strong> We don’t judge here. Speak truth so others are saved.',l1:'WHAT DID I DO?',l2:'WHAT WAS THE MISTAKE?',l3:'HOW CAN OTHERS AVOID?',nuksaan:'HOW MUCH LOSS?',cat:'CATEGORY',btn:'Share in Community',support:'❤️ Support Mushwara - Your Choice',tabs:['📝 Post','🏘️ Panchayat','🔥 Top Saves','📊 My Impact']}
 };
 let currentLang='hi',currentTab='post';
@@ -283,10 +299,18 @@ document.querySelectorAll('textarea').forEach(tx=>{
 tx.addEventListener('input',()=>{tx.style.height='auto';tx.style.height=Math.max(70,tx.scrollHeight)+'px';})
 });
 
-// Support button pop on scroll
-let lastScroll=0;const supportFloat=document.getElementById('supportFloat');
-window.addEventListener('scroll',()=>{const curr=window.scrollY;if(curr>300) supportFloat.classList.remove('hide'); else supportFloat.classList.add('hide'); lastScroll=curr;},{passive:true});
-setTimeout(()=>supportFloat.classList.remove('hide'),1200);
+// Support button - always visible after 1 sec, hides only near top
+const supportFloat=document.getElementById('supportFloat');
+function updateSupportBtn(){
+  const curr = window.scrollY;
+  if(curr < 100){
+    supportFloat.classList.add('hide');
+  } else {
+    supportFloat.classList.remove('hide');
+  }
+}
+window.addEventListener('scroll', updateSupportBtn, {passive:true});
+setTimeout(()=>{ supportFloat.classList.remove('hide'); updateSupportBtn(); }, 800);
 
 renderAll();
 </script>
