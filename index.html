@@ -73,103 +73,139 @@ textarea::placeholder{color:rgba(122,15,40,.4)}
 </style>
 </head>
 <body>
-<div class="top-bar"><div></div><div class="lang-pill"><button id="btn-hi" class="inactive" onclick="setLang('hi')">हिंदी</button><button id="btn-en" class="active" onclick="setLang('en')">English</button></div></div>
+<div class="top-bar"><div></div><div class="lang-pill"><button id="btn-hi" class="active" onclick="setLang('hi')">हिंदी</button><button id="btn-en" class="inactive" onclick="setLang('en')">English</button></div></div>
 
 <div class="container">
-<div class="hero"><h1 id="title">Mushwara</h1><p id="subtitle" style="line-height:1.6">Like a Panchayat — anonymous allowed, respect stays</p><div class="badge">🔒 100% Anonymous • No login</div></div>
+<div class="hero"><h1 id="title">Mushwara</h1><p id="subtitle" style="line-height:1.6">Apni galti batao, dusre ka nuksaan roko.<br>Bolo anonymously, bachao sabko.</p><div class="badge">🔒 100% Anonymous • No login</div></div>
 
-<div class="rule-card"><div class="rule-icon">🤝</div><div class="rule-text" id="rule-text"><strong>Community rule:</strong> We don’t judge here. Speak truth so others are saved.</div></div>
+<div class="rule-card"><div class="rule-icon">🤝</div><div class="rule-text" id="rule-text"><strong>Community ka niyam:</strong> Galti batane se paisa bachta hai, chhupane se nahi. Yahan izzat rahegi, naam nahi.</div></div>
 
 <!-- 4 TABS INCLUDING POSTING -->
 <div class="tabs">
-  <div class="tab active" data-tab="post" id="tab-post">📝 Post</div>
+  <div class="tab" data-tab="post" id="tab-post">📝 Post Karo</div>
   <div class="tab" data-tab="panchayat" id="tab-panchayat">🏘️ Panchayat</div>
-  <div class="tab" data-tab="top" id="tab-top">🔥 Top Saves</div>
-  <div class="tab" data-tab="mera" id="tab-mera">📊 My Impact</div>
+  <div class="tab" data-tab="top" id="tab-top">🔥 Top Bachao</div>
+  <div class="tab active" data-tab="mera" id="tab-mera">📊 Mera Impact</div>
 </div>
 
 <!-- TAB 1: POSTING -->
-<div class="tab-content active" id="content-post">
+<div class="tab-content" id="content-post">
 <form id="mushwaraForm" class="form-card" novalidate="">
-<div class="section-label"><span class="num n1">1</span><span id="l1">WHAT DID I DO?</span></div>
+<div class="section-label"><span class="num n1">1</span><span id="l1">MAINE KYA KIYA?</span></div>
 <textarea id="q1" required="" minlength="3" maxlength="1000" placeholder="Example: Give money to someone for business partnership / Bina Jane bharosa kiya"></textarea>
 <div class="helper">✅ Hindi, English, Hinglish, emoji sab chalega - No pattern error</div>
 
 <div class="row">
-<div><div class="section-label" style="margin-top:0"><span id="l-nuksaan">HOW MUCH LOSS?</span></div>
+<div><div class="section-label" style="margin-top:0"><span id="l-nuksaan">KITNA NUKSAAN?</span></div>
 <select id="nuksaan" class="select-custom"><option>₹10k</option><option>₹50k</option><option>₹1 Lakh</option><option selected="">₹2 Lakh+</option><option>₹5 Lakh+</option><option>₹10 Lakh+</option></select></div>
 <div><div class="section-label" style="margin-top:0"><span id="l-cat">CATEGORY</span></div>
 <select id="category" class="select-custom"><option>💼 Business</option><option selected="">💸 Paisa</option><option>🏠 Property</option><option>👥 Dosti / Family</option><option>📱 Online Scam</option><option>Other</option></select></div>
 </div>
 
-<div class="section-label"><span class="num n2">2</span><span id="l2">WHAT WAS THE MISTAKE?</span></div>
+<div class="section-label"><span class="num n2">2</span><span id="l2">GALTI KYA THI?</span></div>
 <textarea id="q2" required="" minlength="3" maxlength="1000" placeholder="Bina jane pehchane bharosa kar liya"></textarea>
 
-<div class="section-label"><span class="num n3">3</span><span id="l3">HOW CAN OTHERS AVOID?</span></div>
+<div class="section-label"><span class="num n3">3</span><span id="l3">DUSRE KAISE BACHEN? (AAP YE MAT KARNA)</span></div>
 <textarea id="q3" required="" minlength="3" maxlength="1000" placeholder="Agreement lo, verification karo"></textarea>
 
-<button type="submit" class="submit-btn" id="submitBtn">🚀 <span id="btn-text">Share in Community</span></button>
+<button type="submit" class="submit-btn" id="submitBtn">🚀 <span id="btn-text">Community me Share Karo</span></button>
 <div class="helper" style="text-align:center;margin-top:8px">💾 Local + Cloud me save hoga</div>
 </form>
 </div>
 
 <!-- TAB 2: PANCHAYAT -->
-<div class="tab-content" id="content-panchayat"><div id="feed-panchayat"><h3 style="color:#E9D9B8;font-size:16px">🏘️ Panchayat - Sabki Stories <small style="color:#C4A484">(2)</small></h3><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span></div>
-<div class="q">What did I do?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
-<div class="q">Mistake?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
-<div class="q">How to avoid?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo</p>
+<div class="tab-content" id="content-panchayat"><div id="feed-panchayat"><h3 style="color:#E9D9B8;font-size:16px">🏘️ Panchayat - Sabki Stories <small style="color:#C4A484">(4)</small></h3><div class="story">
+<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
+<div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
 <button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button>
 </div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span></div>
-<div class="q">What did I do?</div><p>Give money to someone for business partnership without knowing him well</p>
-<div class="q">Mistake?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
-<div class="q">How to avoid?</div><p>Never give big amount without verification. Check background, take reference, start small</p>
+<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
+<div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
 <button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button>
+</div><div class="story">
+<div class="story-meta"><span class="chip">₹15k</span><span class="chip">📱 Online Scam</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
+<div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
+<button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button>
+</div><div class="story">
+<div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
+<div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
+<button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button>
 </div></div></div>
 
 <!-- TAB 3: TOP BACHAO -->
-<div class="tab-content" id="content-top"><div id="feed-top"><h3 style="color:#E9D9B8;font-size:16px">🔥 Top Bachao - Sabse helpful <small style="color:#C4A484">(2)</small></h3><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span></div>
-<div class="q">What did I do?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
-<div class="q">Mistake?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
-<div class="q">How to avoid?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo</p>
+<div class="tab-content" id="content-top"><div id="feed-top"><h3 style="color:#E9D9B8;font-size:16px">🔥 Top Bachao - Sabse helpful <small style="color:#C4A484">(4)</small></h3><div class="story">
+<div class="story-meta"><span class="chip">₹15k</span><span class="chip">📱 Online Scam</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
+<div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
+<button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button>
+</div><div class="story">
+<div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
+<div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
+<button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button>
+</div><div class="story">
+<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
+<div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
 <button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button>
 </div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span></div>
-<div class="q">What did I do?</div><p>Give money to someone for business partnership without knowing him well</p>
-<div class="q">Mistake?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
-<div class="q">How to avoid?</div><p>Never give big amount without verification. Check background, take reference, start small</p>
+<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
+<div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
 <button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button>
 </div></div></div>
 
 <!-- TAB 4: MERA IMPACT -->
-<div class="tab-content" id="content-mera"><div id="feed-mera"><h3 style="color:#E9D9B8;font-size:16px">📊 Mera Impact</h3>
+<div class="tab-content active" id="content-mera"><div id="feed-mera"><h3 style="color:#E9D9B8;font-size:16px">📊 Mera Impact</h3>
 <div class="story" style="background:linear-gradient(135deg,#FFF8E7,#FFFBEB);text-align:center">
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">2</div><div style="font-size:10px;color:var(--muted)">Stories</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">20</div><div style="font-size:10px;color:var(--muted)">Thanks</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">6+</div><div style="font-size:10px;color:var(--muted)">Bache</div></div>
+<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">4</div><div style="font-size:10px;color:var(--muted)">Stories</div></div>
+<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">62</div><div style="font-size:10px;color:var(--muted)">Thanks</div></div>
+<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">12+</div><div style="font-size:10px;color:var(--muted)">Bache</div></div>
 </div>
-<p style="margin-top:12px;color:var(--muted);font-size:12px">Aapki wajah se 6+ log bache! 🙏</p>
+<p style="margin-top:12px;color:var(--muted);font-size:12px">Aapki wajah se 12+ log bache! 🙏</p>
 </div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span></div>
-<div class="q">What did I do?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
-<div class="q">Mistake?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
-<div class="q">How to avoid?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo</p>
+<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
+<div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
 <button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button>
 </div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span></div>
-<div class="q">What did I do?</div><p>Give money to someone for business partnership without knowing him well</p>
-<div class="q">Mistake?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
-<div class="q">How to avoid?</div><p>Never give big amount without verification. Check background, take reference, start small</p>
+<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
+<div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
 <button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button>
+</div><div class="story">
+<div class="story-meta"><span class="chip">₹15k</span><span class="chip">📱 Online Scam</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
+<div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
+<button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button>
+</div><div class="story">
+<div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
+<div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
+<button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button>
 </div></div></div>
 
 </div>
 
 <div class="support-float hide" id="supportFloat"><a href="PASTE_YOUR_CASHFREE_LINK_HERE" id="support-btn" onclick="handleSupport(event)">❤️ Support Mushwara - Your Choice</a></div>
-<div class="toast" id="toast">Kam se kam 3 akshar likho</div>
+<div class="toast" id="toast">⚠️ Cashfree link add karo - CONFIG me apna link paste karo</div>
 
 <script>
 const CONFIG={GOOGLE_SHEET_URL:"",GITHUB_WORKER_URL:"",GITHUB_REPO:"mushwara/mushwara.github.io",CASHFREE_LINK:"PASTE_YOUR_CASHFREE_LINK_HERE"};
@@ -182,21 +218,24 @@ function handleSupport(e){
     showToast('⚠️ Cashfree link add karo - CONFIG me apna link paste karo');
     return false;
   }
-  // Valid link - allow navigation in same tab (fixes new tab error)
   e.preventDefault();
   window.location.href = href;
   return false;
 }
+const SAME_BIO = "Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.";
+
 
 const i18n={
 hi:{title:'Mushwara',subtitle:'Apni galti batao, dusre ka nuksaan roko.<br>Bolo anonymously, bachao sabko.',rule:'<strong>Community ka niyam:</strong> Galti batane se paisa bachta hai, chhupane se nahi. Yahan izzat rahegi, naam nahi.',l1:'MAINE KYA KIYA?',l2:'GALTI KYA THI?',l3:'DUSRE KAISE BACHEN? (AAP YE MAT KARNA)',nuksaan:'KITNA NUKSAAN?',cat:'CATEGORY',btn:'Community me Share Karo',support:'❤️ Support Mushwara - Your Choice',tabs:['📝 Post Karo','🏘️ Panchayat','🔥 Top Bachao','📊 Mera Impact']},
-en:{title:'Mushwara',subtitle:'Like a Panchayat — anonymous allowed, respect stays',rule:'<strong>Community rule:</strong> We don’t judge here. Speak truth so others are saved.',l1:'WHAT DID I DO?',l2:'WHAT WAS THE MISTAKE?',l3:'HOW CAN OTHERS AVOID?',nuksaan:'HOW MUCH LOSS?',cat:'CATEGORY',btn:'Share in Community',support:'❤️ Support Mushwara - Your Choice',tabs:['📝 Post','🏘️ Panchayat','🔥 Top Saves','📊 My Impact']}
+en:{title:'Mushwara',subtitle:'Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.',rule:'<strong>Community rule:</strong> We don’t judge here. Speak truth so others are saved.',l1:'WHAT DID I DO?',l2:'WHAT WAS THE MISTAKE?',l3:'HOW CAN OTHERS AVOID?',nuksaan:'HOW MUCH LOSS?',cat:'CATEGORY',btn:'Share in Community',support:'❤️ Support Mushwara - Your Choice',tabs:['📝 Post','🏘️ Panchayat','🔥 Top Saves','📊 My Impact']}
 };
 let currentLang='hi',currentTab='post';
 function setLang(l){
 currentLang=l;const t=i18n[l];
+// Use SAME 2-line bio for both Hindi and English as user requested
+const twoLineBio = `Apni galti batao, dusre ka nuksaan roko.<br>Bolo anonymously, bachao sabko.`;
 document.getElementById('title').textContent=t.title;
-document.getElementById('subtitle').textContent=t.subtitle;
+document.getElementById('subtitle').innerHTML=twoLineBio;
 document.getElementById('rule-text').innerHTML=t.rule;
 document.getElementById('l1').textContent=t.l1;
 document.getElementById('l2').textContent=t.l2;
@@ -214,8 +253,10 @@ document.getElementById('btn-en').className=l==='en'?'active':'inactive';
 renderAll();
 }
 const DEFAULT_STORIES=[
-{q1:"Dost ko business ke liye ₹2 lakh diye bina agreement ke",nuksaan:"₹2 Lakh+",category:"💼 Business",thanks:12,q2:"Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai",q3:"Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo",lang:"hi",ts:Date.now()-86400000*2},
-{q1:"Give money to someone for business partnership without knowing him well",nuksaan:"₹2 Lakh+",category:"💸 Paisa",thanks:8,q2:"Lost money coz I gave money to someone for business partnership - I didn't know the person completely",q3:"Never give big amount without verification. Check background, take reference, start small",lang:"en",ts:Date.now()-86400000}
+{q1:"Dost ko business ke liye ₹2 lakh diye bina agreement ke",nuksaan:"₹2 Lakh+",category:"💼 Business",thanks:12,q2:"Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai",q3:"Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo",lang:"hi",ts:Date.now()-86400000*3},
+{q1:"Give money to someone for business partnership without knowing him well",nuksaan:"₹2 Lakh+",category:"💸 Paisa",thanks:8,q2:"Lost money coz I gave money to someone for business partnership - I didn't know the person completely",q3:"Never give big amount without verification. Check background, take reference, start small, written proof is must",lang:"en",ts:Date.now()-86400000*2},
+{q1:"Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya",nuksaan:"₹15k",category:"📱 Online Scam",thanks:24,q2:"Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya",q3:"Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho",lang:"hi",ts:Date.now()-86400000*1},
+{q1:"Cousin ne bola property me invest kar, 2x hoga 6 mahine me",nuksaan:"₹5 Lakh+",category:"🏠 Property",thanks:18,q2:"Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi",q3:"Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo",lang:"hi",ts:Date.now()-3600000*5}
 ];
 function loadStories(){try{const s=JSON.parse(localStorage.getItem('mushwara_stories')||'[]');if(s.length===0){localStorage.setItem('mushwara_stories',JSON.stringify(DEFAULT_STORIES));return DEFAULT_STORIES;}return s;}catch{localStorage.setItem('mushwara_stories',JSON.stringify(DEFAULT_STORIES));return DEFAULT_STORIES;}}
 function saveStories(l){localStorage.setItem('mushwara_stories',JSON.stringify(l));}
@@ -224,14 +265,19 @@ function showToast(m){const t=document.getElementById('toast');t.textContent=m;t
 function doThanks(idx){const stories=loadStories();if(stories[idx]){stories[idx].thanks=(stories[idx].thanks||0)+1;saveStories(stories);showToast('❤️ Thanks! '+stories[idx].thanks+' logon ne thanks kaha');renderAll();}}
 
 function renderStoryCard(s,realIdx){
+// Show posts in original language but with translated labels - posts stay as user wrote (authentic)
 return `<div class="story">
-<div class="story-meta"><span class="chip">${escapeHtml(s.nuksaan||'₹2 Lakh+')}</span><span class="chip">${escapeHtml(s.category||'💸 Paisa')}</span><span class="chip">Anonymous</span></div>
-<div class="q">${currentLang==='hi'?'Maine kya kiya?':'What did I do?'}</div><p>${escapeHtml(s.q1)}</p>
-<div class="q">${currentLang==='hi'?'Galti kya thi?':'Mistake?'}</div><p>${escapeHtml(s.q2)}</p>
-<div class="q">${currentLang==='hi'?'Dusre kaise bachen?':'How to avoid?'}</div><p>${escapeHtml(s.q3)}</p>
+<div class="story-meta"><span class="chip">${escapeHtml(s.nuksaan||'₹2 Lakh+')}</span><span class="chip">${escapeHtml(s.category||'💸 Paisa')}</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">${s.lang==='hi'?'हिंदी':'English'}</span></div>
+<div class="q">${currentLang==='hi'?'MAINE KYA KIYA?':'WHAT DID I DO?'}</div><p>${escapeHtml(s.q1)}</p>
+<div class="q">${currentLang==='hi'?'GALTI KYA THI?':'WHAT WAS THE MISTAKE?'}</div><p>${escapeHtml(s.q2)}</p>
+<div class="q">${currentLang==='hi'?'DUSRE KAISE BACHEN?':'HOW TO AVOID?'}</div><p>${escapeHtml(s.q3)}</p>
 <button class="thanks-btn" onclick="doThanks(${realIdx})">❤️ Thanks ${s.thanks||0}</button>
 </div>`;
 }
+
+
+
+
 
 function renderAll(){
 const stories=loadStories();
