@@ -185,24 +185,12 @@ textarea::placeholder{color:rgba(122,15,40,.4)}
 
 </div>
 
-<div class="support-float hide" id="supportFloat"><a href="https://u.payu.in/PAYUMN/LriL2Ne1sUyG" id="support-btn" onclick="handleSupport(event)">❤️ Support Mushwara - Your Choice</a></div>
+<div class="support-float hide" id="supportFloat"><a href="#" id="support-btn" onclick="handleSupport(event)">❤️ Support Mushwara - Your Choice</a></div>
 <div class="toast" id="toast"></div>
 
 <script>
-const CONFIG={GOOGLE_SHEET_URL:"",GITHUB_WORKER_URL:"",GITHUB_REPO:"mushwara/mushwara.github.io",CASHFREE_LINK:"https://u.payu.in/PAYUMN/LriL2Ne1sUyG"};
-function handleSupport(e){
-  const link = CONFIG.CASHFREE_LINK;
-  const btn = document.getElementById('support-btn');
-  const href = btn.getAttribute('href') || link;
-  if(!href || href.includes('PASTE_YOUR') || href.length < 10){
-    e.preventDefault();
-    showToast('⚠️ Cashfree link add karo - CONFIG me apna link paste karo');
-    return false;
-  }
-  e.preventDefault();
-  window.location.href = href;
-  return false;
-}
+const CONFIG={GOOGLE_SHEET_URL:"",GITHUB_WORKER_URL:"",GITHUB_REPO:"mushwara/mushwara.github.io",CASHFREE_LINK:""};
+function handleSupport(e){ e.preventDefault(); showToast('❤️ Support coming soon - jaldi wapas aayega 🙏'); return false; }
 const SAME_BIO = "Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.";
 
 
@@ -289,13 +277,14 @@ return `<div class="story">
 
 function renderAll(){
 const stories=loadStories();
-// Panchayat - all
+
+// Panchayat - ALL stories
 let htmlP=`<h3 style="color:#E9D9B8;font-size:16px">🏘️ Panchayat - Sabki Stories <small style="color:#C4A484">(${stories.length})</small></h3>`;
 if(stories.length===0) htmlP+=`<div class="story" style="text-align:center;color:#9B8567">Abhi koi story nahi</div>`;
-else stories.forEach((s,i)=>{htmlP+=renderStoryCard(s, stories.indexOf(s));});
+else stories.forEach((s)=>{htmlP+=renderStoryCard(s, stories.indexOf(s));});
 document.getElementById('feed-panchayat').innerHTML=htmlP;
 
-// Top - sorted by thanks
+// Top - sorted by thanks, top 10 only
 const topSorted=[...stories].sort((a,b)=>(b.thanks||0)-(a.thanks||0)).slice(0,10);
 let htmlT=`<h3 style="color:#E9D9B8;font-size:16px">🔥 Top Bachao - Sabse helpful <small style="color:#C4A484">(${topSorted.length})</small></h3>`;
 if(topSorted.length===0) htmlT+=`<div class="story" style="text-align:center">Koi story nahi</div>`;
@@ -345,14 +334,16 @@ renderAll();
 switchTab('panchayat');
 });
 
-// Tabs switching
+// Tabs switching - each tab has own purpose + refresh every time
 function switchTab(tabName){
 currentTab=tabName;
 document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
 document.getElementById('tab-'+tabName).classList.add('active');
 document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
 document.getElementById('content-'+tabName).classList.add('active');
-if(tabName!=='post') renderAll();
+// Refresh every time you switch tab - ensures latest data
+renderAll();
+window.scrollTo({top:0, behavior:'smooth'});
 }
 document.querySelectorAll('.tab').forEach(tab=>{
 tab.addEventListener('click',()=>{switchTab(tab.dataset.tab);});
