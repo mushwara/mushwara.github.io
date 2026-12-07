@@ -1,29 +1,10 @@
-<html lang="en"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<!DOCTYPE html>
+<html lang="en">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mushwara - Anonymous Panchayat</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#211912;--card:#FFF8E7;--card2:#FFFBEB;--border:rgba(128,0,32,.12);--maroon:#7A0F28;--maroon2:#800020;--muted:#9B8567;--muted2:#C4A484;--orange:#FF7D1A;--orange2:#E86E14}
 *{box-sizing:border-box}html,body{background:var(--bg);margin:0;padding:0;font-family:'Inter',system-ui,sans-serif;color:var(--card);-webkit-font-smoothing:antialiased}
@@ -137,23 +118,23 @@ window.MushwaraSupa = { client: supabaseClient, use: useSupabase };
 
 <!-- TAB 1: POSTING -->
 <div class="tab-content active" id="content-post">
-<form id="mushwaraForm" class="form-card" novalidate="">
+<form id="mushwaraForm" class="form-card" novalidate>
 <div class="section-label"><span class="num n1">1</span><span id="l1">MAINE KYA KIYA?</span></div>
-<textarea id="q1" required="" minlength="3" maxlength="1000" placeholder="Example: Give money to someone for business partnership / Bina Jane bharosa kiya"></textarea>
+<textarea id="q1" required minlength="3" maxlength="1000" placeholder="Example: Give money to someone for business partnership / Bina Jane bharosa kiya"></textarea>
 <div class="helper">✅ Hindi, English, Hinglish, emoji sab chalega - No pattern error</div>
 
 <div class="row">
 <div><div class="section-label" style="margin-top:0"><span id="l-nuksaan">KITNA NUKSAAN?</span></div>
-<select id="nuksaan" class="select-custom"><option>₹10k</option><option>₹50k</option><option>₹1 Lakh</option><option selected="">₹2 Lakh+</option><option>₹5 Lakh+</option><option>₹10 Lakh+</option></select></div>
+<select id="nuksaan" class="select-custom"><option>₹10k</option><option>₹50k</option><option>₹1 Lakh</option><option selected>₹2 Lakh+</option><option>₹5 Lakh+</option><option>₹10 Lakh+</option></select></div>
 <div><div class="section-label" style="margin-top:0"><span id="l-cat">CATEGORY</span></div>
-<select id="category" class="select-custom"><option>💼 Business</option><option selected="">💸 Paisa</option><option>🏠 Property</option><option>👥 Dosti / Family</option><option>📱 Online Scam</option><option>Other</option></select></div>
+<select id="category" class="select-custom"><option>💼 Business</option><option selected>💸 Paisa</option><option>🏠 Property</option><option>👥 Dosti / Family</option><option>📱 Online Scam</option><option>Other</option></select></div>
 </div>
 
 <div class="section-label"><span class="num n2">2</span><span id="l2">GALTI KYA THI?</span></div>
-<textarea id="q2" required="" minlength="3" maxlength="1000" placeholder="Bina jane pehchane bharosa kar liya"></textarea>
+<textarea id="q2" required minlength="3" maxlength="1000" placeholder="Bina jane pehchane bharosa kar liya"></textarea>
 
 <div class="section-label"><span class="num n3">3</span><span id="l3">DUSRE KAISE BACHEN? (AAP YE MAT KARNA)</span></div>
-<textarea id="q3" required="" minlength="3" maxlength="1000" placeholder="Agreement lo, verification karo"></textarea>
+<textarea id="q3" required minlength="3" maxlength="1000" placeholder="Agreement lo, verification karo"></textarea>
 
 <button type="submit" class="submit-btn" id="submitBtn">🚀 <span id="btn-text">Community me Share Karo</span></button>
 <div class="helper" style="text-align:center;margin-top:8px">💾 Local + Cloud me save hoga</div>
@@ -161,97 +142,17 @@ window.MushwaraSupa = { client: supabaseClient, use: useSupabase };
 </div>
 
 <!-- TAB 2: PANCHAYAT -->
-<div class="tab-content" id="content-panchayat"><div id="feed-panchayat"><h3 style="color:#E9D9B8;font-size:16px">🏘️ Panchayat - Sabki Stories <small style="color:#C4A484">(4)</small></h3><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
-<div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
-<div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹15k</span><span class="chip">📱 Online Scam</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
-<div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
-<div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button></div>
-</div></div></div>
+<div class="tab-content" id="content-panchayat"><div id="feed-panchayat"></div></div>
 
 <!-- TAB 3: TOP BACHAO -->
-<div class="tab-content" id="content-top"><div id="feed-top"><h3 style="color:#E9D9B8;font-size:16px">🔥 Top Bachao - Sabse helpful <small style="color:#C4A484">(4)</small></h3><div class="story">
-<div class="story-meta"><span class="chip">₹15k</span><span class="chip">📱 Online Scam</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
-<div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
-<div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
-<div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
-<div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button></div>
-</div></div></div>
+<div class="tab-content" id="content-top"><div id="feed-top"></div></div>
 
 <!-- TAB 4: MERA IMPACT -->
-<div class="tab-content" id="content-mera"><div id="feed-mera"><h3 style="color:#E9D9B8;font-size:16px">📊 Mera Impact</h3>
-<div class="story" style="background:linear-gradient(135deg,#FFF8E7,#FFFBEB);text-align:center">
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">4</div><div style="font-size:10px;color:var(--muted)">Stories</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">62</div><div style="font-size:10px;color:var(--muted)">Thanks</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">12+</div><div style="font-size:10px;color:var(--muted)">Bache</div></div>
-</div>
-<p style="margin-top:12px;color:var(--muted);font-size:12px">Aapki wajah se 12+ log bache! 🙏</p>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
-<div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button><button class="delete-btn" onclick="doDelete(0)">🗑️ Delete</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
-<div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button><button class="delete-btn" onclick="doDelete(1)">🗑️ Delete</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹15k</span><span class="chip">📱 Online Scam</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
-<div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button><button class="delete-btn" onclick="doDelete(2)">🗑️ Delete</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
-<div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button><button class="delete-btn" onclick="doDelete(3)">🗑️ Delete</button></div>
-</div></div></div>
+<div class="tab-content" id="content-mera"><div id="feed-mera"></div></div>
 
 </div>
 
-<div class="support-float hide" id="supportFloat"><a href="#" id="support-btn" onclick="handleSupport(event)">❤️ Support Mushwara - Your Choice</a></div>
+<div class="support-float" id="supportFloat"><a href="#" id="support-btn" onclick="handleSupport(event)">❤️ Support Mushwara - Your Choice</a></div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -442,6 +343,5 @@ setTimeout(()=>{ supportFloat.classList.remove('hide'); updateSupportBtn(); }, 8
 
 renderAll();
 </script>
-<script>(function(){var loc=location.href.replace(/#.*$/,"");var ATTR_NAMES=["data-product-id","data-productid","data-product_id","product-id","productid","product_id","data-source-entity-id","source-entity-id","source_entity_id","data-product","data-metadata","data-meta"];var DATASET_KEYS=["productId","productid","product_id","sourceEntityId","sourceentityid","source_entity_id","product","metadata","meta"];function readProductId(value){if(typeof value!=="string"||value.length===0)return null;if(/^[0-9]{6,}$/.test(value))return value;var match=value.match(/(?:product(?:_|-)?id|source(?:_|-)?entity(?:_|-)?id)["'=:\s]+([0-9]{6,})/i);return match?match[1]:null}function extractProductId(start){for(var node=start;node&&node!==document.body;node=node.parentElement){for(var i=0;i<ATTR_NAMES.length;i++){var attrValue=node.getAttribute&&node.getAttribute(ATTR_NAMES[i]);var attrProductId=readProductId(attrValue);if(attrProductId)return attrProductId}var dataset=node.dataset||null;if(dataset){for(var j=0;j<DATASET_KEYS.length;j++){var dataValue=dataset[DATASET_KEYS[j]];var dataProductId=readProductId(dataValue);if(dataProductId)return dataProductId}}}return null}function isInlineMediaSlotElement(node){return !!(node&&node.getAttribute&&node.getAttribute("data-clippy-inline-media-slot")!==null)}function findInlineMediaSlot(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(isInlineMediaSlotElement(node))return node}return null}function readInlineMediaUrl(node){if(!node)return null;return node.getAttribute&&((node.getAttribute("data-clippy-inline-media-url")||node.getAttribute("data-url")||node.getAttribute("data_url")))||node.href||null}function stripHash(url){return String(url).replace(/#.*$/,"")}function urlsMatch(a,b){if(!a||!b)return false;try{return stripHash(new URL(a,loc).href)===stripHash(new URL(b,loc).href)}catch(_){return stripHash(a)===stripHash(b)}}function isFirstPartyReelUrl(value){try{var url=new URL(value,loc);if(url.protocol!=="https:")return false;var host=url.hostname.toLowerCase();var supported=host==="instagram.com"||host.endsWith(".instagram.com")||host==="facebook.com"||host.endsWith(".facebook.com");return supported&&/\/reels?\//i.test(url.pathname)}catch(_){return false}}function isInlineMediaUrlClick(node,href){var slot=findInlineMediaSlot(node);if(!slot)return false;var slotUrl=readInlineMediaUrl(slot);if(slotUrl)return urlsMatch(href,slotUrl);return isFirstPartyReelUrl(href)}function findDataHref(start){for(var node=start;node&&node!==document.body;node=node.parentElement){if(node.getAttribute){var href=node.getAttribute("data-href")||node.getAttribute("data-url");if(href)return{href:href,node:node}}}return null}var nativeOpen=window.open;window.open=function(url){if(parent!==window&&typeof url==="string"&&/^https?:\/\//.test(url)){parent.postMessage({type:"ecto:usercontent-link-click",href:url},"*");return null}return nativeOpen?nativeOpen.apply(window,arguments):null};document.addEventListener("click",function(e){var target=e.target instanceof Element?e.target:null;if(!target)return;if(parent===window)return;var a=target.closest?target.closest("a[href]"):null;if(a&&a.href&&/^https?:\/\//.test(a.href)&&a.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(a,a.href))return;var productId=extractProductId(target)||extractProductId(a);if(productId){e.preventDefault();parent.postMessage({type:"ecto-artifact-link-click",productId:productId},"*");return}e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:a.href},"*");return}var dataHref=findDataHref(target);if(dataHref&&/^https?:\/\//.test(dataHref.href)&&dataHref.href.replace(/#.*$/,"")!==loc){if(isInlineMediaUrlClick(dataHref.node,dataHref.href))return;e.preventDefault();parent.postMessage({type:"ecto:usercontent-link-click",href:dataHref.href},"*")}},true)})();</script><script>(function(){var FOCUS_TYPE="ecto:artifact-focus-request";var CLOSE_TYPE="ecto:artifact-close-request";function focusArtifactDocument(){var body=document.body;if(!body)return;try{window.focus();}catch(e){}if(!body.hasAttribute("tabindex"))body.setAttribute("tabindex","-1");try{body.focus({preventScroll:true});}catch(e){try{body.focus();}catch(e2){}}}window.addEventListener("message",function(event){if(event.source!==window.parent)return;var data=event.data;if(!data||typeof data!=="object"||data.type!==FOCUS_TYPE)return;if(document.readyState==="loading"){document.addEventListener("DOMContentLoaded",focusArtifactDocument,{once:true});return;}focusArtifactDocument();});window.addEventListener("keydown",function(event){if(event.key!=="Escape")return;window.setTimeout(function(){if(event.defaultPrevented)return;window.parent.postMessage({type:CLOSE_TYPE},"*");},0);});})();</script>
-
-</body></html>
+</body>
+</html>
