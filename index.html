@@ -69,8 +69,55 @@ textarea::placeholder{color:rgba(122,15,40,.4)}
 .story-meta{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
 .chip{background:var(--card2);border:1px solid rgba(128,0,32,.1);color:var(--maroon);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700}
 .story p{color:var(--maroon);font-size:13px;line-height:1.6;margin:6px 0;white-space:pre-wrap;word-break:break-word}
+
+.delete-btn{background:transparent;color:var(--muted);border:1.5px solid rgba(122,15,40,.2);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;gap:5px;margin-top:10px;margin-left:8px;transition:.2s}
+.delete-btn:hover{background:#FFF0F0;border-color:#FF6B6B;color:#D00000}
+.action-row{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-top:6px}
+
 .story .q{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:800;margin-top:10px}
 </style>
+
+<!-- PWA - Makes it installable on iOS & Android -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#7A0F28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Mushwara">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1087/1087815.png">
+<script>
+// Register Service Worker for offline + installable
+if('serviceWorker' in navigator){
+  window.addEventListener('load', ()=>{
+    navigator.serviceWorker.register('sw.js')
+      .then(()=>console.log('SW registered - App installable'))
+      .catch(e=>console.log('SW failed', e));
+  });
+}
+</script>
+
+
+<!-- Supabase FREE - Shared Storage - Mushwara - 100% FREE NO CARD -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script>
+// PASTE YOUR FREE SUPABASE CONFIG HERE - supabase.com
+const SUPABASE_URL = "https://xhrdulhydumtxotfkmdh.supabase.co";
+const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhydWR1bGh5ZHVtd294dGZrbWRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NjExMjksImV4cCI6MjExMjIzNzEyOX0.V2dI_4LmHahhMT7cZycEgM3kqv0lIOCispIJY3omz8M";
+
+let supabaseClient = null, useSupabase = false;
+try {
+  if(SUPABASE_URL !== "https://xhrdulhydumtxotfkmdh.supabase.co" && window.supabase){
+    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    useSupabase = true;
+    console.log("Mushwara: Supabase ON - Shared FREE");
+    window.MUSHWARA_SUPABASE = true;
+  } else {
+    console.log("Mushwara: Supabase not configured - Local mode");
+    window.MUSHWARA_SUPABASE = false;
+  }
+} catch(e){ console.log("Supabase error", e); window.MUSHWARA_SUPABASE = false; }
+window.MushwaraSupa = { client: supabaseClient, use: useSupabase };
+</script>
+
 </head>
 <body>
 <div class="top-bar"><div></div><div class="lang-pill"><button id="btn-hi" class="active" onclick="setLang('hi')">हिंदी</button><button id="btn-en" class="inactive" onclick="setLang('en')">English</button></div></div>
@@ -119,25 +166,25 @@ textarea::placeholder{color:rgba(122,15,40,.4)}
 <div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
 <div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
 <div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
-<button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button></div>
 </div><div class="story">
 <div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
 <div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
 <div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
 <div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
-<button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button></div>
 </div><div class="story">
 <div class="story-meta"><span class="chip">₹15k</span><span class="chip">📱 Online Scam</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
 <div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
 <div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
 <div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
-<button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button></div>
 </div><div class="story">
 <div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
 <div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
 <div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
 <div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
-<button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button></div>
 </div></div></div>
 
 <!-- TAB 3: TOP BACHAO -->
@@ -146,42 +193,61 @@ textarea::placeholder{color:rgba(122,15,40,.4)}
 <div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
 <div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
 <div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
-<button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button></div>
 </div><div class="story">
 <div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
 <div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
 <div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
 <div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
-<button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button></div>
 </div><div class="story">
 <div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
 <div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
 <div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
 <div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
-<button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button></div>
 </div><div class="story">
 <div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
 <div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
 <div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
 <div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
-<button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button></div>
 </div></div></div>
 
 <!-- TAB 4: MERA IMPACT -->
 <div class="tab-content" id="content-mera"><div id="feed-mera"><h3 style="color:#E9D9B8;font-size:16px">📊 Mera Impact</h3>
 <div class="story" style="background:linear-gradient(135deg,#FFF8E7,#FFFBEB);text-align:center">
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">0</div><div style="font-size:10px;color:var(--muted)">Stories</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">0</div><div style="font-size:10px;color:var(--muted)">Thanks</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">0+</div><div style="font-size:10px;color:var(--muted)">Bache</div></div>
+<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">4</div><div style="font-size:10px;color:var(--muted)">Stories</div></div>
+<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">62</div><div style="font-size:10px;color:var(--muted)">Thanks</div></div>
+<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">12+</div><div style="font-size:10px;color:var(--muted)">Bache</div></div>
 </div>
-<p style="margin-top:12px;color:var(--muted);font-size:12px">Abhi aapne koi story nahi likhi - Post Karo tab se shuru karo! ✍️</p>
-</div><div class="story" style="text-align:center;color:#9B8567;padding:30px 16px">
-  <div style="font-size:40px;margin-bottom:10px">✍️</div>
-  <div style="font-weight:700;color:var(--maroon);margin-bottom:6px">Abhi aapki koi story nahi hai</div>
-  <div style="font-size:12px">Post Karo tab pe jaake apni pehli galti share karo - dusre bachege!</div>
-  <button onclick="switchTab('post')" style="margin-top:14px;background:var(--orange);color:#211912;border:none;padding:10px 20px;border-radius:999px;font-weight:800;cursor:pointer">Post Karo →</button>
-  </div></div></div>
+<p style="margin-top:12px;color:var(--muted);font-size:12px">Aapki wajah se 12+ log bache! 🙏</p>
+</div><div class="story">
+<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
+<div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(0)">❤️ Thanks 12</button><button class="delete-btn" onclick="doDelete(0)">🗑️ Delete</button></div>
+</div><div class="story">
+<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
+<div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(1)">❤️ Thanks 8</button><button class="delete-btn" onclick="doDelete(1)">🗑️ Delete</button></div>
+</div><div class="story">
+<div class="story-meta"><span class="chip">₹15k</span><span class="chip">📱 Online Scam</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
+<div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(2)">❤️ Thanks 24</button><button class="delete-btn" onclick="doDelete(2)">🗑️ Delete</button></div>
+</div><div class="story">
+<div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
+<div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
+<div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
+<div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(3)">❤️ Thanks 18</button><button class="delete-btn" onclick="doDelete(3)">🗑️ Delete</button></div>
+</div></div></div>
 
 </div>
 
@@ -189,8 +255,8 @@ textarea::placeholder{color:rgba(122,15,40,.4)}
 <div class="toast" id="toast"></div>
 
 <script>
-const CONFIG={GOOGLE_SHEET_URL:"",GITHUB_WORKER_URL:"",GITHUB_REPO:"mushwara/mushwara.github.io",CASHFREE_LINK:""};
-function handleSupport(e){ e.preventDefault(); showToast('❤️ Support coming soon - jaldi wapas aayega 🙏'); return false; }
+const CONFIG={GOOGLE_SHEET_URL:"",GITHUB_WORKER_URL:"",GITHUB_REPO:"mushwara/mushwara.github.io",CASHFREE_LINK:"PASTE_YOUR_CASHFREE_LINK_HERE"};
+
 const SAME_BIO = "Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.";
 
 
@@ -227,47 +293,67 @@ const DEFAULT_STORIES=[
 {q1:"Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya",nuksaan:"₹15k",category:"📱 Online Scam",thanks:24,q2:"Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya",q3:"Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho",lang:"hi",ts:Date.now()-86400000*1},
 {q1:"Cousin ne bola property me invest kar, 2x hoga 6 mahine me",nuksaan:"₹5 Lakh+",category:"🏠 Property",thanks:18,q2:"Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi",q3:"Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo",lang:"hi",ts:Date.now()-3600000*5}
 ];
-function loadStories(){
-  try{
-    const raw = localStorage.getItem('mushwara_stories');
-    const s = JSON.parse(raw||'[]');
-    if(s.length===0){
-      // First time - set default stories as not mine
-      const defaults = DEFAULT_STORIES.map(st=>({...st, isMine:false}));
-      localStorage.setItem('mushwara_stories',JSON.stringify(defaults));
-      return defaults;
-    }
-    // Ensure old stories have isMine flag
-    let updated = false;
-    s.forEach(st=>{
-      if(st.isMine===undefined){
-        // If q1 matches any default story, it's not mine, else it's mine (old user posts)
-        const isDefault = DEFAULT_STORIES.some(d=>d.q1===st.q1);
-        st.isMine = !isDefault;
-        updated = true;
-      }
-    });
-    if(updated) localStorage.setItem('mushwara_stories',JSON.stringify(s));
-    return s;
-  }catch(e){
-    const defaults = DEFAULT_STORIES.map(st=>({...st, isMine:false}));
-    localStorage.setItem('mushwara_stories',JSON.stringify(defaults));
-    return defaults;
-  }
-}
+function loadStories(){try{const s=JSON.parse(localStorage.getItem('mushwara_stories')||'[]');if(s.length===0){localStorage.setItem('mushwara_stories',JSON.stringify(DEFAULT_STORIES));return DEFAULT_STORIES;}return s;}catch{localStorage.setItem('mushwara_stories',JSON.stringify(DEFAULT_STORIES));return DEFAULT_STORIES;}}
 function saveStories(l){localStorage.setItem('mushwara_stories',JSON.stringify(l));}
 function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
-function doThanks(idx){const stories=loadStories();if(stories[idx]){stories[idx].thanks=(stories[idx].thanks||0)+1;saveStories(stories);showToast('❤️ Thanks! '+stories[idx].thanks+' logon ne thanks kaha');renderAll();}}
 
-function renderStoryCard(s,realIdx){
-// Show posts in original language but with translated labels - posts stay as user wrote (authentic)
+// ====== MUSHWARA SUPABASE FREE - NO DISRUPT - NO CARD ======
+async function syncFromSupabase(){
+  if(!window.MushwaraSupa || !window.MushwaraSupa.use) return false;
+  const client = window.MushwaraSupa.client;
+  try{
+    const {data,error}=await client.from('mushwara_stories').select('*').order('created_at',{ascending:false}).limit(100);
+    if(error) throw error;
+    if(data && data.length>0){
+      const list=data.map(d=>({q1:d.q1,q2:d.q2,q3:d.q3,nuksaan:d.nuksaan,category:d.category,thanks:d.thanks||0,lang:d.lang||'hi',ts:new Date(d.created_at).getTime(),_id:d.id}));
+      localStorage.setItem('mushwara_stories', JSON.stringify(list));
+      if(typeof renderAll==='function') renderAll();
+    }
+    // Realtime
+    try{ client.channel('mushwara_realtime').on('postgres_changes',{event:'*',schema:'public',table:'mushwara_stories'},()=>{ syncFromSupabase(); }).subscribe(); }catch(e){}
+    return true;
+  }catch(e){ console.log("Supabase sync error",e); return false; }
+}
+async function saveToSupabase(story){
+  if(!window.MushwaraSupa || !window.MushwaraSupa.use) return null;
+  try{
+    const {data,error}=await window.MushwaraSupa.client.from('mushwara_stories').insert([{q1:story.q1,q2:story.q2,q3:story.q3,nuksaan:story.nuksaan,category:story.category,thanks:0,lang:story.lang||'hi'}]).select();
+    if(error) throw error;
+    return data?.[0]?.id;
+  }catch(e){ console.log("Supabase save error",e); return null; }
+}
+async function updateThanksSupabase(idx,newThanks){
+  if(!window.MushwaraSupa || !window.MushwaraSupa.use) return;
+  const stories=JSON.parse(localStorage.getItem('mushwara_stories')||'[]'); const s=stories[idx]; if(!s||!s._id) return;
+  try{ await window.MushwaraSupa.client.from('mushwara_stories').update({thanks:newThanks}).eq('id',s._id); }catch(e){ console.log(e); }
+}
+async function deleteFromSupabase(idx){
+  if(!window.MushwaraSupa || !window.MushwaraSupa.use) return;
+  const stories=JSON.parse(localStorage.getItem('mushwara_stories')||'[]'); const s=stories[idx]; if(!s||!s._id) return;
+  try{ await window.MushwaraSupa.client.from('mushwara_stories').delete().eq('id',s._id); }catch(e){ console.log(e); }
+}
+setTimeout(()=>{ syncFromSupabase(); }, 800);
+
+function handleSupport(e){
+  e.preventDefault();
+  showToast('❤️ Support coming soon - jaldi wapas aayega 🙏');
+  return false;
+}
+// ============================================================
+
+function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
+function doThanks(idx){const stories=loadStories();if(stories[idx]){stories[idx].thanks=(stories[idx].thanks||0)+1;saveStories(stories);showToast('❤️ Thanks! '+stories[idx].thanks+' logon ne thanks kaha');renderAll(); updateThanksSupabase(idx, stories[idx].thanks);}}
+
+function doDelete(idx){ if(!confirm(currentLang==='hi'?'Delete karna hai?':'Delete this story?')) return; const stories=loadStories(); if(!stories[idx]) return; deleteFromSupabase(idx); stories.splice(idx,1); saveStories(stories); showToast('🗑️ Deleted'); renderAll(); }
+
+function renderStoryCard(s,realIdx,showDelete){
+const delBtn = showDelete ? `<button class="delete-btn" onclick="doDelete(${realIdx})">🗑️ Delete</button>` : '';
 return `<div class="story">
 <div class="story-meta"><span class="chip">${escapeHtml(s.nuksaan||'₹2 Lakh+')}</span><span class="chip">${escapeHtml(s.category||'💸 Paisa')}</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">${s.lang==='hi'?'हिंदी':'English'}</span></div>
 <div class="q">${currentLang==='hi'?'MAINE KYA KIYA?':'WHAT DID I DO?'}</div><p>${escapeHtml(s.q1)}</p>
 <div class="q">${currentLang==='hi'?'GALTI KYA THI?':'WHAT WAS THE MISTAKE?'}</div><p>${escapeHtml(s.q2)}</p>
 <div class="q">${currentLang==='hi'?'DUSRE KAISE BACHEN?':'HOW TO AVOID?'}</div><p>${escapeHtml(s.q3)}</p>
-<button class="thanks-btn" onclick="doThanks(${realIdx})">❤️ Thanks ${s.thanks||0}</button>
+<div class="action-row"><button class="thanks-btn" onclick="doThanks(${realIdx})">❤️ Thanks ${s.thanks||0}</button>${delBtn}</div>
 </div>`;
 }
 
@@ -277,42 +363,31 @@ return `<div class="story">
 
 function renderAll(){
 const stories=loadStories();
-
-// Panchayat - ALL stories
+// Panchayat - all
 let htmlP=`<h3 style="color:#E9D9B8;font-size:16px">🏘️ Panchayat - Sabki Stories <small style="color:#C4A484">(${stories.length})</small></h3>`;
 if(stories.length===0) htmlP+=`<div class="story" style="text-align:center;color:#9B8567">Abhi koi story nahi</div>`;
-else stories.forEach((s)=>{htmlP+=renderStoryCard(s, stories.indexOf(s));});
+else stories.forEach((s,i)=>{htmlP+=renderStoryCard(s, stories.indexOf(s), false);});
 document.getElementById('feed-panchayat').innerHTML=htmlP;
 
-// Top - sorted by thanks, top 10 only
+// Top - sorted by thanks
 const topSorted=[...stories].sort((a,b)=>(b.thanks||0)-(a.thanks||0)).slice(0,10);
 let htmlT=`<h3 style="color:#E9D9B8;font-size:16px">🔥 Top Bachao - Sabse helpful <small style="color:#C4A484">(${topSorted.length})</small></h3>`;
 if(topSorted.length===0) htmlT+=`<div class="story" style="text-align:center">Koi story nahi</div>`;
-else topSorted.forEach(s=>{htmlT+=renderStoryCard(s, stories.indexOf(s));});
+else topSorted.forEach(s=>{htmlT+=renderStoryCard(s, stories.indexOf(s), false);});
 document.getElementById('feed-top').innerHTML=htmlT;
 
-// Mera Impact - ONLY OWN POSTS
-const myStories = stories.filter(s=>s.isMine===true);
-const totalThanksMy = myStories.reduce((sum,s)=>sum+(s.thanks||0),0);
+// Mera Impact
+const totalThanks=stories.reduce((sum,s)=>sum+(s.thanks||0),0);
 let htmlM=`<h3 style="color:#E9D9B8;font-size:16px">📊 Mera Impact</h3>
 <div class="story" style="background:linear-gradient(135deg,#FFF8E7,#FFFBEB);text-align:center">
 <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${myStories.length}</div><div style="font-size:10px;color:var(--muted)">Stories</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${totalThanksMy}</div><div style="font-size:10px;color:var(--muted)">Thanks</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${myStories.length*3}+</div><div style="font-size:10px;color:var(--muted)">Bache</div></div>
+<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${stories.length}</div><div style="font-size:10px;color:var(--muted)">Stories</div></div>
+<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${totalThanks}</div><div style="font-size:10px;color:var(--muted)">Thanks</div></div>
+<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${stories.length*3}+</div><div style="font-size:10px;color:var(--muted)">Bache</div></div>
 </div>
-<p style="margin-top:12px;color:var(--muted);font-size:12px">${myStories.length===0?'Abhi aapne koi story nahi likhi - Post Karo tab se shuru karo! ✍️':`Aapki wajah se ${myStories.length*3}+ log bache! 🙏`}</p>
+<p style="margin-top:12px;color:var(--muted);font-size:12px">Aapki wajah se ${stories.length*3}+ log bache! 🙏</p>
 </div>`;
-if(myStories.length===0){
-  htmlM+=`<div class="story" style="text-align:center;color:#9B8567;padding:30px 16px">
-  <div style="font-size:40px;margin-bottom:10px">✍️</div>
-  <div style="font-weight:700;color:var(--maroon);margin-bottom:6px">Abhi aapki koi story nahi hai</div>
-  <div style="font-size:12px">Post Karo tab pe jaake apni pehli galti share karo - dusre bachege!</div>
-  <button onclick="switchTab('post')" style="margin-top:14px;background:var(--orange);color:#211912;border:none;padding:10px 20px;border-radius:999px;font-weight:800;cursor:pointer">Post Karo →</button>
-  </div>`;
-} else {
-  myStories.forEach(s=>{htmlM+=renderStoryCard(s, stories.indexOf(s));});
-}
+stories.forEach(s=>{htmlM+=renderStoryCard(s, stories.indexOf(s), true);});
 document.getElementById('feed-mera').innerHTML=htmlM;
 }
 
@@ -325,8 +400,8 @@ const q3=document.getElementById('q3').value.trim();
 const nuksaan=document.getElementById('nuksaan').value;
 const category=document.getElementById('category').value;
 if(q1.length<3||q2.length<3||q3.length<3){showToast('Kam se kam 3 akshar likho');return;}
-const story={q1,q2,q3,nuksaan,category,thanks:0,lang:currentLang,ts:Date.now(),isMine:true};
-const stories=loadStories();stories.unshift(story);saveStories(stories);
+const story={q1,q2,q3,nuksaan,category,thanks:0,lang:currentLang,ts:Date.now()};
+const stories=loadStories();stories.unshift(story);saveStories(stories); saveToSupabase(story);
 showToast('✅ Story shared! Panchayat me chali gayi');
 this.reset();document.querySelectorAll('textarea').forEach(tx=>tx.style.height='70px');
 renderAll();
@@ -334,16 +409,14 @@ renderAll();
 switchTab('panchayat');
 });
 
-// Tabs switching - each tab has own purpose + refresh every time
+// Tabs switching
 function switchTab(tabName){
 currentTab=tabName;
 document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
 document.getElementById('tab-'+tabName).classList.add('active');
 document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
 document.getElementById('content-'+tabName).classList.add('active');
-// Refresh every time you switch tab - ensures latest data
-renderAll();
-window.scrollTo({top:0, behavior:'smooth'});
+if(tabName!=='post') renderAll();
 }
 document.querySelectorAll('.tab').forEach(tab=>{
 tab.addEventListener('click',()=>{switchTab(tab.dataset.tab);});
@@ -366,16 +439,6 @@ function updateSupportBtn(){
 }
 window.addEventListener('scroll', updateSupportBtn, {passive:true});
 setTimeout(()=>{ supportFloat.classList.remove('hide'); updateSupportBtn(); }, 800);
-
-
-function forceRefresh(){
-  renderAll();
-  showToast('🔄 Refreshed!');
-}
-// Refresh when tab becomes visible (fixes refresh issue)
-document.addEventListener('visibilitychange', ()=>{
-  if(!document.hidden) renderAll();
-});
 
 renderAll();
 </script>
