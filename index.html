@@ -343,7 +343,11 @@ async function syncFromSupabase(){
 async function saveToSupabase(story){
   if(!window.MushwaraSupa || !window.MushwaraSupa.use) return null;
   try{
-    const {data,error}=await window.MushwaraSupa.client.from('mushwara_stories').insert([{q1:story.q1,q2:story.q2,q3:story.q3,nuksaan:story.nuksaan,category:story.category,thanks:0,lang:story.lang||'hi',device_id:story.device_id||getDeviceId()}]).select();
+    let {data,error}=await window.MushwaraSupa.client.from('mushwara_stories').insert([{q1:story.q1,q2:story.q2,q3:story.q3,nuksaan:story.nuksaan,category:story.category,thanks:0,lang:story.lang||'hi',device_id:story.device_id||getDeviceId()}]).select();
+    if(error && (String(error.message).includes('device_id') || String(error.message).includes('column'))){
+      const r2=await window.MushwaraSupa.client.from('mushwara_stories').insert([{q1:story.q1,q2:story.q2,q3:story.q3,nuksaan:story.nuksaan,category:story.category,thanks:0,lang:story.lang||'hi'}]).select();
+      data=r2.data; error=r2.error;
+    }
     if(error) throw error;
     return data?.[0]?.id;
   }catch(e){ console.log("Supabase save error",e); return null; }
