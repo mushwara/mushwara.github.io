@@ -510,7 +510,7 @@ async function deleteFromSupabase(idx){
 setTimeout(syncFromSupabase, 1000);
 </script>
   <script>
-// FIX 2 - Mera Impact sahi + Real Views, Stories/Thanks same rahenge
+// FIX 2 - Thanks/Story wapas + Views real, baaki same
 async function syncFromSupabase(){
   try{
     const r = await fetch("https://xhrdulhydumtxotfkmdh.supabase.co/rest/v1/mushwara_stories?select=*&order=created_at.desc&limit=100", {headers:{'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json'}});
@@ -526,53 +526,29 @@ async function syncFromSupabase(){
     return true;
   }catch(e){ return false; }
 }
-
 function patchMeraViews(){
   try{
-    const feed = document.getElementById('feed-mera');
-    if(!feed) return;
-    const summary = feed.querySelector('.story');
-    if(!summary) return;
+    const feed = document.getElementById('feed-mera'); if(!feed) return;
+    const summary = feed.querySelector('.story'); if(!summary) return;
     const grid = summary.querySelector('div[style*="grid-template-columns"]');
     if(!grid || grid.children.length<3) return;
-    const my = loadMyStories();
-    const all = loadStories();
+    const my = loadMyStories(); const all = loadStories();
     let totalViews = 0;
-    my.forEach(ms=>{
-      const f = all.find(a=> a._id && ms._id && a._id===ms._id) || all.find(a=> a.q1===ms.q1 && a.q2===ms.q2);
-      if(f) totalViews += (f.views||0);
-    });
-    // SIRF teesra box - Bache -> Views, pehle 2 box ko haath nahi
+    my.forEach(ms=>{ const f = all.find(a=> a._id && ms._id && a._id===ms._id) || all.find(a=> a.q1===ms.q1 && a.q2===ms.q2); if(f) totalViews += (f.views||0); });
     const third = grid.children[2];
-    const numDiv = third.querySelector('div');
-    const labelDiv = third.querySelectorAll('div')[1];
+    const numDiv = third.querySelector('div'); const labelDiv = third.querySelectorAll('div')[1];
     if(numDiv) numDiv.textContent = totalViews;
     if(labelDiv) labelDiv.textContent = 'Views';
-    const p = summary.querySelector('p');
-    if(p) p.textContent = 'Aapki stories ko '+totalViews+' baar dekha gaya! 👀';
-  }catch(e){ console.log(e); }
+    const p = summary.querySelector('p'); if(p) p.textContent = 'Aapki stories ko '+totalViews+' baar dekha gaya! 👀';
+  }catch(e){}
 }
-
 const _origRender = renderAll;
 renderAll = function(){ _origRender(); patchMeraViews(); bumpViewsOnce(); };
-
 async function bumpViewsOnce(){
   try{
-    const all = loadStories();
-    const seen = JSON.parse(localStorage.getItem('mushwara_seen')||'[]');
-    let changed = false;
-    for(let s of all){
-      if(!s._id) continue;
-      const key = s._id + '_' + new Date().toDateString();
-      if(seen.includes(key)) continue;
-      seen.push(key); changed = true;
-      s.views = (s.views||0)+1;
-      fetch("https://xhrdulhydumtxotfkmdh.supabase.co/rest/v1/mushwara_stories?id=eq."+s._id, {method:'PATCH', headers:{'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json'}, body: JSON.stringify({views:s.views})});
-    }
-    if(changed){
-      localStorage.setItem('mushwara_seen', JSON.stringify(seen));
-      saveStories(all);
-    }
+    const all = loadStories(); const seen = JSON.parse(localStorage.getItem('mushwara_seen')||'[]'); let changed = false;
+    for(let s of all){ if(!s._id) continue; const key = s._id + '_' + new Date().toDateString(); if(seen.includes(key)) continue; seen.push(key); changed = true; s.views = (s.views||0)+1; fetch("https://xhrdulhydumtxotfkmdh.supabase.co/rest/v1/mushwara_stories?id=eq."+s._id, {method:'PATCH', headers:{'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json'}, body: JSON.stringify({views:s.views})}); }
+    if(changed){ localStorage.setItem('mushwara_seen', JSON.stringify(seen)); saveStories(all); }
   }catch(e){}
 }
 setTimeout(syncFromSupabase, 800);
