@@ -510,55 +510,72 @@ async function deleteFromSupabase(idx){
 setTimeout(syncFromSupabase, 1000);
 </script>
   <script>
-// Mera Impact - Bache -> Views (Real Views)
-const _oldRender = renderAll;
-async function _bumpViews(){
+// FIX 2 - Mera Impact sahi + Real Views, Stories/Thanks same rahenge
+async function syncFromSupabase(){
   try{
-    const stories = JSON.parse(localStorage.getItem('mushwara_stories')||'[]');
+    const r = await fetch("https://xhrdulhydumtxotfkmdh.supabase.co/rest/v1/mushwara_stories?select=*&order=created_at.desc&limit=100", {headers:{'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json'}});
+    if(!r.ok) return false;
+    const data = await r.json();
+    if(data && data.length>0){
+      const oldMy = loadMyStories();
+      const list = data.map(d=>({q1:d.q1||'',q2:d.q2||'',q3:d.q3||'',nuksaan:d.nuksaan||'₹2 Lakh+',category:d.category||'💸 Paisa',thanks:d.thanks||0,lang:d.lang||'hi',ts:new Date(d.created_at).getTime(),device_id:d.device_id||'',views:d.views||0,_id:d.id}));
+      localStorage.setItem('mushwara_stories', JSON.stringify(list));
+      if(oldMy.length>0) localStorage.setItem('mushwara_my_stories', JSON.stringify(oldMy));
+      if(typeof renderAll==='function') renderAll();
+    }
+    return true;
+  }catch(e){ return false; }
+}
+
+function patchMeraViews(){
+  try{
+    const feed = document.getElementById('feed-mera');
+    if(!feed) return;
+    const summary = feed.querySelector('.story');
+    if(!summary) return;
+    const grid = summary.querySelector('div[style*="grid-template-columns"]');
+    if(!grid || grid.children.length<3) return;
+    const my = loadMyStories();
+    const all = loadStories();
+    let totalViews = 0;
+    my.forEach(ms=>{
+      const f = all.find(a=> a._id && ms._id && a._id===ms._id) || all.find(a=> a.q1===ms.q1 && a.q2===ms.q2);
+      if(f) totalViews += (f.views||0);
+    });
+    // SIRF teesra box - Bache -> Views, pehle 2 box ko haath nahi
+    const third = grid.children[2];
+    const numDiv = third.querySelector('div');
+    const labelDiv = third.querySelectorAll('div')[1];
+    if(numDiv) numDiv.textContent = totalViews;
+    if(labelDiv) labelDiv.textContent = 'Views';
+    const p = summary.querySelector('p');
+    if(p) p.textContent = 'Aapki stories ko '+totalViews+' baar dekha gaya! 👀';
+  }catch(e){ console.log(e); }
+}
+
+const _origRender = renderAll;
+renderAll = function(){ _origRender(); patchMeraViews(); bumpViewsOnce(); };
+
+async function bumpViewsOnce(){
+  try{
+    const all = loadStories();
     const seen = JSON.parse(localStorage.getItem('mushwara_seen')||'[]');
-    for(let s of stories){
+    let changed = false;
+    for(let s of all){
       if(!s._id) continue;
       const key = s._id + '_' + new Date().toDateString();
       if(seen.includes(key)) continue;
-      seen.push(key);
-      // Supabase me views +1
-      await fetch("https://xhrdulhydumtxotfkmdh.supabase.co/rest/v1/mushwara_stories?id=eq."+s._id, {
-        method:'PATCH',
-        headers:{'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json'},
-        body: JSON.stringify({views:(s.views||0)+1})
-      });
+      seen.push(key); changed = true;
       s.views = (s.views||0)+1;
+      fetch("https://xhrdulhydumtxotfkmdh.supabase.co/rest/v1/mushwara_stories?id=eq."+s._id, {method:'PATCH', headers:{'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json'}, body: JSON.stringify({views:s.views})});
     }
-    localStorage.setItem('mushwara_seen', JSON.stringify(seen));
-    localStorage.setItem('mushwara_stories', JSON.stringify(stories));
-  }catch(e){ console.log(e); }
+    if(changed){
+      localStorage.setItem('mushwara_seen', JSON.stringify(seen));
+      saveStories(all);
+    }
+  }catch(e){}
 }
-renderAll = function(){
-  _oldRender();
-  try{
-    const myStories = JSON.parse(localStorage.getItem('mushwara_my_stories')||'[]');
-    const all = JSON.parse(localStorage.getItem('mushwara_stories')||'[]');
-    // Real views = meri stories ke views ka total
-    let totalViews = 0;
-    myStories.forEach(ms=>{
-      const found = all.find(a=> a._id && ms._id && a._id===ms._id) || all.find(a=> a.q1===ms.q1);
-      if(found) totalViews += (found.views||0);
-    });
-    // Mera Impact card me Bache -> Views badlo
-    const cards = document.querySelectorAll('#feed-mera .story');
-    cards.forEach(c=>{
-      if(c.innerHTML.includes('Bache')){
-        c.innerHTML = c.innerHTML.replace(/Bache/g, 'Views').replace(/Aapki wajah se .*? log bache! 🙏/g, `Aapki stories ko ${totalViews} baar dekha gaya! 👀`);
-        // 6+ wali number ko real views se badlo
-        const nums = c.querySelectorAll('div');
-        // teesra box (Views) ka number
-        const boxes = c.querySelectorAll('div > div > div');
-        if(boxes[2]) boxes[2].textContent = totalViews;
-      }
-    });
-  }catch(e){ console.log(e); }
-  _bumpViews();
-};
+setTimeout(syncFromSupabase, 800);
 </script>
 </body>
 </html>
