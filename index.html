@@ -509,5 +509,56 @@ async function deleteFromSupabase(idx){
 }
 setTimeout(syncFromSupabase, 1000);
 </script>
+  <script>
+// Mera Impact - Bache -> Views (Real Views)
+const _oldRender = renderAll;
+async function _bumpViews(){
+  try{
+    const stories = JSON.parse(localStorage.getItem('mushwara_stories')||'[]');
+    const seen = JSON.parse(localStorage.getItem('mushwara_seen')||'[]');
+    for(let s of stories){
+      if(!s._id) continue;
+      const key = s._id + '_' + new Date().toDateString();
+      if(seen.includes(key)) continue;
+      seen.push(key);
+      // Supabase me views +1
+      await fetch("https://xhrdulhydumtxotfkmdh.supabase.co/rest/v1/mushwara_stories?id=eq."+s._id, {
+        method:'PATCH',
+        headers:{'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json'},
+        body: JSON.stringify({views:(s.views||0)+1})
+      });
+      s.views = (s.views||0)+1;
+    }
+    localStorage.setItem('mushwara_seen', JSON.stringify(seen));
+    localStorage.setItem('mushwara_stories', JSON.stringify(stories));
+  }catch(e){ console.log(e); }
+}
+renderAll = function(){
+  _oldRender();
+  try{
+    const myStories = JSON.parse(localStorage.getItem('mushwara_my_stories')||'[]');
+    const all = JSON.parse(localStorage.getItem('mushwara_stories')||'[]');
+    // Real views = meri stories ke views ka total
+    let totalViews = 0;
+    myStories.forEach(ms=>{
+      const found = all.find(a=> a._id && ms._id && a._id===ms._id) || all.find(a=> a.q1===ms.q1);
+      if(found) totalViews += (found.views||0);
+    });
+    // Mera Impact card me Bache -> Views badlo
+    const cards = document.querySelectorAll('#feed-mera .story');
+    cards.forEach(c=>{
+      if(c.innerHTML.includes('Bache')){
+        c.innerHTML = c.innerHTML.replace(/Bache/g, 'Views').replace(/Aapki wajah se .*? log bache! 🙏/g, `Aapki stories ko ${totalViews} baar dekha gaya! 👀`);
+        // 6+ wali number ko real views se badlo
+        const nums = c.querySelectorAll('div');
+        // teesra box (Views) ka number
+        const boxes = c.querySelectorAll('div > div > div');
+        if(boxes[2]) boxes[2].textContent = totalViews;
+      }
+    });
+  }catch(e){ console.log(e); }
+  _bumpViews();
+};
+</script>
 </body>
 </html>
