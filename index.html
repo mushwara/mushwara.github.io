@@ -84,7 +84,20 @@ function loadMyStories(){try{let my=JSON.parse(localStorage.getItem('mushwara_my
 function saveMyStories(l){localStorage.setItem('mushwara_my_stories',JSON.stringify(l));}
 function escapeHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
-function toggleLang(){currentLang=currentLang==='hi'?'en':'hi';document.getElementById('l1').textContent=currentLang==='hi'?'1. MAINE KYA KIYA?':'1. WHAT DID I DO?';document.getElementById('l2').textContent=currentLang==='hi'?'2. GALTI KYA THI?':'2. WHAT WAS THE MISTAKE?';document.getElementById('l3').textContent=currentLang==='hi'?'3. DUSRE KAISE BACHEN?':'3. HOW TO AVOID?';renderAll();}
+function toggleLang(){
+  currentLang=currentLang==='hi'?'en':'hi';
+  const desc=document.querySelector('.header p');
+  if(desc) desc.textContent=currentLang==='hi'?'Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.':'Share your mistake, prevent others loss. Speak anonymously, save everyone.';
+  document.getElementById('tab-post').textContent=currentLang==='hi'?'✍️ Post Karo':'✍️ Post';
+  document.getElementById('tab-panchayat').textContent=currentLang==='hi'?'🏘️ Panchayat':'🏘️ Panchayat';
+  document.getElementById('tab-top').textContent=currentLang==='hi'?'🔥 Top Bachao':'🔥 Top Savers';
+  document.getElementById('tab-mera').textContent=currentLang==='hi'?'📊 Mera Impact':'📊 My Impact';
+  document.getElementById('l1').textContent=currentLang==='hi'?'1. MAINE KYA KIYA?':'1. WHAT DID I DO?';
+  document.getElementById('l2').textContent=currentLang==='hi'?'2. GALTI KYA THI?':'2. WHAT WAS THE MISTAKE?';
+  document.getElementById('l3').textContent=currentLang==='hi'?'3. DUSRE KAISE BACHEN?':'3. HOW TO AVOID?';
+  const btn=document.querySelector('.submit-btn');if(btn) btn.textContent=currentLang==='hi'?'✅ Share Anonymously':'✅ Share Anonymously';
+  renderAll();
+}
 async function syncFromSupabase(){
   try{
     const r=await fetch(_SUPA_URL+'/rest/v1/mushwara_stories?select=*&order=created_at.desc&limit=100',{headers:_supaH()});
