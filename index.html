@@ -1,557 +1,198 @@
-<html lang="en"><head><style>
-@font-face {
-  font-family: "Optimistic";
-  font-style: normal;
-  font-weight: 400 600;
-  font-display: swap;
-  src: url("/fonts/OptimisticAI_VF_Optimized.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Optimistic Mono";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/OptimisticMono_W_TextRegular.woff2") format("woff2");
-}
-:where(html) {
-  font-family: "Optimistic", system-ui, sans-serif;
-}
-:where(code, pre, kbd, samp) {
-  font-family: "Optimistic Mono", ui-monospace, monospace;
-}
-</style>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<title>Mushwara - Anonymous Panchayat</title>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
+<title>Mushwara</title>
 <style>
-:root{--bg:#211912;--card:#FFF8E7;--card2:#FFFBEB;--border:rgba(128,0,32,.12);--maroon:#7A0F28;--maroon2:#800020;--muted:#9B8567;--muted2:#C4A484;--orange:#FF7D1A;--orange2:#E86E14}
-*{box-sizing:border-box}html,body{background:var(--bg);margin:0;padding:0;font-family:'Inter',system-ui,sans-serif;color:var(--card);-webkit-font-smoothing:antialiased}
-.container{max-width:640px;margin:0 auto;padding:88px 16px 140px}
-.top-bar{position:fixed;top:12px;left:12px;right:12px;z-index:9999;display:flex;justify-content:space-between;pointer-events:none}
-.lang-pill{pointer-events:auto;display:flex;gap:6px;background:var(--card);padding:6px;border-radius:999px;border:1px solid var(--border);box-shadow:0 8px 30px rgba(0,0,0,.3)}
-.lang-pill button{border:none;padding:8px 16px;border-radius:999px;font-weight:800;font-size:14px;cursor:pointer;transition:.2s}
-.lang-pill .active{background:var(--maroon);color:var(--card)} .lang-pill .inactive{background:transparent;color:var(--maroon);border:1px solid var(--maroon2)}
-.hero{text-align:center;margin-bottom:14px} .hero h1{font-size:42px;margin:0;font-weight:800;letter-spacing:-1px} .hero p{color:#E9D9B8;margin:8px 0 0;font-size:14px}
-.badge{display:inline-flex;gap:8px;background:rgba(255,247,227,.08);border:1px solid rgba(255,247,227,.14);padding:9px 16px;border-radius:999px;font-size:12px;color:#E9D9B8;margin-top:14px}
-.rule-card{background:linear-gradient(135deg,#3A2A1D,#2E2117);border:1px solid rgba(255,247,227,.12);border-radius:18px;padding:14px 16px;display:flex;gap:10px;margin:14px 0 16px}
-.rule-icon{width:40px;height:40px;background:var(--card);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0}
-.rule-text{font-size:13px;line-height:1.5;color:#E8D9BE}
-.tabs{display:flex;gap:6px;margin:16px 0;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
-.tabs::-webkit-scrollbar{display:none}
-.tab{flex:1;white-space:nowrap;background:rgba(255,247,227,.08);border:1px solid rgba(255,247,227,.12);color:#E9D9B8;padding:11px 14px;border-radius:999px;text-align:center;font-size:12px;font-weight:700;cursor:pointer;transition:.2s;min-width:fit-content}
-.tab.active{background:var(--card);color:var(--maroon);border-color:var(--border);box-shadow:0 4px 12px rgba(0,0,0,.2)}
-.tab-content{display:none} .tab-content.active{display:block;animation:fadeIn .3s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.form-card{background:var(--card);border-radius:26px;padding:20px 16px;box-shadow:0 20px 60px rgba(0,0,0,.4);border:1px solid var(--border)}
-.section-label{display:flex;align-items:center;gap:8px;margin:18px 0 10px;font-size:11px;font-weight:800;letter-spacing:.7px;color:var(--muted);text-transform:uppercase}
-.num{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:900}
-.n1{background:#F5E6C8;color:#5A3A12}.n2{background:#D96C1E;color:white}.n3{background:#FF7D1A;color:white}
-textarea,.select-custom{width:100%;background:var(--card2);border:1.5px solid rgba(128,0,32,.14);border-radius:16px;padding:14px;font-size:15px;line-height:1.5;color:var(--maroon);outline:none;resize:none;min-height:70px;font-family:inherit;transition:.2s}
-textarea:focus,.select-custom:focus{border-color:var(--orange);box-shadow:0 0 0 4px rgba(255,125,26,.15)}
-textarea::placeholder{color:rgba(122,15,40,.4)}
-.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0}
-.select-custom{appearance:none;min-height:52px;cursor:pointer}
-.helper{font-size:10px;color:rgba(122,15,40,.5);margin-top:6px}
-.submit-btn{width:100%;background:var(--orange);color:#211912;border:none;padding:16px;border-radius:999px;font-size:16px;font-weight:900;cursor:pointer;margin-top:18px;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 28px rgba(255,125,26,.4);transition:.15s}
-.submit-btn:hover{background:var(--orange2);transform:translateY(-1px)}
-.thanks-btn{background:var(--maroon);color:var(--card);border:none;padding:8px 16px;border-radius:999px;font-size:12px;font-weight:800;cursor:pointer;display:inline-flex;gap:6px;margin-top:10px;transition:.2s}
-.thanks-btn:hover{background:#600018}
-.support-float{position:fixed;left:50%;bottom:88px;transform:translateX(-50%);z-index:9999;transition:.4s cubic-bezier(.34,1.56,.64,1);display:flex;justify-content:center;pointer-events:auto}
-.support-float.hide{transform:translate(-50%,180%);opacity:0;pointer-events:none}
-.support-float a{background:var(--maroon);color:var(--card)!important;padding:14px 26px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px;box-shadow:0 12px 32px rgba(0,0,0,.5);border:1px solid rgba(255,247,227,.25);display:flex;align-items:center;gap:8px;cursor:pointer}
-.support-float a:active{transform:scale(.96)}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--card);color:var(--maroon);padding:12px 20px;border-radius:999px;box-shadow:0 10px 40px rgba(0,0,0,.45);font-weight:800;font-size:13px;z-index:10000;display:none;max-width:90vw;text-align:center}
-.toast.show{display:block;animation:slideUp .4s ease}
-@keyframes slideUp{from{transform:translate(-50%,20px);opacity:0}to{transform:translate(-50%,0);opacity:1}}
-.feed h3{color:#E9D9B8;font-size:16px;margin:0 0 12px;display:flex;justify-content:space-between}
-.story{background:var(--card);border-radius:20px;padding:16px;margin-bottom:12px;border:1px solid var(--border)}
-.story-meta{display:flex;gap:6px;margin-bottom:8px;flex-wrap:wrap}
-.chip{background:var(--card2);border:1px solid rgba(128,0,32,.1);color:var(--maroon);padding:5px 10px;border-radius:999px;font-size:11px;font-weight:700}
-.story p{color:var(--maroon);font-size:13px;line-height:1.6;margin:6px 0;white-space:pre-wrap;word-break:break-word}
-
-.delete-btn{background:transparent;color:var(--muted);border:1.5px solid rgba(122,15,40,.2);padding:7px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;gap:5px;margin-top:10px;margin-left:8px;transition:.2s}
-.delete-btn:hover{background:#FFF0F0;border-color:#FF6B6B;color:#D00000}
-.action-row{display:flex;align-items:center;gap:2px;flex-wrap:wrap;margin-top:6px}
-
-.story .q{font-size:10px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted);font-weight:800;margin-top:10px}
+:root{--maroon:#800020;--creme:#FFF8E7;--muted:#9B8567;--dark:#2A1A1A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--creme);color:var(--dark);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial}
+.header{background:var(--creme);color:var(--maroon);text-align:center;padding:18px 12px 10px;border-bottom:3px solid var(--maroon)}
+.header h1{margin:0;font-size:32px;font-weight:900;letter-spacing:1px}
+.header p{margin:6px 0 0;font-size:13px;color:#5A3A3A}
+.lang-btn{margin-top:10px;background:var(--maroon);color:#fff;border:0;padding:7px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.tabs{display:flex;gap:8px;padding:12px;background:#3B0A14;position:sticky;top:0;z-index:10}
+.tab{flex:1;text-align:center;background:#5A1220;color:#E9D9B8;padding:10px 4px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+.tab.active{background:var(--creme);color:var(--maroon)}
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.tab-content{display:none}.tab-content.active{display:block}
+.form-card,.story{background:#fff;border:1px solid #E8D9B8;border-radius:14px;padding:14px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+.section-label{font-weight:800;color:var(--maroon);font-size:13px;margin:14px 0 6px}
+textarea{width:100%;min-height:70px;border:1px solid #D9C9A8;border-radius:10px;padding:10px;font-size:14px;resize:vertical;background:#FFFBEB}
+.row{display:flex;gap:10px}.row>div{flex:1}
+.select-custom{width:100%;padding:10px;border-radius:10px;border:1px solid #D9C9A8;background:#FFFBEB;font-size:14px}
+.submit-btn{width:100%;background:var(--maroon);color:#fff;border:0;padding:13px;border-radius:12px;font-size:16px;font-weight:800;margin-top:14px;cursor:pointer}
+.chip{display:inline-block;background:#FFF8E7;border:1px solid #E8D9B8;color:#6B4A2A;font-size:11px;padding:4px 8px;border-radius:20px;margin:0 4px 6px 0}
+.q{font-weight:800;color:var(--maroon);font-size:12px;margin-top:10px}
+.story p{margin:6px 0 0;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.action-row{display:flex;gap:8px;margin-top:12px}
+.thanks-btn{background:#FFF8E7;border:1px solid #E8D9B8;padding:8px 14px;border-radius:20px;font-weight:700;cursor:pointer}
+.delete-btn{background:#fff;border:1px solid #E5B8B8;color:#A00;padding:8px 12px;border-radius:20px;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#2A1A1A;color:#fff;padding:10px 16px;border-radius:20px;font-size:13px;opacity:0;transition:.3s;z-index:99}
+#toast.show{opacity:1}
+#supportFloat{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);background:var(--maroon);color:#fff;border:0;padding:12px 20px;border-radius:30px;font-weight:800;box-shadow:0 4px 16px rgba(0,0,0,.25);z-index:90;cursor:pointer;transition:.3s}
+#supportFloat.hide{opacity:0;pointer-events:none}
 </style>
-
-<!-- PWA - Makes it installable on iOS & Android -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#7A0F28">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Mushwara">
-<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/1087/1087815.png">
-<script>
-// Register Service Worker for offline + installable
-if('serviceWorker' in navigator){
-  window.addEventListener('load', ()=>{
-    navigator.serviceWorker.register('sw.js')
-      .then(()=>console.log('SW registered - App installable'))
-      .catch(e=>console.log('SW failed', e));
-  });
-}
-</script>
-
-
-<!-- Supabase FREE - Shared Storage - Mushwara - 100% FREE NO CARD -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<script>
-// PASTE YOUR FREE SUPABASE CONFIG HERE - supabase.com
-const SUPABASE_URL = "https://xhrdulhydumtxotfkmdh.supabase.co";
-const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhydWR1bGh5ZHVtd294dGZrbWRoIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY2NjExMjksImV4cCI6MjExMjIzNzEyOX0.V2dI_4LmHahhMT7cZycEgM3kqv0lIOCispIJY3omz8M";
-
-let supabaseClient = null, useSupabase = false;
-try {
-  if(SUPABASE_URL && SUPABASE_URL.includes("supabase.co") && window.supabase){
-    supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-    useSupabase = true;
-    console.log("Mushwara: Supabase ON - Shared FREE");
-    window.MUSHWARA_SUPABASE = true;
-  } else {
-    console.log("Mushwara: Supabase not configured - Local mode");
-    window.MUSHWARA_SUPABASE = false;
-  }
-} catch(e){ console.log("Supabase error", e); window.MUSHWARA_SUPABASE = false; }
-window.MushwaraSupa = { client: supabaseClient, use: useSupabase };
-</script>
-
 </head>
 <body>
-<div class="top-bar"><div></div><div class="lang-pill"><button id="btn-hi" class="active" onclick="setLang('hi')">हिंदी</button><button id="btn-en" class="inactive" onclick="setLang('en')">English</button></div></div>
-
-<div class="container">
-<div class="hero"><h1 id="title">Mushwara</h1><p id="subtitle" style="line-height:1.6">Apni galti batao, dusre ka nuksaan roko.<br>Bolo anonymously, bachao sabko.</p><div class="badge">🔒 100% Anonymous • No login</div></div>
-
-<div class="rule-card"><div class="rule-icon">🤝</div><div class="rule-text" id="rule-text"><strong>Community ka niyam:</strong> Galti batane se paisa bachta hai, chhupane se nahi. Yahan izzat rahegi, naam nahi.</div></div>
-
-<!-- 4 TABS INCLUDING POSTING -->
+<div class="header">
+<h1>Mushwara</h1>
+<p>Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.</p>
+<button class="lang-btn" onclick="toggleLang()">Hindi / English</button>
+</div>
 <div class="tabs">
-  <div class="tab active" data-tab="post" id="tab-post">📝 Post Karo</div>
-  <div class="tab" data-tab="panchayat" id="tab-panchayat">🏘️ Panchayat</div>
-  <div class="tab" data-tab="top" id="tab-top">🔥 Top Bachao</div>
-  <div class="tab" data-tab="mera" id="tab-mera">📊 Mera Impact</div>
+<div class="tab active" data-tab="post" id="tab-post">✍️ Post Karo</div>
+<div class="tab" data-tab="panchayat" id="tab-panchayat">🏘️ Panchayat</div>
+<div class="tab" data-tab="top" id="tab-top">🔥 Top Bachao</div>
+<div class="tab" data-tab="mera" id="tab-mera">📊 Mera Impact</div>
 </div>
-
-<!-- TAB 1: POSTING -->
+<div class="wrap">
 <div class="tab-content active" id="content-post">
-<form id="mushwaraForm" class="form-card" novalidate="">
-<div class="section-label"><span class="num n1">1</span><span id="l1">MAINE KYA KIYA?</span></div>
-<textarea id="q1" required="" minlength="3" maxlength="1000" placeholder="Example: Give money to someone for business partnership / Bina Jane bharosa kiya"></textarea>
-<div class="helper">✅ Hindi, English, Hinglish, emoji sab chalega - No pattern error</div>
-
+<form id="mushwaraForm" class="form-card" novalidate>
+<div class="section-label"><span id="l1">1. MAINE KYA KIYA?</span></div>
+<textarea id="q1" required minlength="3" maxlength="1000" placeholder="Example: Kisi ko paise diye business ke liye"></textarea>
 <div class="row">
-<div><div class="section-label" style="margin-top:0"><span id="l-nuksaan">KITNA NUKSAAN?</span></div>
-<select id="nuksaan" class="select-custom"><option>₹10k</option><option>₹50k</option><option>₹1 Lakh</option><option selected="">₹2 Lakh+</option><option>₹5 Lakh+</option><option>₹10 Lakh+</option></select></div>
-<div><div class="section-label" style="margin-top:0"><span id="l-cat">CATEGORY</span></div>
-<select id="category" class="select-custom"><option>💼 Business</option><option selected="">💸 Paisa</option><option>🏠 Property</option><option>👥 Dosti / Family</option><option>📱 Online Scam</option><option>Other</option></select></div>
+<div><div class="section-label" style="margin-top:10px">KITNA NUKSAAN?</div>
+<select id="nuksaan" class="select-custom"><option>₹10k</option><option>₹50k</option><option>₹1 Lakh</option><option selected>₹2 Lakh+</option><option>₹5 Lakh+</option><option>₹10 Lakh+</option></select></div>
+<div><div class="section-label" style="margin-top:10px">CATEGORY</div>
+<select id="category" class="select-custom"><option>💼 Business</option><option selected>💸 Paisa</option><option>🏠 Property</option><option>👥 Dosti / Family</option><option>📱 Online Scam</option><option>Other</option></select></div>
 </div>
-
-<div class="section-label"><span class="num n2">2</span><span id="l2">GALTI KYA THI?</span></div>
-<textarea id="q2" required="" minlength="3" maxlength="1000" placeholder="Bina jane pehchane bharosa kar liya"></textarea>
-
-<div class="section-label"><span class="num n3">3</span><span id="l3">DUSRE KAISE BACHEN? (AAP YE MAT KARNA)</span></div>
-<textarea id="q3" required="" minlength="3" maxlength="1000" placeholder="Agreement lo, verification karo"></textarea>
-
-<button type="submit" class="submit-btn" id="submitBtn">🚀 <span id="btn-text">Community me Share Karo</span></button>
-<div class="helper" style="text-align:center;margin-top:8px">💾 Local + Cloud me save hoga</div>
+<div class="section-label"><span id="l2">2. GALTI KYA THI?</span></div>
+<textarea id="q2" required minlength="3" maxlength="1000" placeholder="Bina jane bharosa kar liya"></textarea>
+<div class="section-label"><span id="l3">3. DUSRE KAISE BACHEN?</span></div>
+<textarea id="q3" required minlength="3" maxlength="1000" placeholder="Aap ye mat karna, pehle check karo"></textarea>
+<button type="submit" class="submit-btn">✅ Share Anonymously</button>
+<div class="helper" style="text-align:center;color:#9B8567;font-size:12px;margin-top:8px">Hindi, English, Hinglish, emoji sab chalega</div>
 </form>
 </div>
-
-<!-- TAB 2: PANCHAYAT -->
-<div class="tab-content" id="content-panchayat"><div id="feed-panchayat"><h3 style="color:#E9D9B8;font-size:16px">🏘️ Panchayat - Sabki Stories <small style="color:#C4A484">(4)</small></h3><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
-<div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(0)">🤝 Thanks 12</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
-<div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(1)">🤝 Thanks 8</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹15k</span><span class="chip">📱 Online Scam</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
-<div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(2)">🤝 Thanks 24</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
-<div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(3)">🤝 Thanks 18</button></div>
-</div></div></div>
-
-<!-- TAB 3: TOP BACHAO -->
-<div class="tab-content" id="content-top"><div id="feed-top"><h3 style="color:#E9D9B8;font-size:16px">🔥 Top Bachao - Sabse helpful <small style="color:#C4A484">(4)</small></h3><div class="story">
-<div class="story-meta"><span class="chip">₹15k</span><span class="chip">📱 Online Scam</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya</p>
-<div class="q">GALTI KYA THI?</div><p>Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(2)">🤝 Thanks 24</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹5 Lakh+</span><span class="chip">🏠 Property</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Cousin ne bola property me invest kar, 2x hoga 6 mahine me</p>
-<div class="q">GALTI KYA THI?</div><p>Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(3)">🤝 Thanks 18</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💼 Business</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">हिंदी</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Dost ko business ke liye ₹2 lakh diye bina agreement ke</p>
-<div class="q">GALTI KYA THI?</div><p>Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(0)">🤝 Thanks 12</button></div>
-</div><div class="story">
-<div class="story-meta"><span class="chip">₹2 Lakh+</span><span class="chip">💸 Paisa</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">English</span></div>
-<div class="q">MAINE KYA KIYA?</div><p>Give money to someone for business partnership without knowing him well</p>
-<div class="q">GALTI KYA THI?</div><p>Lost money coz I gave money to someone for business partnership - I didn't know the person completely</p>
-<div class="q">DUSRE KAISE BACHEN?</div><p>Never give big amount without verification. Check background, take reference, start small, written proof is must</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(1)">🤝 Thanks 8</button></div>
-</div></div></div>
-
-<!-- TAB 4: MERA IMPACT -->
-<div class="tab-content" id="content-mera"><div id="feed-mera"><h3 style="color:#E9D9B8;font-size:16px">📊 Mera Impact</h3>
-<div class="story" style="background:linear-gradient(135deg,#FFF8E7,#FFFBEB);text-align:center">
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">0</div><div style="font-size:10px;color:var(--muted)">Stories</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">0</div><div style="font-size:10px;color:var(--muted)">Thanks</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">0+</div><div style="font-size:10px;color:var(--muted)">Bache</div></div>
+<div class="tab-content" id="content-panchayat"><div id="feed-panchayat"></div></div>
+<div class="tab-content" id="content-top"><div id="feed-top"></div></div>
+<div class="tab-content" id="content-mera"><div id="feed-mera"></div></div>
 </div>
-<p style="margin-top:12px;color:var(--muted);font-size:12px">Aapki wajah se 0+ log bache! 🙏</p>
-</div><div class="story" style="text-align:center;color:#9B8567">Abhi aapne koi story nahi dali<br><small>Post Karo me jaake apni galti share karo</small></div></div></div>
-
-</div>
-
-<div class="support-float" id="supportFloat"><a href="#" id="support-btn" onclick="handleSupport(event)">❤️ Support Mushwara - Your Choice</a></div>
-<div class="toast" id="toast"></div>
-
+<div id="toast"></div>
+<button id="supportFloat" onclick="handleSupport(event)">❤️ support mushwara community</button>
 <script>
-const CONFIG={GOOGLE_SHEET_URL:"",GITHUB_WORKER_URL:"",GITHUB_REPO:"mushwara/mushwara.github.io",CASHFREE_LINK:"PASTE_YOUR_CASHFREE_LINK_HERE"};
-
-const SAME_BIO = "Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.";
-
-
-const i18n={
-hi:{title:'Mushwara',subtitle:'Apni galti batao, dusre ka nuksaan roko.<br>Bolo anonymously, bachao sabko.',rule:'<strong>Community ka niyam:</strong> Galti batane se paisa bachta hai, chhupane se nahi. Yahan izzat rahegi, naam nahi.',l1:'MAINE KYA KIYA?',l2:'GALTI KYA THI?',l3:'DUSRE KAISE BACHEN? (AAP YE MAT KARNA)',nuksaan:'KITNA NUKSAAN?',cat:'CATEGORY',btn:'Community me Share Karo',support:'❤️ Support Mushwara - Your Choice',tabs:['📝 Post Karo','🏘️ Panchayat','🔥 Top Bachao','📊 Mera Impact']},
-en:{title:'Mushwara',subtitle:'Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.',rule:'<strong>Community rule:</strong> We don’t judge here. Speak truth so others are saved.',l1:'WHAT DID I DO?',l2:'WHAT WAS THE MISTAKE?',l3:'HOW CAN OTHERS AVOID?',nuksaan:'HOW MUCH LOSS?',cat:'CATEGORY',btn:'Share in Community',support:'❤️ Support Mushwara - Your Choice',tabs:['📝 Post','🏘️ Panchayat','🔥 Top Saves','📊 My Impact']}
-};
-let currentLang='hi',currentTab='post';
-function setLang(l){
-currentLang=l;const t=i18n[l];
-// Use SAME 2-line bio for both Hindi and English as user requested
-const twoLineBio = `Apni galti batao, dusre ka nuksaan roko.<br>Bolo anonymously, bachao sabko.`;
-document.getElementById('title').textContent=t.title;
-document.getElementById('subtitle').innerHTML=twoLineBio;
-document.getElementById('rule-text').innerHTML=t.rule;
-document.getElementById('l1').textContent=t.l1;
-document.getElementById('l2').textContent=t.l2;
-document.getElementById('l3').textContent=t.l3;
-document.getElementById('l-nuksaan').textContent=t.nuksaan;
-document.getElementById('l-cat').textContent=t.cat;
-document.getElementById('btn-text').textContent=t.btn;
-document.getElementById('support-btn').textContent=t.support;
-document.getElementById('tab-post').textContent=t.tabs[0];
-document.getElementById('tab-panchayat').textContent=t.tabs[1];
-document.getElementById('tab-top').textContent=t.tabs[2];
-document.getElementById('tab-mera').textContent=t.tabs[3];
-document.getElementById('btn-hi').className=l==='hi'?'active':'inactive';
-document.getElementById('btn-en').className=l==='en'?'active':'inactive';
-renderAll();
-}
-const DEFAULT_STORIES=[
-{q1:"Dost ko business ke liye ₹2 lakh diye bina agreement ke",nuksaan:"₹2 Lakh+",category:"💼 Business",thanks:12,q2:"Bina jane pehchane bharosa kar liya, baad me pata chala wo sabke saath aisa hi karta hai",q3:"Puri jaan pehchan ke bina kisi ko paisa mat do, hamesha likhit agreement lo, chhota amount se shuru karo",lang:"hi",ts:Date.now()-86400000*3},
-{q1:"Give money to someone for business partnership without knowing him well",nuksaan:"₹2 Lakh+",category:"💸 Paisa",thanks:8,q2:"Lost money coz I gave money to someone for business partnership - I didn't know the person completely",q3:"Never give big amount without verification. Check background, take reference, start small, written proof is must",lang:"en",ts:Date.now()-86400000*2},
-{q1:"Instagram ad dekh ke ₹15k ka phone order kiya, advance payment kar diya",nuksaan:"₹15k",category:"📱 Online Scam",thanks:24,q2:"Sasti deal dekh ke bina website check kiye paisa bhej diya, fake page tha, block kar diya",q3:"Kabhi bhi advance mat bhejo. COD lo, official website check karo, reviews dekho, Instagram pe blue tick dekho",lang:"hi",ts:Date.now()-86400000*1},
-{q1:"Cousin ne bola property me invest kar, 2x hoga 6 mahine me",nuksaan:"₹5 Lakh+",category:"🏠 Property",thanks:18,q2:"Bina papers dekhe, bina site visit ke paisa de diya. Property exist hi nahi karti thi, bas paper pe thi",q3:"Property me hamesha registry check karo, lawyer se verify karao, site visit bina paisa mat do, family pressure me decision mat lo",lang:"hi",ts:Date.now()-3600000*5}
-];
-function loadStories(){try{const s=JSON.parse(localStorage.getItem('mushwara_stories')||'[]');if(s.length===0){localStorage.setItem('mushwara_stories',JSON.stringify(DEFAULT_STORIES));return DEFAULT_STORIES;}return s;}catch{localStorage.setItem('mushwara_stories',JSON.stringify(DEFAULT_STORIES));return DEFAULT_STORIES;}}
-function getDeviceId(){try{let id=localStorage.getItem('mushwara_device_id');if(!id){id='dev_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);localStorage.setItem('mushwara_device_id',id);}return id;}catch{return 'dev_anon';}}
-function loadMyStories(){
-  try{
-    let my = JSON.parse(localStorage.getItem('mushwara_my_stories')||'[]');
-    if(my.length===0){
-      try{
-        const all = JSON.parse(localStorage.getItem('mushwara_stories')||'[]');
-        const defaultQ1 = DEFAULT_STORIES.map(d=>d.q1);
-        const myId = getDeviceId();
-        const userOnly = all.filter(s=> s.device_id===myId || !defaultQ1.includes(s.q1));
-        if(userOnly.length>0){
-          localStorage.setItem('mushwara_my_stories', JSON.stringify(userOnly));
-          return userOnly;
-        }
-      }catch(e){}
-    }
-    return my;
-  }catch{return [];}
-}
-function saveMyStories(l){localStorage.setItem('mushwara_my_stories',JSON.stringify(l));}
+const _SUPA_URL="https://xhrdulhydumtxotfkmdh.supabase.co";
+const _SUPA_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.[STRIPPED 127 bytes].V2dI_4LmHahhMT7cZycEgM3kqv0lIOCispIJY3omz8M";
+function _supaH(){return {'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json','Prefer':'return=representation'};}
+let currentLang='hi';let currentTab='post';
+function getDeviceId(){try{let id=localStorage.getItem('mushwara_device_id');if(!id){id='dev_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);localStorage.setItem('mushwara_device_id',id);}return id;}catch(e){return 'dev_unknown';}}
+function loadStories(){try{return JSON.parse(localStorage.getItem('mushwara_stories')||'[]');}catch(e){return [];}}
 function saveStories(l){localStorage.setItem('mushwara_stories',JSON.stringify(l));}
-function escapeHtml(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
-
-// ====== MUSHWARA SUPABASE FREE - NO DISRUPT - NO CARD ======
-async function syncFromSupabase(){
-  if(!window.MushwaraSupa || !window.MushwaraSupa.use) return false;
-  const client = window.MushwaraSupa.client;
-  try{
-    const {data,error}=await client.from('mushwara_stories').select('*').order('created_at',{ascending:false}).limit(100);
-    if(error) throw error;
-    if(data && data.length>0){
-      const list=data.map(d=>({q1:d.q1,q2:d.q2,q3:d.q3,nuksaan:d.nuksaan,category:d.category,thanks:d.thanks||0,lang:d.lang||'hi',ts:new Date(d.created_at).getTime(),_id:d.id,device_id:d.device_id||''}));
-      // MERGE - don't delete local my stories
-      const existing = JSON.parse(localStorage.getItem('mushwara_stories')||'[]');
-      const existingQ1 = new Set(list.map(x=>x.q1));
-      const myLocal = JSON.parse(localStorage.getItem('mushwara_my_stories')||'[]');
-      const merged = [...list];
-      // Keep my local stories that are not yet in Supabase
-      for(const s of myLocal){
-        if(!existingQ1.has(s.q1)) merged.push(s);
-      }
-      // Also keep any local non-default that not in supabase
-      const defaultQ1 = DEFAULT_STORIES.map(d=>d.q1);
-      for(const s of existing){
-        if(!defaultQ1.includes(s.q1) && !existingQ1.has(s.q1) && !merged.some(m=>m.q1===s.q1)){
-          merged.push(s);
-        }
-      }
-      localStorage.setItem('mushwara_stories', JSON.stringify(merged));
-      // RECOVER_MY: If Mera Impact is 0, recover from Supabase non-default stories
-      try{
-        const myNow = JSON.parse(localStorage.getItem('mushwara_my_stories')||'[]');
-        if(myNow.length===0){
-          const defaults = DEFAULT_STORIES.map(d=>d.q1);
-          const recovered = merged.filter(s=> !defaults.includes(s.q1));
-          if(recovered.length>0){
-            localStorage.setItem('mushwara_my_stories', JSON.stringify(recovered));
-          }
-        }
-      }catch(e){}
-      if(typeof renderAll==='function') renderAll();
-    }
-    // Realtime
-    try{ client.channel('mushwara_realtime').on('postgres_changes',{event:'*',schema:'public',table:'mushwara_stories'},()=>{ syncFromSupabase(); }).subscribe(); }catch(e){}
-    return true;
-  }catch(e){ console.log("Supabase sync error",e); return false; }
-}
-async function saveToSupabase(story){
-  if(!window.MushwaraSupa || !window.MushwaraSupa.use) return null;
-  try{
-    let {data,error}=await window.MushwaraSupa.client.from('mushwara_stories').insert([{q1:story.q1,q2:story.q2,q3:story.q3,nuksaan:story.nuksaan,category:story.category,thanks:0,lang:story.lang||'hi',device_id:story.device_id||getDeviceId()}]).select();
-    if(error && (String(error.message).includes('device_id') || String(error.message).includes('column'))){
-      const r2=await window.MushwaraSupa.client.from('mushwara_stories').insert([{q1:story.q1,q2:story.q2,q3:story.q3,nuksaan:story.nuksaan,category:story.category,thanks:0,lang:story.lang||'hi'}]).select();
-      data=r2.data; error=r2.error;
-    }
-    if(error) throw error;
-    return data?.[0]?.id;
-  }catch(e){ console.log("Supabase save error",e); return null; }
-}
-async function updateThanksSupabase(idx,newThanks){
-  if(!window.MushwaraSupa || !window.MushwaraSupa.use) return;
-  const stories=JSON.parse(localStorage.getItem('mushwara_stories')||'[]'); const s=stories[idx]; if(!s||!s._id) return;
-  try{ await window.MushwaraSupa.client.from('mushwara_stories').update({thanks:newThanks}).eq('id',s._id); }catch(e){ console.log(e); }
-}
-async function deleteFromSupabase(idx){
-  if(!window.MushwaraSupa || !window.MushwaraSupa.use) return;
-  const stories=JSON.parse(localStorage.getItem('mushwara_stories')||'[]'); const s=stories[idx]; if(!s||!s._id) return;
-  try{ await window.MushwaraSupa.client.from('mushwara_stories').delete().eq('id',s._id); }catch(e){ console.log(e); }
-}
-setTimeout(()=>{ syncFromSupabase(); }, 800);
-setTimeout(()=>{ try{ syncFromSupabase(); if(typeof renderAll==='function') renderAll(); }catch(e){} }, 2200);
-
-function handleSupport(e){
-  e.preventDefault();
-  showToast('❤️ Support coming soon - jaldi wapas aayega 🙏');
-  return false;
-}
-// ============================================================
-
+function loadMyStories(){try{let my=JSON.parse(localStorage.getItem('mushwara_my_stories')||'[]');if(my.length===0){const all=loadStories();const myId=getDeviceId();const mine=all.filter(s=>s.device_id===myId);if(mine.length>0){localStorage.setItem('mushwara_my_stories',JSON.stringify(mine));return mine;}}return my;}catch(e){return [];}}
+function saveMyStories(l){localStorage.setItem('mushwara_my_stories',JSON.stringify(l));}
+function escapeHtml(s){return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');}
 function showToast(m){const t=document.getElementById('toast');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),3000);}
-function doThanks(idx){const stories=loadStories();if(stories[idx]){stories[idx].thanks=(stories[idx].thanks||0)+1;saveStories(stories);showToast('🤝 Thanks! '+stories[idx].thanks+' logon ne thanks kaha');renderAll(); updateThanksSupabase(idx, stories[idx].thanks);}}
-
-function doDelete(idx){ if(!confirm(currentLang==='hi'?'Delete karna hai?':'Delete this story?')) return; const stories=loadStories(); if(!stories[idx]) return; const delQ1=stories[idx].q1; deleteFromSupabase(idx); stories.splice(idx,1); saveStories(stories); const myS=loadMyStories().filter(s=>s.q1!==delQ1); saveMyStories(myS); showToast('🗑️ Deleted'); renderAll(); }
-
-function renderStoryCard(s,realIdx,showDelete){
-const delBtn = showDelete ? `<button class="delete-btn" onclick="doDelete(${realIdx})">🗑️ Delete</button>` : '';
-return `<div class="story">
-<div class="story-meta"><span class="chip">${escapeHtml(s.nuksaan||'₹2 Lakh+')}</span><span class="chip">${escapeHtml(s.category||'💸 Paisa')}</span><span class="chip">Anonymous</span><span class="chip" style="background:var(--maroon);color:var(--card)">${s.lang==='hi'?'हिंदी':'English'}</span></div>
-<div class="q">${currentLang==='hi'?'MAINE KYA KIYA?':'WHAT DID I DO?'}</div><p>${escapeHtml(s.q1)}</p>
-<div class="q">${currentLang==='hi'?'GALTI KYA THI?':'WHAT WAS THE MISTAKE?'}</div><p>${escapeHtml(s.q2)}</p>
-<div class="q">${currentLang==='hi'?'DUSRE KAISE BACHEN?':'HOW TO AVOID?'}</div><p>${escapeHtml(s.q3)}</p>
-<div class="action-row"><button class="thanks-btn" onclick="doThanks(${realIdx})">🤝 Thanks ${s.thanks||0}</button>${delBtn}</div>
-</div>`;
-}
-
-
-
-
-
-function renderAll(){
-const stories=loadStories();
-// Panchayat - all
-let htmlP=`<h3 style="color:#E9D9B8;font-size:16px">🏘️ Panchayat - Sabki Stories <small style="color:#C4A484">(${stories.length})</small></h3>`;
-if(stories.length===0) htmlP+=`<div class="story" style="text-align:center;color:#9B8567">Abhi koi story nahi</div>`;
-else stories.forEach((s,i)=>{htmlP+=renderStoryCard(s, stories.indexOf(s), false);});
-document.getElementById('feed-panchayat').innerHTML=htmlP;
-
-// Top - sorted by thanks
-// Top - sorted by thanks
-const topSorted=[...stories].sort((a,b)=>(b.thanks||0)-(a.thanks||0)).slice(0,10);
-let htmlT=`<h3 style="color:#E9D9B8;font-size:16px">🔥 Top Bachao - Sabse helpful <small style="color:#C4A484">(${topSorted.length})</small></h3>`;
-if(topSorted.length===0) htmlT+=`<div class="story" style="text-align:center">Koi story nahi</div>`;
-else topSorted.forEach(s=>{htmlT+=renderStoryCard(s, stories.indexOf(s), false);});
-document.getElementById('feed-top').innerHTML=htmlT;
-
-// Mera Impact - ONLY MY STORIES
-const myStories = loadMyStories();
-let htmlM=`<h3 style="color:#E9D9B8;font-size:16px">📊 Mera Impact</h3>
-<div class="story" style="background:linear-gradient(135deg,#FFF8E7,#FFFBEB);text-align:center">
-<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px">
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${myStories.length}</div><div style="font-size:10px;color:var(--muted)">Stories</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${myStories.reduce((a,b)=>a+(b.thanks||0),0)}</div><div style="font-size:10px;color:var(--muted)">Thanks</div></div>
-<div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${myStories.length*3}+</div><div style="font-size:10px;color:var(--muted)">Bache</div></div>
-</div>
-<p style="margin-top:12px;color:var(--muted);font-size:12px">Aapki wajah se ${myStories.length*3}+ log bache! 🙏</p>
-</div>`;
-if(myStories.length===0) htmlM+=`<div class="story" style="text-align:center;color:#9B8567">Abhi aapne koi story nahi dali<br><small>Post Karo me jaake apni galti share karo</small></div>`;
-else myStories.forEach((s,i)=>{ 
-  const realIdx = stories.findIndex(st=> st.content===s.content && st.ts===s.ts);
-  htmlM+=renderStoryCard(s, realIdx>=0?realIdx:i, true); 
-});
-document.getElementById('feed-mera').innerHTML=htmlM;
-}
-
-// Form submit
-document.getElementById('mushwaraForm').addEventListener('submit',async function(e){
-e.preventDefault();
-const q1=document.getElementById('q1').value.trim();
-const q2=document.getElementById('q2').value.trim();
-const q3=document.getElementById('q3').value.trim();
-const nuksaan=document.getElementById('nuksaan').value;
-const category=document.getElementById('category').value;
-if(q1.length<3||q2.length<3||q3.length<3){showToast('Kam se kam 3 akshar likho');return;}
-const story={q1,q2,q3,nuksaan,category,thanks:0,lang:currentLang,ts:Date.now()};
-const stories=loadStories();stories.unshift(story);saveStories(stories); const myS=loadMyStories();myS.unshift(story);saveMyStories(myS); saveToSupabase(story);
-showToast('✅ Story shared! Panchayat me chali gayi');
-this.reset();document.querySelectorAll('textarea').forEach(tx=>tx.style.height='70px');
-renderAll();
-switchTab('panchayat');
-});
-
-// Tabs switching
-function switchTab(tabName){
-currentTab=tabName;
-document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
-document.getElementById('tab-'+tabName).classList.add('active');
-document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
-document.getElementById('content-'+tabName).classList.add('active');
-if(tabName!=='post') renderAll();
-}
-document.querySelectorAll('.tab').forEach(tab=>{
-tab.addEventListener('click',()=>{switchTab(tab.dataset.tab);});
-});
-
-// Auto resize
-document.querySelectorAll('textarea').forEach(tx=>{
-tx.addEventListener('input',()=>{tx.style.height='auto';tx.style.height=Math.max(70,tx.scrollHeight)+'px';})
-});
-
-// Support button
-const supportFloat=document.getElementById('supportFloat');
-function updateSupportBtn(){
-  const curr = window.scrollY;
-  if(curr < 100){ supportFloat.classList.add('hide'); } else { supportFloat.classList.remove('hide'); }
-}
-window.addEventListener('scroll', updateSupportBtn, {passive:true});
-setTimeout(()=>{ supportFloat.classList.remove('hide'); updateSupportBtn(); }, 800);
-
-renderAll();
-</script>
-  <script>
-// FIX - Supabase Direct, library ki zaroorat nahi
-const _SUPA_URL = "https://xhrdulhydumtxotfkmdh.supabase.co";
-const _SUPA_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.[STRIPPED 127 bytes].V2dI_4LmHahhMT7cZycEgM3kqv0lIOCispIJY3omz8M";
-function _supaH(){ return {'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json','Prefer':'return=representation'}; }
-window.MushwaraSupa = { use: true };
+function toggleLang(){currentLang=currentLang==='hi'?'en':'hi';document.getElementById('l1').textContent=currentLang==='hi'?'1. MAINE KYA KIYA?':'1. WHAT DID I DO?';document.getElementById('l2').textContent=currentLang==='hi'?'2. GALTI KYA THI?':'2. WHAT WAS THE MISTAKE?';document.getElementById('l3').textContent=currentLang==='hi'?'3. DUSRE KAISE BACHEN?':'3. HOW TO AVOID?';renderAll();}
 async function syncFromSupabase(){
   try{
-    const r = await fetch(_SUPA_URL+'/rest/v1/mushwara_stories?select=*&order=created_at.desc&limit=100', {headers:_supaH()});
+    const r=await fetch(_SUPA_URL+'/rest/v1/mushwara_stories?select=*&order=created_at.desc&limit=100',{headers:_supaH()});
     if(!r.ok) return false;
-    const data = await r.json();
+    const data=await r.json();
     if(data && data.length>0){
-      const list = data.map(d=>({q1:d.q1||'',q2:d.q2||'',q3:d.q3||'',nuksaan:d.nuksaan||'₹2 Lakh+',category:d.category||'💸 Paisa',thanks:d.thanks||0,lang:d.lang||'hi',ts:new Date(d.created_at).getTime(),_id:d.id}));
-      localStorage.setItem('mushwara_stories', JSON.stringify(list));
-      if(typeof renderAll==='function') renderAll();
+      const oldMy=loadMyStories();
+      const list=data.map(d=>({q1:d.q1||'',q2:d.q2||'',q3:d.q3||'',nuksaan:d.nuksaan||'₹2 Lakh+',category:d.category||'💸 Paisa',thanks:d.thanks||0,lang:d.lang||'hi',ts:new Date(d.created_at).getTime(),device_id:d.device_id||'',views:d.views||0,_id:d.id}));
+      saveStories(list);
+      if(oldMy.length>0) saveMyStories(oldMy);
+      renderAll();
     }
     return true;
-  }catch(e){ console.log(e); return false; }
+  }catch(e){return false;}
 }
 async function saveToSupabase(story){
   try{
-    const r = await fetch(_SUPA_URL+'/rest/v1/mushwara_stories', {method:'POST', headers:_supaH(), body: JSON.stringify([{q1:story.q1,q2:story.q2,q3:story.q3,nuksaan:story.nuksaan,category:story.category,thanks:0,lang:story.lang||'hi',device_id:getDeviceId()
+    const r=await fetch(_SUPA_URL+'/rest/v1/mushwara_stories',{method:'POST',headers:_supaH(),body:JSON.stringify([{q1:story.q1,q2:story.q2,q3:story.q3,nuksaan:story.nuksaan,category:story.category,thanks:0,lang:story.lang||'hi',device_id:getDeviceId(),views:0}])});
     if(!r.ok) throw new Error(await r.text());
-    const d = await r.json(); return d?.[0]?.id;
-  }catch(e){ console.log(e); return null; }
+    const d=await r.json();return d?.[0]?.id||null;
+  }catch(e){console.log(e);return null;}
 }
 async function updateThanksSupabase(idx,newThanks){
-  const stories=JSON.parse(localStorage.getItem('mushwara_stories')||'[]'); const s=stories[idx]; if(!s||!s._id) return;
-  try{ await fetch(_SUPA_URL+'/rest/v1/mushwara_stories?id=eq.'+s._id, {method:'PATCH', headers:_supaH(), body: JSON.stringify({thanks:newThanks})}); }catch(e){}
+  const stories=loadStories();const s=stories[idx];if(!s||!s._id) return;
+  try{await fetch(_SUPA_URL+'/rest/v1/mushwara_stories?id=eq.'+s._id,{method:'PATCH',headers:_supaH(),body:JSON.stringify({thanks:newThanks})});}catch(e){}
 }
 async function deleteFromSupabase(idx){
-  const stories=JSON.parse(localStorage.getItem('mushwara_stories')||'[]'); const s=stories[idx]; if(!s||!s._id) return;
-  try{ await fetch(_SUPA_URL+'/rest/v1/mushwara_stories?id=eq.'+s._id, {method:'DELETE', headers:_supaH()}); }catch(e){}
+  const stories=loadStories();const s=stories[idx];if(!s||!s._id) return;
+  try{await fetch(_SUPA_URL+'/rest/v1/mushwara_stories?id=eq.'+s._id,{method:'DELETE',headers:_supaH()});}catch(e){}
 }
-setTimeout(syncFromSupabase, 1000);
-</script>
-  <script>
-// FIX 2 - Thanks/Story wapas + Views real, baaki same
-async function syncFromSupabase(){
-  try{
-    const r = await fetch("https://xhrdulhydumtxotfkmdh.supabase.co/rest/v1/mushwara_stories?select=*&order=created_at.desc&limit=100", {headers:{'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json'}});
-    if(!r.ok) return false;
-    const data = await r.json();
-    if(data && data.length>0){
-      const oldMy = loadMyStories();
-      const list = data.map(d=>({q1:d.q1||'',q2:d.q2||'',q3:d.q3||'',nuksaan:d.nuksaan||'₹2 Lakh+',category:d.category||'💸 Paisa',thanks:d.thanks||0,lang:d.lang||'hi',ts:new Date(d.created_at).getTime(),device_id:d.device_id||'',views:d.views||0,_id:d.id}));
-      localStorage.setItem('mushwara_stories', JSON.stringify(list));
-      if(oldMy.length>0) localStorage.setItem('mushwara_my_stories', JSON.stringify(oldMy));
-      if(typeof renderAll==='function') renderAll();
-    }
-    return true;
-  }catch(e){ return false; }
+function doThanks(idx){
+  const stories=loadStories();if(!stories[idx]) return;
+  stories[idx].thanks=(stories[idx].thanks||0)+1;saveStories(stories);
+  const my=loadMyStories();const mIdx=my.findIndex(m=>m._id && stories[idx]._id && m._id===stories[idx]._id);if(mIdx>=0){my[mIdx].thanks=stories[idx].thanks;saveMyStories(my);}
+  else{const byQ=my.findIndex(m=>m.q1===stories[idx].q1 && m.q2===stories[idx].q2);if(byQ>=0){my[byQ].thanks=stories[idx].thanks;saveMyStories(my);}}
+  updateThanksSupabase(idx,stories[idx].thanks);
+  showToast('🤝 Thanks! '+stories[idx].thanks+' logon ne thanks kaha');
+  renderAll();
 }
-function patchMeraViews(){
-  try{
-    const feed = document.getElementById('feed-mera'); if(!feed) return;
-    const summary = feed.querySelector('.story'); if(!summary) return;
-    const grid = summary.querySelector('div[style*="grid-template-columns"]');
-    if(!grid || grid.children.length<3) return;
-    const my = loadMyStories(); const all = loadStories();
-    let totalViews = 0;
-    my.forEach(ms=>{ const f = all.find(a=> a._id && ms._id && a._id===ms._id) || all.find(a=> a.q1===ms.q1 && a.q2===ms.q2); if(f) totalViews += (f.views||0); });
-    const third = grid.children[2];
-    const numDiv = third.querySelector('div'); const labelDiv = third.querySelectorAll('div')[1];
-    if(numDiv) numDiv.textContent = totalViews;
-    if(labelDiv) labelDiv.textContent = 'Views';
-    const p = summary.querySelector('p'); if(p) p.textContent = 'Aapki stories ko '+totalViews+' baar dekha gaya! 👀';
-  }catch(e){}
+function doDelete(idx){
+  if(!confirm(currentLang==='hi'?'Delete karna hai?':'Delete this story?')) return;
+  const stories=loadStories();if(!stories[idx]) return;
+  const delQ1=stories[idx].q1;deleteFromSupabase(idx);
+  stories.splice(idx,1);saveStories(stories);
+  let my=loadMyStories();my=my.filter(m=>m.q1!==delQ1);saveMyStories(my);
+  showToast('Deleted');renderAll();
 }
-const _origRender = renderAll;
-renderAll = function(){ _origRender(); patchMeraViews(); bumpViewsOnce(); };
+function renderStoryCard(s,realIdx,showDelete){
+  const delBtn=showDelete?`<button class="delete-btn" onclick="doDelete(${realIdx})">🗑️ Delete</button>`:'';
+  return `<div class="story"><div><span class="chip">${escapeHtml(s.nuksaan||'₹2 Lakh+')}</span><span class="chip">${escapeHtml(s.category||'💸 Paisa')}</span><span class="chip">Anonymous</span></div><div class="q">${currentLang==='hi'?'MAINE KYA KIYA?':'WHAT DID I DO?'}</div><p>${escapeHtml(s.q1)}</p><div class="q">${currentLang==='hi'?'GALTI KYA THI?':'WHAT WAS THE MISTAKE?'}</div><p>${escapeHtml(s.q2)}</p><div class="q">${currentLang==='hi'?'DUSRE KAISE BACHEN?':'HOW TO AVOID?'}</div><p>${escapeHtml(s.q3)}</p><div class="action-row"><button class="thanks-btn" onclick="doThanks(${realIdx})">🤝 Thanks ${s.thanks||0}</button>${delBtn}</div></div>`;
+}
+function renderAll(){
+  const stories=loadStories();
+  let htmlP=`<h3 style="color:#800020">🏘️ Panchayat - Sabki Stories <small>(${stories.length})</small></h3>`;
+  if(stories.length===0) htmlP+=`<div class="story" style="text-align:center;color:#9B8567">Abhi koi story nahi</div>`;
+  else stories.forEach((s,i)=>{htmlP+=renderStoryCard(s,i,false);});
+  document.getElementById('feed-panchayat').innerHTML=htmlP;
+  const topSorted=[...stories].sort((a,b)=>(b.thanks||0)-(a.thanks||0)).slice(0,10);
+  let htmlT=`<h3 style="color:#800020">🔥 Top Bachao - Sabse helpful <small>(${topSorted.length})</small></h3>`;
+  if(topSorted.length===0) htmlT+=`<div class="story" style="text-align:center">Koi story nahi</div>`;
+  else topSorted.forEach(s=>{htmlT+=renderStoryCard(s,stories.indexOf(s),false);});
+  document.getElementById('feed-top').innerHTML=htmlT;
+  const myStories=loadMyStories();
+  const totalThanks=myStories.reduce((a,b)=>a+(b.thanks||0),0);
+  let totalViews=0;myStories.forEach(ms=>{const f=stories.find(a=>a._id && ms._id && a._id===ms._id)||stories.find(a=>a.q1===ms.q1 && a.q2===ms.q2);if(f) totalViews+=(f.views||0);});
+  let htmlM=`<h3 style="color:#800020">📊 Mera Impact</h3><div class="story" style="background:linear-gradient(135deg,#FFF8E7,#FFFBEB);text-align:center"><div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px"><div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${myStories.length}</div><div style="font-size:10px;color:var(--muted)">Stories</div></div><div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${totalThanks}</div><div style="font-size:10px;color:var(--muted)">Thanks</div></div><div><div style="font-size:26px;font-weight:900;color:var(--maroon)">${totalViews}</div><div style="font-size:10px;color:var(--muted)">Views</div></div></div><p style="margin-top:12px;color:var(--muted);font-size:12px">Aapki stories ko ${totalViews} baar dekha gaya! 👀</p></div>`;
+  if(myStories.length===0) htmlM+=`<div class="story" style="text-align:center;color:#9B8567">Abhi aapne koi story nahi dali<br><small>Post Karo me jaake apni galti share karo</small></div>`;
+  else myStories.forEach((s,i)=>{const realIdx=stories.findIndex(st=>st._id && s._id ? st._id===s._id : st.q1===s.q1);htmlM+=renderStoryCard(s,realIdx>=0?realIdx:i,true);});
+  document.getElementById('feed-mera').innerHTML=htmlM;
+  bumpViewsOnce();
+}
 async function bumpViewsOnce(){
   try{
-    const all = loadStories(); const seen = JSON.parse(localStorage.getItem('mushwara_seen')||'[]'); let changed = false;
-    for(let s of all){ if(!s._id) continue; const key = s._id + '_' + new Date().toDateString(); if(seen.includes(key)) continue; seen.push(key); changed = true; s.views = (s.views||0)+1; fetch("https://xhrdulhydumtxotfkmdh.supabase.co/rest/v1/mushwara_stories?id=eq."+s._id, {method:'PATCH', headers:{'apikey':_SUPA_KEY,'Authorization':'Bearer '+_SUPA_KEY,'Content-Type':'application/json'}, body: JSON.stringify({views:s.views})}); }
-    if(changed){ localStorage.setItem('mushwara_seen', JSON.stringify(seen)); saveStories(all); }
+    const all=loadStories();const seen=JSON.parse(localStorage.getItem('mushwara_seen')||'[]');let changed=false;
+    for(let s of all){if(!s._id) continue;const key=s._id+'_'+new Date().toDateString();if(seen.includes(key)) continue;seen.push(key);changed=true;s.views=(s.views||0)+1;fetch(_SUPA_URL+'/rest/v1/mushwara_stories?id=eq.'+s._id,{method:'PATCH',headers:_supaH(),body:JSON.stringify({views:s.views})});}
+    if(changed){localStorage.setItem('mushwara_seen',JSON.stringify(seen));saveStories(all);}
   }catch(e){}
 }
-setTimeout(syncFromSupabase, 800);
+document.getElementById('mushwaraForm').addEventListener('submit',async function(e){
+  e.preventDefault();
+  const q1=document.getElementById('q1').value.trim();const q2=document.getElementById('q2').value.trim();const q3=document.getElementById('q3').value.trim();
+  const nuksaan=document.getElementById('nuksaan').value;const category=document.getElementById('category').value;
+  if(q1.length<3||q2.length<3||q3.length<3){showToast('Kam se kam 3 akshar likho');return;}
+  const story={q1,q2,q3,nuksaan,category,thanks:0,lang:currentLang,ts:Date.now(),device_id:getDeviceId(),views:0};
+  const stories=loadStories();stories.unshift(story);saveStories(stories);
+  const myS=loadMyStories();myS.unshift(story);saveMyStories(myS);
+  const newId=await saveToSupabase(story);if(newId){story._id=newId;saveStories(stories);saveMyStories(myS);}
+  showToast('✅ Story shared! Panchayat me chali gayi');
+  this.reset();renderAll();switchTab('panchayat');
+});
+function switchTab(tabName){
+  currentTab=tabName;
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tabName).classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(c=>c.classList.remove('active'));
+  document.getElementById('content-'+tabName).classList.add('active');
+  if(tabName!=='post') renderAll();
+}
+document.querySelectorAll('.tab').forEach(tab=>{tab.addEventListener('click',()=>{switchTab(tab.dataset.tab);});});
+document.querySelectorAll('textarea').forEach(tx=>{tx.addEventListener('input',()=>{tx.style.height='auto';tx.style.height=Math.max(70,tx.scrollHeight)+'px';})});
+function handleSupport(e){e.preventDefault();showToast('❤️ Support coming soon - jaldi wapas aayega 🙏');return false;}
+const supportFloat=document.getElementById('supportFloat');
+function updateSupportBtn(){const curr=window.scrollY;if(curr<100){supportFloat.classList.add('hide');}else{supportFloat.classList.remove('hide');}}
+window.addEventListener('scroll',updateSupportBtn,{passive:true});
+setTimeout(()=>{supportFloat.classList.remove('hide');updateSupportBtn();},800);
+renderAll();
+setTimeout(syncFromSupabase,800);
+setInterval(syncFromSupabase,15000);
 </script>
 </body>
 </html>
