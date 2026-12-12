@@ -232,27 +232,18 @@ async function deleteFromSupabase(idx){
   const s=loadStories()[idx]; if(!s||!s._id) return;
   try{await fetch(FIREBASE_URL+'/stories/'+s._id+'.json',{method:'DELETE'});}catch(e){}
 }
-async function bumpViewsOnce(){
+    // SAVE wrapper - har post pakki Firebase me jayegi
+const _origSaveStories = saveStories;
+saveStories = function(list){
+  try{_origSaveStories(list);}catch(e){}
   try{
-    const all=loadStories(); const seen=JSON.parse(localStorage.getItem('mushwara_seen')||'[]'); let changed=false;
-    for(let s of all){ if(!s._id) continue; const key=s._id+'_'+new Date().toDateString(); if(seen.includes(key)) continue; seen.push(key); changed=true; s.views=(s.views||0)+1; fetch(FIREBASE_URL+'/stories/'+s._id+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({views:s.views})}); }
-    if(changed){ localStorage.setItem('mushwara_seen',JSON.stringify(seen)); saveStories(all); }
+    const last = list && list[0];
+    if(last && last.q1 && !last._fb){
+      last._fb = 1;
+      fetch(FIREBASE_URL+'/stories.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q1:last.q1,q2:last.q2,q3:last.q3,nuksaan:last.nuksaan,category:last.category,thanks:0,lang:last.lang||'hi',device_id:getDeviceId(),views:0,ts:last.ts||Date.now()})}).then(()=>setTimeout(syncFromSupabase,1000));
+    }
   }catch(e){}
-}
-setTimeout(syncFromSupabase,800);
-    // FORCE Firebase write - har nayi post pakki jayegi
-const _form=document.querySelector('form');
-if(_form && !_form.dataset.fb){
-  _form.dataset.fb='1';
-  _form.addEventListener('submit', ()=>{
-    setTimeout(async ()=>{
-      const all=loadStories(); const last=all[0];
-      if(!last || last._fb) return; last._fb=1;
-      await fetch(FIREBASE_URL+'/stories.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q1:last.q1,q2:last.q2,q3:last.q3,nuksaan:last.nuksaan,category:last.category,thanks:0,lang:last.lang||'hi',device_id:getDeviceId(),views:0,ts:Date.now()})});
-      setTimeout(syncFromSupabase,1200);
-    },300);
-  });
-}
+};
 </script>
 </body>
 </html>
