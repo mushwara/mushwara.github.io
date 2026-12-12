@@ -207,5 +207,39 @@ renderAll();
 setTimeout(syncFromSupabase,800);
 setInterval(syncFromSupabase,15000);
 </script>
+  <script>
+// FIREBASE STORAGE
+const FIREBASE_URL = "https://mushwara-9ce37-default-rtdb.firebaseio.com";
+async function syncFromSupabase(){
+  try{
+    const r=await fetch(FIREBASE_URL+'/stories.json'); if(!r.ok) return false;
+    const data=await r.json(); if(!data) return true;
+    const list=Object.entries(data).map(([id,d])=>({q1:d.q1||'',q2:d.q2||'',q3:d.q3||'',nuksaan:d.nuksaan||'₹2 Lakh+',category:d.category||'💸 Paisa',thanks:d.thanks||0,lang:d.lang||'hi',ts:d.ts||Date.now(),device_id:d.device_id||'',views:d.views||0,_id:id})).sort((a,b)=>b.ts-a.ts);
+    saveStories(list); renderAll(); return true;
+  }catch(e){return false;}
+}
+async function saveToSupabase(story){
+  try{
+    const r=await fetch(FIREBASE_URL+'/stories.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q1:story.q1,q2:story.q2,q3:story.q3,nuksaan:story.nuksaan,category:story.category,thanks:0,lang:story.lang||'hi',device_id:getDeviceId(),views:0,ts:Date.now()})});
+    const d=await r.json(); return d.name||null;
+  }catch(e){return null;}
+}
+async function updateThanksSupabase(idx,newThanks){
+  const s=loadStories()[idx]; if(!s||!s._id) return;
+  try{await fetch(FIREBASE_URL+'/stories/'+s._id+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({thanks:newThanks})});}catch(e){}
+}
+async function deleteFromSupabase(idx){
+  const s=loadStories()[idx]; if(!s||!s._id) return;
+  try{await fetch(FIREBASE_URL+'/stories/'+s._id+'.json',{method:'DELETE'});}catch(e){}
+}
+async function bumpViewsOnce(){
+  try{
+    const all=loadStories(); const seen=JSON.parse(localStorage.getItem('mushwara_seen')||'[]'); let changed=false;
+    for(let s of all){ if(!s._id) continue; const key=s._id+'_'+new Date().toDateString(); if(seen.includes(key)) continue; seen.push(key); changed=true; s.views=(s.views||0)+1; fetch(FIREBASE_URL+'/stories/'+s._id+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({views:s.views})}); }
+    if(changed){ localStorage.setItem('mushwara_seen',JSON.stringify(seen)); saveStories(all); }
+  }catch(e){}
+}
+setTimeout(syncFromSupabase,800);
+</script>
 </body>
 </html>
