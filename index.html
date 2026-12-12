@@ -210,6 +210,7 @@ setTimeout(syncFromSupabase,800);
     (function(){const h=setTimeout(()=>{},0); for(let i=0;i<h;i++) clearInterval(i);})();
 // FIREBASE STORAGE
 const FIREBASE_URL = "https://mushwara-9ce37-default-rtdb.firebaseio.com";
+    alert("Firebase ON");
 async function syncFromSupabase(){
   try{
     const r=await fetch(FIREBASE_URL+'/stories.json'); if(!r.ok) return false;
