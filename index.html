@@ -240,6 +240,19 @@ async function bumpViewsOnce(){
   }catch(e){}
 }
 setTimeout(syncFromSupabase,800);
+    // FORCE Firebase write - har nayi post pakki jayegi
+const _form=document.getElementById('mushwaraForm');
+if(_form && !_form.dataset.fb){
+  _form.dataset.fb='1';
+  _form.addEventListener('submit', ()=>{
+    setTimeout(async ()=>{
+      const all=loadStories(); const last=all[0];
+      if(!last || last._fb) return; last._fb=1;
+      await fetch(FIREBASE_URL+'/stories.json',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({q1:last.q1,q2:last.q2,q3:last.q3,nuksaan:last.nuksaan,category:last.category,thanks:0,lang:last.lang||'hi',device_id:getDeviceId(),views:0,ts:Date.now()})});
+      setTimeout(syncFromSupabase,1200);
+    },300);
+  });
+}
 </script>
 </body>
 </html>
