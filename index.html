@@ -241,7 +241,7 @@ async function bumpViewsOnce(){
 }
 setTimeout(syncFromSupabase,800);
     // FORCE Firebase write - har nayi post pakki jayegi
-const _form=document.getElementById('mushwaraForm');
+const _form=document.querySelector('form');
 if(_form && !_form.dataset.fb){
   _form.dataset.fb='1';
   _form.addEventListener('submit', ()=>{
