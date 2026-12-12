@@ -72,7 +72,7 @@ textarea{width:100%;min-height:70px;border:1px solid #D9C9A8;border-radius:10px;
 <div id="toast"></div>
 <button id="supportFloat" onclick="handleSupport(event)">❤️ support mushwara community</button>
 <script>
-const FIREBASE_URL="https://mushwara-9ce37-default-rtdb.firebaseio.com";
+const FIREBASE_URL="https://mushwara-9ce37-default-rtdb.asia-southeast1.firebasedatabase.app";
 let currentLang='hi';
 function getDeviceId(){try{let id=localStorage.getItem('mushwara_device_id');if(!id){id='dev_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);localStorage.setItem('mushwara_device_id',id);}return id;}catch(e){return 'dev_unknown';}}
 function loadStories(){try{return JSON.parse(localStorage.getItem('mushwara_stories')||'[]');}catch(e){return [];}}
