@@ -111,7 +111,9 @@ async function saveToFirebase(story){
 function doThanks(idx){
   const stories=loadStories(); if(!stories[idx]) return;
   stories[idx].thanks=(stories[idx].thanks||0)+1; saveStories(stories);
-  const my=loadMyStories(); const mIdx=my.findIndex(m=>m._id && stories[idx]._id && m._id===stories[idx]._id); if(mIdx>=0){my[mIdx].thanks=stories[idx].thanks; saveMyStories(my);}
+  const my=loadMyStories();
+  let mIdx=my.findIndex(m=> (m._id && stories[idx]._id && m._id===stories[idx]._id) || (m.q1===stories[idx].q1 && m.q2===stories[idx].q2));
+  if(mIdx>=0){ my[mIdx].thanks=stories[idx].thanks; my[mIdx]._id=stories[idx]._id; saveMyStories(my); }
   const s=stories[idx]; if(s._id) fetch(FIREBASE_URL+'/stories/'+s._id+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({thanks:s.thanks})});
   showToast('🤝 Thanks! '+stories[idx].thanks+' logon ne thanks kaha'); renderAll();
 }
@@ -126,7 +128,7 @@ function doDelete(idx){
 }
 function renderStoryCard(s,realIdx,showDelete){
   const delBtn=showDelete?`<button class="delete-btn" onclick="doDelete(${realIdx})">🗑️ Delete</button>`:'';
-  return `<div class="story"><div><span class="chip">${escapeHtml(s.nuksaan||'₹2 Lakh+')}</span><span class="chip">${escapeHtml(s.category||'💸 Paisa')}</span><span class="chip">Anonymous</span></div><div class="q">${currentLang==='hi'?'MAINE KYA KIYA?':'WHAT DID I DO?'}</div><p>${escapeHtml(s.q1)}</p><div class="q">${currentLang==='hi'?'GALTI KYA THI?':'WHAT WAS THE MISTAKE?'}</div><p>${escapeHtml(s.q2)}</p><div class="q">${currentLang==='hi'?'DUSRE KAISE BACHEN?':'HOW TO AVOID?'}</div><p>${escapeHtml(s.q3)}</p><div class="action-row"><button class="thanks-btn" onclick="doThanks(${realIdx})">🤝 Thanks ${s.thanks||0}</button>${delBtn}</div></div>`;
+  return `<div class="story"><div><span class="chip">${escapeHtml(s.nuksaan||'₹2 Lakh+')}</span><span class="chip">${escapeHtml(s.category||'💸 Paisa')}</span><span class="chip">Anonymous</span></div><div class="q">${currentLang==='hi'?'MAINE KYA KIYA?':'WHAT DID I DO?'}</div><p>${escapeHtml(s.q1)}</p><div class="q">${currentLang==='hi'?'GALTI KYA THI?':'WHAT WAS THE MISTAKE?'}</div><p>${escapeHtml(s.q2)}</p><div class="q">${currentLang==='hi'?'DUSRE KAISE BACHEN?':'HOW TO AVOID?'}</div><p>${escapeHtml(s.q3)}</p><div class="action-row"><button class="thanks-btn" onclick="doThanks(${realIdx})">🤝 Thanks ${s.thanks||0}</button><button class="thanks-btn" onclick="shareStory(${realIdx})">🔗 Share</button>${delBtn}</div></div>`;
 }
 function renderAll(){
   const stories=loadStories();
@@ -182,6 +184,12 @@ function handleSupport(e){e.preventDefault();showToast('❤️ Support coming so
 renderAll();
 setTimeout(syncFromFirebase,800);
 setInterval(syncFromFirebase,15000);
+  function shareStory(idx){
+  const s=loadStories()[idx]; if(!s) return;
+  const text="Mushwara - Apni galti batao, dusre ka nuksaan roko\n\nMAINE KYA KIYA?\n"+s.q1+"\n\nGALTI KYA THI?\n"+s.q2+"\n\nDUSRE KAISE BACHEN?\n"+s.q3+"\n\nPadho: https://mushwara.github.io/";
+  if(navigator.share){ navigator.share({title:'Mushwara',text:text,url:'https://mushwara.github.io/'}); }
+  else{ window.open('https://wa.me/?text='+encodeURIComponent(text)); }
+}
 </script>
 </body>
 </html>
