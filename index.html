@@ -41,13 +41,13 @@ textarea{width:100%;min-height:70px;border:1px solid #D9C9A8;border-radius:10px;
 <button class="lang-btn" onclick="toggleLang()">Hindi / English</button>
 </div>
 <div class="tabs">
-<div class="tab active" data-tab="post" id="tab-post">✍️ Post Karo</div>
-<div class="tab" data-tab="panchayat" id="tab-panchayat">🏘️ Panchayat</div>
+<div class="tab" data-tab="post" id="tab-post">✍️ Post Karo</div>
+<div class="tab active" data-tab="panchayat" id="tab-panchayat">🏘️ Panchayat</div>
 <div class="tab" data-tab="top" id="tab-top">🔥 Top Bachao</div>
 <div class="tab" data-tab="mera" id="tab-mera">📊 Mera Impact</div>
 </div>
 <div class="wrap">
-<div class="tab-content active" id="content-post">
+<div class="tab-content" id="content-post">
 <form id="mushwaraForm" class="form-card" novalidate>
 <div class="section-label"><span id="l1">1. MAINE KYA KIYA?</span></div>
 <textarea id="q1" required minlength="3" maxlength="1000" placeholder="Example: Kisi ko paise diye business ke liye"></textarea>
@@ -65,12 +65,11 @@ textarea{width:100%;min-height:70px;border:1px solid #D9C9A8;border-radius:10px;
 <div style="text-align:center;color:#9B8567;font-size:12px;margin-top:8px">Hindi, English, Hinglish, emoji sab chalega</div>
 </form>
 </div>
-<div class="tab-content" id="content-panchayat"><div id="feed-panchayat"></div></div>
+<div class="tab-content active" id="content-panchayat"><div id="feed-panchayat"></div></div>
 <div class="tab-content" id="content-top"><div id="feed-top"></div></div>
 <div class="tab-content" id="content-mera"><div id="feed-mera"></div></div>
 </div>
 <div id="toast"></div>
-<button id="supportFloat" onclick="handleSupport(event)">❤️ support mushwara community</button>
 <script>
 const FIREBASE_URL="https://mushwara-9ce37-default-rtdb.asia-southeast1.firebasedatabase.app";
 let currentLang='hi';
