@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mushwara</title>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
 <style>
 :root{--maroon:#800020;--creme:#FFF8E7;--dark:#2A1A1A}
 *{box-sizing:border-box}
@@ -35,6 +37,14 @@ textarea{width:100%;min-height:70px;border:1px solid #D9C9A8;border-radius:10px;
 </style>
 </head>
 <body>
+  <div id="loginScreen" style="position:fixed;inset:0;background:#FFF8E7;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center;box-sizing:border-box">
+  <h1 style="color:#800020;margin:0;font-size:42px">Mushwara</h1>
+  <p style="color:#5A3A3A;margin:12px 0 0;max-width:340px">Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.</p>
+  <button onclick="loginAnonymous()" style="width:100%;max-width:340px;background:#800020;color:#fff;border:0;padding:15px;border-radius:12px;font-weight:800;font-size:16px;margin-top:28px">Continue Anonymously</button>
+  <button onclick="loginGoogle()" style="width:100%;max-width:340px;background:#fff;color:#2A1A1A;border:1px solid #D9C9A8;padding:15px;border-radius:12px;font-weight:800;font-size:16px;margin-top:12px">Continue with Google</button>
+  <p id="loginMsg" style="color:#800020;font-size:13px;margin:16px 0 0;min-height:18px"></p>
+  <p style="color:#9B8567;font-size:12px;margin:4px 0 0">1 click me login, random naam milega. Asli naam nahi dikhega.</p>
+</div>
 <div class="header">
 <h1>Mushwara</h1>
 <p>Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.</p>
@@ -61,7 +71,10 @@ textarea{width:100%;min-height:70px;border:1px solid #D9C9A8;border-radius:10px;
 <textarea id="q2" required minlength="3" maxlength="1000" placeholder="Bina jane bharosa kar liya"></textarea>
 <div class="section-label"><span id="l3">3. DUSRE KAISE BACHEN?</span></div>
 <textarea id="q3" required minlength="3" maxlength="1000" placeholder="Aap ye mat karna, pehle check karo"></textarea>
-<button type="submit" class="submit-btn">✅ Share Anonymously</button>
+<div class="section-label" style="margin-top:12px">PHOTO (Optional)</div>
+<input type="file" id="photoInput" accept="image/*" style="width:100%;padding:10px;border:1px solid #D9C9A8;border-radius:10px;background:#FFFBEB;box-sizing:border-box;font-size:14px">
+<img id="photoPreview" style="display:none;width:100%;border-radius:10px;margin-top:10px">
+<div style="font-size:11px;color:#9B8567;margin:4px 0 10px">Chehra mat dikhana, sirf saboot / screenshot daalna</div><button type="submit" class="submit-btn">✅ Share Anonymously</button>
 <div style="text-align:center;color:#9B8567;font-size:12px;margin-top:8px">Hindi, English, Hinglish, emoji sab chalega</div>
 </form>
 </div>
@@ -97,7 +110,7 @@ async function syncFromFirebase(){
   try{
     const r=await fetch(FIREBASE_URL+'/stories.json'); if(!r.ok) return;
     const data=await r.json(); if(!data) return;
-    const list=Object.entries(data).map(([id,d])=>({q1:d.q1||'',q2:d.q2||'',q3:d.q3||'',nuksaan:d.nuksaan||'₹2 Lakh+',category:d.category||'💸 Paisa',thanks:d.thanks||0,lang:d.lang||'hi',ts:d.ts||Date.now(),device_id:d.device_id||'',views:d.views||0,_id:id})).sort((a,b)=>b.ts-a.ts);
+    const list=Object.entries(data).map(([id,d])=>({username:d.username||'',photoData:d.photoData||'',q1:d.q1||'',q2:d.q2||'',q3:d.q3||'',nuksaan:d.nuksaan||'₹2 Lakh+',category:d.category||'💸 Paisa',thanks:d.thanks||0,lang:d.lang||'hi',ts:d.ts||Date.now(),device_id:d.device_id||'',views:d.views||0,_id:id})).sort((a,b)=>b.ts-a.ts);
     saveStories(list); renderAll();
   }catch(e){}
 }
@@ -189,6 +202,108 @@ setInterval(syncFromFirebase,15000);
   if(navigator.share){ navigator.share({title:'Mushwara',text:text,url:'https://mushwara.github.io/'}); }
   else{ window.open('https://wa.me/?text='+encodeURIComponent(text)); }
 }
+</script>
+<script>
+const mushwaraAuthConfig={apiKey:"AIzaSyDE3UexNlBcWg2crZEUvUz5d8k3drsbPXo",authDomain:"mushwara-9ce37.firebaseapp.com",databaseURL:"https://mushwara-9ce37-default-rtdb.asia-southeast1.firebasedatabase.app",projectId:"mushwara-9ce37",storageBucket:"mushwara-9ce37.firebasestorage.app",messagingSenderId:"164118318693",appId:"1:164118318693:web:6431eff8c07a96db5b008c"};
+firebase.initializeApp(mushwaraAuthConfig);
+let myUsername='';
+let myUid='';
+function randomName(){
+const first=['Velvet','Quiet','Neon','Lunar','Shadow','Crimson','Silent','Echo','Quantum','Midnight','Solar','Cosmic','Phantom','Azure','Frosty'];
+const second=['Orbit','Nebula','Drifter','Echo','Pixel','Nomad','Comet','Falcon','Ghost','Pine','Whisper','Voyager'];
+return first[Math.floor(Math.random()*first.length)]+second[Math.floor(Math.random()*second.length)]+Math.floor(1000+Math.random()*9000);
+}
+function setLoginMsg(text){var el=document.getElementById('loginMsg');if(el)el.textContent=text||'';}
+function loginAnonymous(){setLoginMsg('Login ho raha hai...');firebase.auth().signInAnonymously().catch(function(){setLoginMsg('Login nahi hua, dobara try karo');});}
+function loginGoogle(){setLoginMsg('Google khul raha hai...');var provider=new firebase.auth.GoogleAuthProvider();firebase.auth().signInWithPopup(provider).catch(function(){setLoginMsg('Google login nahi hua, Anonymous try karo');});}
+firebase.auth().onAuthStateChanged(async function(user){
+if(!user){document.getElementById('loginScreen').style.display='flex';return;}
+myUid=user.uid;
+var key='mushwara_username_'+user.uid;
+var name=localStorage.getItem(key);
+if(!name){
+try{var res=await fetch(mushwaraAuthConfig.databaseURL+'/users/'+user.uid+'.json');var data=await res.json();if(data&&data.username)name=data.username;}catch(e){}
+}
+if(!name){
+name=randomName();
+try{await fetch(mushwaraAuthConfig.databaseURL+'/users/'+user.uid+'.json',{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:name})});}catch(e){}
+}
+myUsername=name;
+localStorage.setItem(key,name);
+document.getElementById('loginScreen').style.display='none';
+});
+var photoInputEl=document.getElementById('photoInput');
+if(photoInputEl){
+photoInputEl.addEventListener('change',function(e){
+var file=e.target.files[0];if(!file)return;
+var img=document.getElementById('photoPreview');
+img.src=URL.createObjectURL(file);img.style.display='block';
+});
+}
+function getPhotoData(){
+return new Promise(function(resolve){
+var input=document.getElementById('photoInput');
+var file=input&&input.files&&input.files[0];
+if(!file){resolve('');return;}
+var url=URL.createObjectURL(file);
+var img=new Image();
+img.onload=function(){
+var scale=Math.min(1,720/img.width,720/img.height);
+var canvas=document.createElement('canvas');
+canvas.width=Math.max(1,Math.round(img.width*scale));
+canvas.height=Math.max(1,Math.round(img.height*scale));
+canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height);
+URL.revokeObjectURL(url);
+resolve(canvas.toDataURL('image/jpeg',0.62));
+};
+img.onerror=function(){URL.revokeObjectURL(url);resolve('');};
+img.src=url;
+});
+}
+</script>
+<script>
+var originalSaveToFirebase=saveToFirebase;
+saveToFirebase=async function(story){
+story.username=myUsername;
+story.photoData=await getPhotoData();
+var newId=await originalSaveToFirebase(story);
+try{
+var list=loadStories()||[];
+for(var i=0;i<list.length;i++){
+if(list[i].q1===story.q1&&list[i].q2===story.q2&&list[i].q3===story.q3){
+list[i].username=story.username;
+list[i].photoData=story.photoData;
+if(newId)list[i]._id=newId;
+break;
+}
+}
+saveStories(list);
+var mine=loadMyStories()||[];
+for(var j=0;j<mine.length;j++){
+if(mine[j].q1===story.q1&&mine[j].q2===story.q2&&mine[j].q3===story.q3){
+mine[j].username=story.username;
+mine[j].photoData=story.photoData;
+if(newId)mine[j]._id=newId;
+break;
+}
+}
+if(typeof saveMyStories==='function')saveMyStories(mine);
+}catch(e){}
+return newId;
+};
+var originalRenderStoryCard=renderStoryCard;
+renderStoryCard=function(s){
+var html=originalRenderStoryCard.apply(null,arguments);
+if(s&&s.username){
+var safeName=String(s.username).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+html=html.replace('Anonymous',safeName);
+}
+if(s&&s.photoData&&/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(s.photoData)){
+var img='<img src="'+s.photoData+'" alt="" loading="lazy" style="width:100%;border-radius:12px;margin-bottom:10px;display:block">';
+html=html.replace('<div class="story">','<div class="story">'+img);
+}
+return html;
+};
 </script>
 </body>
 </html>
