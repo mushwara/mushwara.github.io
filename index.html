@@ -385,5 +385,111 @@ if(typeof saveMyStories==='function')saveMyStories(mine);
 return newId;
 };
 </script>
+<script>
+var renderBeforePhotoId=renderStoryCard;
+renderStoryCard=function(s){
+var html=renderBeforePhotoId.apply(null,arguments);
+try{
+if(s&&s.category&&String(s.category).toLowerCase().indexOf('relationship')>-1){
+var doc=new DOMParser().parseFromString(html,'text/html');
+var chips=Array.prototype.slice.call(doc.querySelectorAll('.chip'));
+if(chips.length<1){
+var storyEl=doc.querySelector('.story');
+var firstDiv=storyEl?storyEl.querySelector('div'):null;
+if(firstDiv)chips=Array.prototype.slice.call(firstDiv.children);
+}
+if(chips.length>=1){
+var photoId=doc.createElement('span');
+photoId.setAttribute('style','display:inline-flex;width:28px;height:28px;border-radius:8px;background:#FFF8E7;border:1px solid #800020;align-items:center;justify-content:center;vertical-align:middle;margin-right:6px;');
+photoId.innerHTML=[STRIPPED 161 bytes];
+chips[0].parentNode.insertBefore(photoId,chips[0]);
+html=doc.body.innerHTML;
+}
+}
+}catch(e){}
+return html;
+};
+</script>
+<script>
+var saveBeforeNameFix=saveToFirebase;
+saveToFirebase=async function(story){
+var newId=await saveBeforeNameFix(story);
+try{
+if(newId&&story.username){
+await fetch(mushwaraAuthConfig.databaseURL+'/stories/'+newId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:story.username,photoData:story.photoData||''})});
+}
+}catch(e){}
+return newId;
+};
+firebase.auth().onAuthStateChanged(function(user){
+if(!user||user.isAnonymous)return;
+setTimeout(async function(){
+try{
+var mine=loadMyStories()||[];
+for(var i=0;i<mine.length;i++){
+if(mine[i]._id&&mine[i].username){
+await fetch(mushwaraAuthConfig.databaseURL+'/stories/'+mine[i]._id+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:mine[i].username,photoData:mine[i].photoData||''})});
+}
+}
+if(typeof syncFromFirebase==='function')await syncFromFirebase();
+}catch(e){}
+},1200);
+});
+</script>
+<script>
+var renderBeforeChipOrder=renderStoryCard;
+renderStoryCard=function(s){
+var html=renderBeforeChipOrder.apply(null,arguments);
+try{
+var doc=new DOMParser().parseFromString(html,'text/html');
+var chips=Array.prototype.slice.call(doc.querySelectorAll('.chip'));
+if(chips.length<3){
+var storyEl=doc.querySelector('.story');
+var firstDiv=storyEl?storyEl.querySelector('div'):null;
+if(firstDiv)chips=Array.prototype.slice.call(firstDiv.children);
+}
+if(chips.length>=3){
+var container=chips[0].parentNode;
+var nameChip=chips[0];
+var categoryChips=[];
+var amountChips=[];
+var nuksaanChips=[];
+for(var i=1;i<chips.length;i++){
+var text=chips[i].textContent||'';
+if(text.indexOf('Nuksaan')>-1){nuksaanChips.push(chips[i]);}
+else if(text.indexOf('se kam')>-1||text.indexOf('se zyada')>-1||/[0-9]+\s*-\s*[0-9]+/.test(text)){amountChips.push(chips[i]);}
+else{categoryChips.push(chips[i]);}
+}
+var ordered=[nameChip].concat(categoryChips).concat(amountChips).concat(nuksaanChips);
+for(var j=0;j<ordered.length;j++){container.appendChild(ordered[j]);}
+html=doc.body.innerHTML;
+}
+}catch(e){}
+return html;
+};
+</script>
+<script>
+(function(){
+var form=document.getElementById('mushwaraForm');
+if(!form)return;
+var selects=form.querySelectorAll('select');
+for(var i=0;i<selects.length;i++){
+var options=selects[i].options;
+var isCategory=false;
+var hasRelationship=false;
+for(var j=0;j<options.length;j++){
+var t=(options[j].textContent||'')+' '+(options[j].value||'');
+if(t.indexOf('Udhar')>-1||t.indexOf('Loan')>-1)isCategory=true;
+if(t.toLowerCase().indexOf('relationship')>-1)hasRelationship=true;
+}
+if(isCategory&&!hasRelationship){
+var opt=document.createElement('option');
+opt.value='Relationship';
+opt.textContent='Relationship';
+selects[i].appendChild(opt);
+}
+}
+})();
+</script>
 </body>
 </html>
