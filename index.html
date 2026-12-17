@@ -305,5 +305,85 @@ html=html.replace('<div class="story">','<div class="story">'+img);
 return html;
 };
 </script>
+<script>
+var myDisplayName='';
+firebase.auth().onAuthStateChanged(function(user){
+if(user&&user.isAnonymous){firebase.auth().signOut();return;}
+if(user){myDisplayName=user.displayName||(user.email?user.email.split('@')[0]:'');}
+});
+function handleGoogleCredential(response){
+setLoginMsg('Login ho raha hai...');
+var cred=firebase.auth.GoogleAuthProvider.credential(response.credential);
+firebase.auth().signInWithCredential(cred).catch(function(){setLoginMsg('Google login nahi hua, dobara try karo');});
+}
+function initGoogleButton(){
+if(!window.google||!google.accounts||!google.accounts.id)return;
+google.accounts.id.initialize({client_id:'164118318693-o7380iln2564td3m9uffm7kt475mpbam.apps.googleusercontent.com',callback:handleGoogleCredential,auto_select:false,cancel_on_tap_outside:true});
+var wrap=document.getElementById('googleBtnWrap');
+if(wrap){google.accounts.id.renderButton(wrap,{theme:'outline',size:'large',shape:'pill',text:'continue_with',width:260,logo_alignment:'left'});}
+var buttons=document.querySelectorAll('#loginScreen button');
+for(var i=0;i<buttons.length;i++){
+if(buttons[i].textContent.indexOf('Continue with Google')>-1)buttons[i].style.display='none';
+}
+}
+(function(){
+var loginScreen=document.getElementById('loginScreen');
+if(loginScreen){
+var buttons=loginScreen.querySelectorAll('button');
+for(var i=0;i<buttons.length;i++){
+if(buttons[i].textContent.indexOf('Anonymously')>-1)buttons[i].style.display='none';
+}
+var wrap=document.createElement('div');
+wrap.id='googleBtnWrap';
+wrap.style.cssText='display:flex;justify-content:center;margin:10px 0;';
+var msg=document.getElementById('loginMsg');
+if(msg&&msg.parentNode){msg.parentNode.insertBefore(wrap,msg);}else{loginScreen.appendChild(wrap);}
+var texts=loginScreen.querySelectorAll('p,div');
+for(var j=0;j<texts.length;j++){
+if(texts[j].children.length===0&&texts[j].textContent.indexOf('random')>-1){
+texts[j].textContent='Google se login karo, post Anonymous ya apni ID se karo.';
+}
+}
+}
+var form=document.getElementById('mushwaraForm');
+if(form&&!document.getElementById('postAsWrap')){
+var toggle=document.createElement('div');
+toggle.id='postAsWrap';
+toggle.style.cssText='margin:12px 0;text-align:left;font-size:14px;';
+toggle.innerHTML='<div style="font-weight:700;margin-bottom:6px;">Post kaise karna hai?</div><label style="display:block;padding:6px 0;"><input type="radio" name="postAsMode" value="anonymous" checked style="accent-color:#800020;"> Anonymous (random naam dikhega)</label><label style="display:block;padding:6px 0;"><input type="radio" name="postAsMode" value="id" style="accent-color:#800020;"> With my ID (Google wala naam dikhega)</label>';
+var submitBtn=form.querySelector('button[type="submit"]');
+if(submitBtn&&submitBtn.parentNode){submitBtn.parentNode.insertBefore(toggle,submitBtn);}else{form.appendChild(toggle);}
+}
+var gis=document.createElement('script');
+gis.src='https://accounts.google.com/gsi/client';
+gis.async=true;
+gis.defer=true;
+gis.onload=initGoogleButton;
+document.head.appendChild(gis);
+})();
+var saveBeforePostAs=saveToFirebase;
+saveToFirebase=async function(story){
+var selected=document.querySelector('input[name="postAsMode"]:checked');
+var postAs=selected?selected.value:'anonymous';
+var newId=await saveBeforePostAs(story);
+if(postAs==='id'&&myDisplayName){
+story.username=myDisplayName;
+try{
+if(newId){await fetch(mushwaraAuthConfig.databaseURL+'/stories/'+newId+'.json',{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({username:myDisplayName})});}
+var list=loadStories()||[];
+for(var i=0;i<list.length;i++){
+if(list[i].q1===story.q1&&list[i].q2===story.q2&&list[i].q3===story.q3){list[i].username=myDisplayName;break;}
+}
+saveStories(list);
+var mine=loadMyStories()||[];
+for(var j=0;j<mine.length;j++){
+if(mine[j].q1===story.q1&&mine[j].q2===story.q2&&mine[j].q3===story.q3){mine[j].username=myDisplayName;break;}
+}
+if(typeof saveMyStories==='function')saveMyStories(mine);
+}catch(e){}
+}
+return newId;
+};
+</script>
 </body>
 </html>
