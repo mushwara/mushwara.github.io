@@ -616,5 +616,26 @@ html=doc.body.innerHTML;
 return html;
 };
 </script>
+<script>
+(function(){
+var selects=document.querySelectorAll('select');
+for(var i=0;i<selects.length;i++){
+var options=selects[i].options;
+var isCategory=false;
+var hasRelationship=false;
+for(var j=0;j<options.length;j++){
+var t=(options[j].textContent||'')+' '+(options[j].value||'');
+if(t.indexOf('Paisa')>-1)isCategory=true;
+if(t.toLowerCase().indexOf('relationship')>-1)hasRelationship=true;
+}
+if(isCategory&&!hasRelationship){
+var opt=document.createElement('option');
+opt.value='❤️ Relationship';
+opt.textContent='❤️ Relationship';
+selects[i].appendChild(opt);
+}
+}
+})();
+</script>
 </body>
 </html>
