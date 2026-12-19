@@ -761,5 +761,93 @@ try{firebase.auth().onAuthStateChanged(u=>{if(u)setTimeout(loadMine,400)})}catch
 [1000,3000,6000].forEach(ms=>setTimeout(loadMine,ms));
 })();
 </script>
+<script>
+(function(){
+const DB="https://mushwara-9ce37-default-rtdb.asia-southeast1.firebasedatabase.app";
+const user2=()=>{try{return firebase.auth().currentUser}catch(e){return null}};
+const esc2=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function box2(){
+for(const s of ["#content-mera","#feed-mera","#meraImpact","#myImpact","#impact","#mera-impact"]){
+const e=document.querySelector(s);if(e)return e;
+}
+for(const h of document.querySelectorAll("h1,h2,h3")){
+if(h.textContent.includes("Mera Impact")||h.textContent.includes("My Impact")){
+let b=h;
+for(let i=0;i<6&&b.parentElement;i++){
+b=b.parentElement;
+if(String(b.className).includes("tab-content")||String(b.id).toLowerCase().includes("mera")||String(b.id).toLowerCase().includes("impact"))return b;
+}
+return h.parentElement;
+}
+}
+return null;
+}
+function part2(t,v){
+return v?`<div style="margin-top:12px"><div style="color:#800020;font-size:12px;font-weight:900">${t}</div><p style="margin:4px 0 0;line-height:1.55;white-space:pre-wrap">${esc2(v)}</p></div>`:"";
+}
+function card2(s){
+const chip=v=>v?`<span style="background:#fff1d6;color:#800020;border:1px solid #e8c9a0;padding:4px 11px;border-radius:999px;font-size:13px;font-weight:800">${esc2(v)}</span> `:"";
+return `<div style="background:#fffdf7;border:1px solid #f0dcc8;border-radius:18px;padding:16px;margin:14px 0;text-align:left;color:#3a2a22">
+<div style="font-weight:900;color:#800020;font-size:17px">👤 ${esc2(s.username||s.name||"Anonymous")}</div>
+<div style="margin:10px 0">${chip(s.category||"Paisa")}${chip(s.nuksaan||s.amount||"")}</div>
+${part2("MAINE KYA KIYA",s.q1||s.story||s.text||"")}
+${part2("GALTI KYA THI",s.q3?s.q2||"":"")}
+${part2("DUSRE KAISE BACHEN",s.q3||s.q2||s.seekha||"")}
+<div style="margin-top:14px;font-weight:800;color:#800020">🤝 Thanks ${Number(s.thanks||s.likes||0)} &nbsp; 👁 Views ${Number(s.views||0)}</div>
+<button data-mush-del="${esc2(s.id)}" style="margin-top:12px;border:1px solid #e8c9a0;background:#FFF8E7;color:#b00020;border-radius:999px;padding:9px 14px;font-weight:800">🗑️ Delete</button>
+</div>`;
+}
+let last2=-1;
+async function load2(){
+const box=box2();if(!box)return;
+let holder=document.getElementById("mushImpactFix");
+if(!holder){
+holder=document.createElement("div");
+holder.id="mushImpactFix";
+box.appendChild(holder);
+}
+const u=user2();
+if(!u){
+holder.innerHTML=`<div style="background:#fffdf7;border:1px solid #f0dcc8;border-radius:18px;padding:18px;margin:14px 0;color:#800020;text-align:center;font-weight:800">Pehle login karo, fir tumhari story yahan dikhegi.</div>`;
+return;
+}
+try{
+const t=await u.getIdToken().catch(()=>"");
+const data=await (await fetch(DB+"/stories.json"+(t?"?auth="+encodeURIComponent(t):""))).json();
+const mine=Object.entries(data||{}).map(([id,s])=>({...s,id}))
+.filter(s=>s&&s.uid===u.uid)
+.sort((a,b)=>Number(b.time||b.createdAt||0)-Number(a.time||a.createdAt||0));
+const vals={
+stories:mine.length,
+thanks:mine.reduce((n,s)=>n+Number(s.thanks||s.likes||0),0),
+views:mine.reduce((n,s)=>n+Number(s.views||0),0)
+};
+box.querySelectorAll("*").forEach(el=>{
+if(el.children.length)return;
+const tx=el.textContent.trim();
+const m=tx.match(/^(\d+)\s*(Stories|Thanks|Views)$/i);
+if(m){el.textContent=vals[m[2].toLowerCase()]+" "+m[2];return;}
+if(/^\d+$/.test(tx)&&el.parentElement){
+const p=el.parentElement.textContent.toLowerCase();
+if(p.includes("stories"))el.textContent=vals.stories;
+else if(p.includes("thanks"))el.textContent=vals.thanks;
+else if(p.includes("views"))el.textContent=vals.views;
+}
+if(mine.length&&(tx.includes("koi story nahi dali")||tx.includes("koi story nahi hai"))&&tx.length<160){
+el.style.display="none";
+}
+});
+if(mine.length!==last2||!holder.innerHTML||holder.textContent.includes("Pehle login")){
+last2=mine.length;
+holder.innerHTML=mine.length?mine.map(card2).join(""):
+`<div style="background:#fffdf7;border:1px solid #f0dcc8;border-radius:18px;padding:18px;margin:14px 0;color:#800020;text-align:center;font-weight:800;line-height:1.55">Login ho gaya hai, lekin is ID se story nahi mili.<br>Nayi story dalo, wo yahan dikhegi.</div>`;
+}
+}catch(e){}
+}
+document.addEventListener("click",()=>setTimeout(load2,600));
+try{firebase.auth().onAuthStateChanged(()=>setTimeout(load2,400))}catch(e){}
+[800,2000,4000,7000].forEach(ms=>setTimeout(load2,ms));
+})();
+</script>
 </body>
 </html>
