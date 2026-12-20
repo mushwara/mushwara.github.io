@@ -253,6 +253,8 @@ const DB=FIREBASE_CONFIG.databaseURL;
 firebase.initializeApp(FIREBASE_CONFIG);
 const auth=firebase.auth();
 let currentUser=null,myAnonymousName="",allStories=[],editingId="",photoData="",submitting=false,searchText="";
+     const _origSetItem=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){try{return _origSetItem.call(this,k,v)}catch(e){}};
+     const _origGetItem=Storage.prototype.getItem;Storage.prototype.getItem=function(k){try{return _origGetItem.call(this,k)}catch(e){return null}};
 let lang=localStorage.getItem("mushwaraLang")||"hi";
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
