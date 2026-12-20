@@ -57,8 +57,8 @@ textarea{min-height:62px;resize:vertical;line-height:1.5}
 .part p{margin:0;line-height:1.45;font-size:14px;white-space:pre-wrap;word-break:break-word}
 .story-photo{width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-top:12px;cursor:pointer}
 .proof-box{margin-top:12px;background:linear-gradient(135deg,var(--b),#b23a48);color:var(--c);border-radius:16px;padding:14px;font-weight:800;font-size:14px;text-align:center}
-.actions{display:flex;gap:5px;flex-wrap:nowrap;margin-top:11px;overflow-x:auto;padding-bottom:2px}
-.act{border:1px solid #e8c9a0;background:var(--c);color:var(--b);border-radius:999px;padding:6px 9px;font-weight:800;cursor:pointer;font-size:12.5px;white-space:nowrap;flex:0 0 auto;font-family:inherit}
+.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:11px}
+.act{border:1px solid #e8c9a0;background:var(--c);color:var(--b);border-radius:999px;padding:6px 3px;font-weight:800;cursor:pointer;font-size:11.5px;white-space:nowrap;min-width:0;font-family:inherit}
 .act.done{background:var(--b);color:var(--c)}
 .act.danger{color:#b00020}
 .comments{display:none;margin-top:10px;border-top:1px solid var(--l);padding-top:11px}
@@ -566,8 +566,7 @@ $("submitBtn").disabled=true;
 $("submitBtn").textContent=lang==="hi"?"Save ho raha hai...":"Saving...";
 try{
 if(editingId){
-const patch={category:payload.category,nuksaan:amount,amount,q1,q2:"",q3,story:q1,seekha:q3,editedAt:Date.now()};
-if(photoData){patch.photo=photoData;patch.proof="Photo proof"}
+const patch={category:payload.category,nuksaan:amount,amount,q1,q2:"",story:q1,seekha:q3,editedAt:Date.now()};
 await dbPatch("/stories/"+encodeURIComponent(editingId),patch);
 await loadStories();
 submitting=false;
