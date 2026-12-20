@@ -588,7 +588,7 @@ switchTab("panchayat");
 submitting=false;
 $("submitBtn").disabled=false;
 applyLang();
-toast(lang==="hi"?"Story save nahi hui. Net check karke fir dabao, dobara mat likho.":"Story could not save. Check net and press again.");
+toast("Story save nahi hui ("+(e.message||e)+")");
 }
 };
 applyLang();
