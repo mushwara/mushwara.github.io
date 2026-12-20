@@ -560,7 +560,7 @@ nuksaan:amount,amount,q1,q2:"",q3,story:q1,seekha:q3,
 proof:photoData?"Photo proof":"",
 thanks:0,likes:0,views:0,time:Date.now(),createdAt:Date.now()
 };
-if(photoData)payload.photo=photoData;
+if(!payload.userPhoto)delete payload.userPhoto;delete payload.q2;if(!payload.proof)delete payload.proof;if(!payload.amount){delete payload.amount;delete payload.nuksaan}
 submitting=true;
 $("submitBtn").disabled=true;
 $("submitBtn").textContent=lang==="hi"?"Save ho raha hai...":"Saving...";
