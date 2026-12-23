@@ -482,7 +482,7 @@ const q3=s.q3||s.q2||s.seekha||"";
 const thanks=Number(s.thanks||s.likes||0),views=Number(s.views||0);
 const commentCount=Number(s.commentCount||s.commentsCount||(s.comments&&typeof s.comments==="object"?Object.keys(s.comments).length:0));
 const shareCount=Number(s.shares||s.shareCount||0);
-const isMushwara=s.kind==="mushwara"||s.category==="Mushwara Chahiye";
+const isMushwara=s.kind==="mushwara"||s.category==="Mushwara Chahiye"||String(s.seekha||"").startsWith("Mushwara Chahiye");
 const pollYes=Number(s.pollYes||0),pollNo=Number(s.pollNo||0),pollTotal=pollYes+pollNo;
 const myVote=currentUser?localStorage.getItem("poll_"+currentUser.uid+"_"+s.id):"";
 const photo=s.photo||s.image||"";
@@ -609,7 +609,7 @@ if(!currentUser){requireLogin({type:"poll",id,choice},lang==="hi"?"Vote karne ke
 doPoll(id,choice);
 }
 if(action==="share"){
-const isMushwara=s.kind==="mushwara"||s.category==="Mushwara Chahiye";
+const isMushwara=s.kind==="mushwara"||s.category==="Mushwara Chahiye"||String(s.seekha||"").startsWith("Mushwara Chahiye");
 const text=isMushwara?storyName(s)+"\nMushwara Chahiye: "+(s.q1||s.story||s.text||"")+"\nYes ya No? Panchayat me vote karo: https://mushwara.in":storyName(s)+" ("+(s.category||"")+")\nMy Mistake: "+(s.q1||s.story||"")+(s.q2&&s.q3?"\n"+s.q2:"")+"\nWhat to Avoid: "+(s.q3||s.q2||s.seekha||"")+"\n\nMushwara par padho: https://mushwara.in";
 s.shares=Number(s.shares||s.shareCount||0)+1;renderAll();dbPatch("/stories/"+encodeURIComponent(id),{shares:s.shares}).catch(()=>{s.shares=Math.max(0,Number(s.shares||1)-1);renderAll()});
 if(navigator.share)navigator.share({title:"Mushwara",text}).catch(()=>{});
@@ -634,7 +634,7 @@ postComment(id,text,btn,input,box);
 }
 if(action==="edit"){
 editingId=id;
-if(s.kind==="mushwara"||s.category==="Mushwara Chahiye"){
+if(s.kind==="mushwara"||s.category==="Mushwara Chahiye"||String(s.seekha||"").startsWith("Mushwara Chahiye")){
 switchPostKind("mushwara");
 $("fMushwara").value=s.q1||s.story||s.text||"";
 $("cancelMushwaraEditBtn").style.display="block";
@@ -783,14 +783,14 @@ $("mushwaraSubmitBtn").disabled=true;
 $("mushwaraSubmitBtn").textContent=lang==="hi"?"Save ho raha hai...":"Saving...";
 try{
 if(editingId){
-await dbPatch("/stories/"+encodeURIComponent(editingId),{category:"Mushwara Chahiye",q1:text,q2:"",story:text,seekha:"",editedAt:Date.now()});
+await dbPatch("/stories/"+encodeURIComponent(editingId),{category:"Dusri Galti",q1:text,q2:"",story:text,seekha:"Mushwara Chahiye: Panchayat Yes ya No me jawab do",editedAt:Date.now()});
 toast(lang==="hi"?"Baat badal gayi":"Post updated");
 }else{
-const payload={username:myAnonymousName,anonymous:true,uid:currentUser.uid,category:"Mushwara Chahiye",kind:"mushwara",q1:text,story:text,seekha:"",pollYes:0,pollNo:0,thanks:0,likes:0,views:0,time:Date.now()};
+const payload={username:myAnonymousName,anonymous:true,uid:currentUser.uid,category:"Dusri Galti",kind:"mushwara",q1:text,story:text,seekha:"Mushwara Chahiye: Panchayat Yes ya No me jawab do",pollYes:0,pollNo:0,thanks:0,likes:0,views:0,time:Date.now()};
 try{
 await dbPost("/stories",payload);
 }catch(e1){
-const oldPayload={username:myAnonymousName,anonymous:true,uid:currentUser.uid,category:"Mushwara Chahiye",q1:text,story:text,seekha:"",thanks:0,likes:0,views:0,time:Date.now()};
+const oldPayload={username:myAnonymousName,anonymous:true,uid:currentUser.uid,category:"Dusri Galti",q1:text,story:text,seekha:"Mushwara Chahiye: Panchayat Yes ya No me jawab do",thanks:0,likes:0,views:0,time:Date.now()};
 await dbPost("/stories",oldPayload);
 }
 toast(lang==="hi"?"Mushwara post ho gaya \uD83E\uDD1D":"Posted \uD83E\uDD1D");
