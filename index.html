@@ -58,7 +58,7 @@ textarea{min-height:62px;resize:vertical;line-height:1.5}
 .part p{margin:0;line-height:1.45;font-size:14px;white-space:pre-wrap;word-break:break-word}
 .story-photo{width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-top:12px;cursor:pointer}
 .proof-box{margin-top:12px;background:linear-gradient(135deg,var(--b),#b23a48);color:var(--c);border-radius:16px;padding:14px;font-weight:800;font-size:14px;text-align:center}
-.actions{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:11px}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:5px;margin-top:11px}.act.seekh{grid-column:1/-1}
 .act{border:1px solid #e8c9a0;background:var(--c);color:var(--b);border-radius:999px;padding:6px 3px;font-weight:800;cursor:pointer;font-size:11.5px;white-space:nowrap;min-width:0;font-family:inherit}
 .act.done{background:var(--b);color:var(--c)}
 .act.danger{color:#b00020}
@@ -136,7 +136,7 @@ nav#bottomTabs{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(
 <details class="card"><summary><span data-i18n="aboutUs">About Us</span></summary>
 <p>Mushwara ek anonymous panchayat hai. Yahan log apni galti batate hain, taaki dusre ka nuksaan ruk sake. Apni galti batao, dusre ka nuksaan roko. Bolo anonymously, bachao sabko.</p></details>
 <details class="card"><summary><span data-i18n="howItWorks">Kaise Kaam Karta Hai</span></summary>
-<p>Login karo, Post Karo me apni galti likho, naam chhupao ya apni ID se post karo. Story Panchayat me dikhegi. Log padhenge, Thanks bolenge aur comment karenge. Ek bande ka random naam sari post me same rahega.</p></details>
+<p>Login karo, Post Karo me apni galti likho, naam chhupao ya apni ID se post karo. Story Panchayat me dikhegi. Log padhenge, Seekh Mil Gayi bolenge aur comment karenge. Ek bande ka random naam sari post me same rahega.</p></details>
 <details class="card"><summary><span data-i18n="rules">Rules</span></summary>
 <p>Sach likho. Kisi ka naam, phone number, account number ya OTP mat dalo. Gali, dhamki aur jhoothi story mat dalo. Photo dalo to private jaankari chhupa kar dalo.</p></details>
 <details class="card"><summary><span data-i18n="privacy">Privacy</span></summary>
@@ -234,7 +234,7 @@ nav#bottomTabs{position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(
 <p class="sec-sub" id="impactSub">Sirf tumhari stories.</p>
 <div class="stats">
 <div class="stat"><b id="statStories">0</b><span data-i18n="statStories">Stories</span></div>
-<div class="stat"><b id="statThanks">0</b><span>Thanks</span></div>
+<div class="stat"><b id="statThanks">0</b><span data-i18n="seekhBtn">Seekh Mil Gayi</span></div>
 <div class="stat"><b id="statViews">0</b><span>Views</span></div>
 </div>
 <div id="impactFeed"></div>
@@ -276,8 +276,8 @@ const esc=s=>String(s??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>
 function toast(m){const t=$("toast");t.textContent=m;t.className="show";setTimeout(()=>t.className="",2600)}
 function fmtDate(time){let n=Number(time||0);if(!n)return"";if(n<1e11)n*=1000;try{return new Date(n).toLocaleDateString("hi-IN",{day:"numeric",month:"short",year:"numeric"})}catch(e){return""}}
 const WORDS={
-hi:{tagline:"Galti Meri, Seekh Tumhari",tagline2:"Jo dil me hai likh do, mann halka ho jayega",loginPrivacy:"🔒 Login sirf post karne ke liye hai. Tumhara naam kisi ko nahi dikhega.",bio:"Galti Meri, Seekh Tumhari",menuTab:"☰ Menu",blogTab:"📰 Mushwara Blog",menuTitle:"Menu",blogTitle:"Mushwara Blog",aboutUs:"About Us",howItWorks:"Kaise Kaam Karta Hai",rules:"Rules",privacy:"Privacy",contact:"Contact",verifiedExpert:"Verified Expert",scamAlert:"Scam Alert",postTitle:"Apni galti batao",postSub:"Sach likho, naam chhupa sakte ho. Tumhari galti kisi aur ka nuksaan rokegi.",category:"Category",amount:"Kitna nuksaan hua?",myMistake:"My Mistake",whatToAvoid:"What to Avoid",photo:"Photo proof (chaaho to)",photoNote:"Photo me naam, number, account number chhupa kar dalna.",nameChoice:"Naam kaise dikhe?",anonChoice:"Naam chhupao",realChoice:"Meri ID se",realNote:"Asli naam aur photo dikhegi",panchayatTitle:"Panchayat",impactTitle:"Mera Impact",statStories:"Stories",tabPost:"Post Karo",tabPanchayat:"Panchayat",tabImpact:"Mera Impact",part1:"MY MISTAKE",part3:"WHAT TO AVOID",comment:"Comment",share:"Share",edit:"✏️ Edit",del:"🗑️ Delete",send:"Bhejo",commentPh:"Comment likho...",firstComment:"Pehla comment karo, apna tajurba batao.",emptyFeed:"Abhi koi story nahi hai. Post Karo se pehli story dalo.",emptyImpact:"Abhi tumhari koi story nahi hai.<br>Post Karo se pehli story dalo, yahan dikhegi.",loadFail:"Stories load nahi hui. Net check karke page refresh karo.",searchPh:"🔍 Keyword likho: OTP, QR, naukri, udhar",emptySearch:"Is keyword par koi story nahi mili."},
-en:{ tagline:"My Mistake, Your Lesson",tagline2:"Write what is in your heart, feel lighter",loginPrivacy:"🔒 Login is only for posting. Your name will not be visible to anyone.",bio:"My Mistake, Your Lesson",menuTab:"☰ Menu",blogTab:"📰 Mushwara Blog",menuTitle:"Menu",blogTitle:"Mushwara Blog",aboutUs:"About Us",howItWorks:"How It Works",rules:"Rules",privacy:"Privacy",contact:"Contact",verifiedExpert:"Verified Expert",scamAlert:"Scam Alert",postTitle:"Share your mistake",postSub:"Write the truth, you can hide your name. Your mistake will save someone else.",category:"Category",amount:"How much did you lose?",myMistake:"My Mistake",whatToAvoid:"What to Avoid",photo:"Photo proof (optional)",photoNote:"Hide name, phone number and account number in the photo.",nameChoice:"How should your name show?",anonChoice:"Hide my name",realChoice:"Use my ID",realNote:"Your real name and photo will show",panchayatTitle:"Panchayat",impactTitle:"My Impact",statStories:"Stories",tabPost:"Post",tabPanchayat:"Panchayat",tabImpact:"My Impact",part1:"MY MISTAKE",part3:"WHAT TO AVOID",comment:"Comment",share:"Share",edit:"✏️ Edit",del:"🗑️ Delete",send:"Send",commentPh:"Write a comment...",firstComment:"Be the first to comment, share your experience.",emptyFeed:"No stories yet. Post the first story.",emptyImpact:"You have no story yet.<br>Post your first story, it will show here.",loadFail:"Stories could not load. Check your net and refresh the page.",searchPh:"🔍 Search keyword: OTP, QR, job, loan",emptySearch:"No story found for this keyword."}
+hi:{seekhBtn:"Seekh Mil Gayi",tagline:"Galti Meri, Seekh Tumhari",tagline2:"Jo dil me hai likh do, mann halka ho jayega",loginPrivacy:"🔒 Login sirf post karne ke liye hai. Tumhara naam kisi ko nahi dikhega.",bio:"Galti Meri, Seekh Tumhari",menuTab:"☰ Menu",blogTab:"📰 Mushwara Blog",menuTitle:"Menu",blogTitle:"Mushwara Blog",aboutUs:"About Us",howItWorks:"Kaise Kaam Karta Hai",rules:"Rules",privacy:"Privacy",contact:"Contact",verifiedExpert:"Verified Expert",scamAlert:"Scam Alert",postTitle:"Apni galti batao",postSub:"Sach likho, naam chhupa sakte ho. Tumhari galti kisi aur ka nuksaan rokegi.",category:"Category",amount:"Kitna nuksaan hua?",myMistake:"My Mistake",whatToAvoid:"What to Avoid",photo:"Photo proof (chaaho to)",photoNote:"Photo me naam, number, account number chhupa kar dalna.",nameChoice:"Naam kaise dikhe?",anonChoice:"Naam chhupao",realChoice:"Meri ID se",realNote:"Asli naam aur photo dikhegi",panchayatTitle:"Panchayat",impactTitle:"Mera Impact",statStories:"Stories",tabPost:"Post Karo",tabPanchayat:"Panchayat",tabImpact:"Mera Impact",part1:"MY MISTAKE",part3:"WHAT TO AVOID",comment:"Comment",share:"Share",edit:"✏️ Edit",del:"🗑️ Delete",send:"Bhejo",commentPh:"Comment likho...",firstComment:"Pehla comment karo, apna tajurba batao.",emptyFeed:"Abhi koi story nahi hai. Post Karo se pehli story dalo.",emptyImpact:"Abhi tumhari koi story nahi hai.<br>Post Karo se pehli story dalo, yahan dikhegi.",loadFail:"Stories load nahi hui. Net check karke page refresh karo.",searchPh:"🔍 Keyword likho: OTP, QR, naukri, udhar",emptySearch:"Is keyword par koi story nahi mili."},
+en:{seekhBtn:"Lesson Learned",tagline:"My Mistake, Your Lesson",tagline2:"Write what is in your heart, feel lighter",loginPrivacy:"🔒 Login is only for posting. Your name will not be visible to anyone.",bio:"My Mistake, Your Lesson",menuTab:"☰ Menu",blogTab:"📰 Mushwara Blog",menuTitle:"Menu",blogTitle:"Mushwara Blog",aboutUs:"About Us",howItWorks:"How It Works",rules:"Rules",privacy:"Privacy",contact:"Contact",verifiedExpert:"Verified Expert",scamAlert:"Scam Alert",postTitle:"Share your mistake",postSub:"Write the truth, you can hide your name. Your mistake will save someone else.",category:"Category",amount:"How much did you lose?",myMistake:"My Mistake",whatToAvoid:"What to Avoid",photo:"Photo proof (optional)",photoNote:"Hide name, phone number and account number in the photo.",nameChoice:"How should your name show?",anonChoice:"Hide my name",realChoice:"Use my ID",realNote:"Your real name and photo will show",panchayatTitle:"Panchayat",impactTitle:"My Impact",statStories:"Stories",tabPost:"Post",tabPanchayat:"Panchayat",tabImpact:"My Impact",part1:"MY MISTAKE",part3:"WHAT TO AVOID",comment:"Comment",share:"Share",edit:"✏️ Edit",del:"🗑️ Delete",send:"Send",commentPh:"Write a comment...",firstComment:"Be the first to comment, share your experience.",emptyFeed:"No stories yet. Post the first story.",emptyImpact:"You have no story yet.<br>Post your first story, it will show here.",loadFail:"Stories could not load. Check your net and refresh the page.",searchPh:"🔍 Search keyword: OTP, QR, job, loan",emptySearch:"No story found for this keyword."}
 };
 const W=k=>(WORDS[lang]&&WORDS[lang][k])||WORDS.hi[k]||k;
 function applyLang(){
@@ -401,13 +401,13 @@ switchTab("panchayat");
 async function loadStories(){
 $("feed").innerHTML='<div class="empty">Stories load ho rahi hain...</div>';
 try{
-const data=await dbGet("/stories");
+const data=await dbGet("/stories");const commentData=await dbGet("/comments").catch(()=>null);
 allStories=[];
 if(data&&typeof data==="object")Object.keys(data).forEach(id=>{
 const s=data[id]||{};
 if(typeof s!=="object")return;
 s.id=id;
-allStories.push(s);
+s.commentCount=commentData&&commentData[id]?Object.keys(commentData[id]).length:0;allStories.push(s);
 });
 allStories.sort((a,b)=>Number(b.time||b.createdAt||0)-Number(a.time||a.createdAt||0));
 storiesLoaded=true;
@@ -424,7 +424,7 @@ function cardHTML(s){
 const name=storyName(s),category=s.category||"Paisa",amount=s.nuksaan||s.amount||s.loss||"";
 const q1=[s.q1||s.story||s.text||"",s.q3&&s.q2?s.q2:""].filter(Boolean).join("\n");
 const q3=s.q3||s.q2||s.seekha||"";
-const thanks=Number(s.thanks||s.likes||0),views=Number(s.views||0);
+const thanks=Number(s.thanks||s.likes||0),views=Number(s.views||0),shares=Number(s.shares||0),commentCount=Number(s.commentCount||0);
 const photo=s.photo||s.image||"";
 const hasPhoto=photo&&(photo.startsWith("data:image")||photo.startsWith("http"));
 const avatar=(!s.anonymous&&s.userPhoto)?`<img src="${esc(s.userPhoto)}" alt="">`:"👤";
@@ -435,7 +435,7 @@ if(q1)h+=`<div class="part"><h4>${esc(W("part1"))}</h4><p>${esc(q1)}</p></div>`;
 if(q3)h+=`<div class="part"><h4>${esc(W("part3"))}</h4><p>${esc(q3)}</p></div>`;
 if(hasPhoto)h+=`<img class="story-photo" src="${esc(photo)}" alt="Photo proof" data-action="photo" data-id="${esc(s.id)}">`;
 else if(s.proof)h+=`<div class="proof-box">📸 ${esc(s.proof)}</div>`;
-h+=`<div class="actions"><button class="act${thanked?" done":""}" data-action="thanks" data-id="${esc(s.id)}">🤝 Thanks ${thanks}</button><button class="act" type="button">👁 Views ${views}</button><button class="act" data-action="comment" data-id="${esc(s.id)}">💬 ${esc(W("comment"))}</button><button class="act" data-action="share" data-id="${esc(s.id)}">↗ ${esc(W("share"))}</button></div>`;
+h+=`<div class="actions"><button class="act seekh${thanked?" done":""}" data-action="thanks" data-id="${esc(s.id)}">🤝 ${esc(W("seekhBtn"))} ${thanks}</button><button class="act" type="button">👁 Views ${views}</button><button class="act" data-action="comment" data-id="${esc(s.id)}">💬 ${esc(W("comment"))} ${commentCount}</button><button class="act" data-action="share" data-id="${esc(s.id)}">↗ ${esc(W("share"))} ${shares}</button></div>`;
 if(isMine(s))h+=`<div class="owner-actions"><button class="act" data-action="edit" data-id="${esc(s.id)}">${esc(W("edit"))}</button><button class="act danger" data-action="delete" data-id="${esc(s.id)}">${esc(W("del"))}</button></div>`;
 h+=`<div class="comments" id="comments-${esc(s.id)}"><div class="comment-list"></div><div class="comment-row"><input type="text" maxlength="500" placeholder="${esc(W("commentPh"))}"><button class="send" data-action="sendComment" data-id="${esc(s.id)}">${esc(W("send"))}</button></div></div></article>`;
 return h;
@@ -485,12 +485,12 @@ function doThanks(id){
 const s=findStory(id);
 if(!s||!currentUser)return;
 const key="thanked_"+currentUser.uid+"_"+id;
-if(localStorage.getItem(key)){toast(lang==="hi"?"Thanks pehle hi bol diya hai":"Already thanked");return}
+if(localStorage.getItem(key)){toast(lang==="hi"?"Seekh Mil Gayi pehle hi bol diya hai":"You already said Lesson Learned");return}
 localStorage.setItem(key,"1");
 s.thanks=Number(s.thanks||s.likes||0)+1;
 s.likes=s.thanks;
 renderAll();
-dbPatch("/stories/"+encodeURIComponent(id),{thanks:s.thanks,likes:s.thanks}).catch(()=>toast(lang==="hi"?"Thanks save nahi hua, net check karo":"Thanks could not save"));
+dbPatch("/stories/"+encodeURIComponent(id),{thanks:s.thanks,likes:s.thanks}).catch(()=>toast(lang==="hi"?"Seekh Mil Gayi save nahi hua, net check karo":"Lesson Learned could not save"));
 }
 function openCommentBox(id,focusInput){
 const box=document.querySelector('#tab-panchayat .comments[id="comments-'+id+'"]');
@@ -507,7 +507,7 @@ if(!input&&box)input=box.querySelector("input");
 if(btn)btn.disabled=true;
 try{
 await dbPost("/comments/"+encodeURIComponent(id),{username:myAnonymousName,uid:currentUser.uid,text,time:Date.now()});
-if(input)input.value="";
+const st=findStory(id);if(st){st.commentCount=Number(st.commentCount||0)+1;const cb=box&&box.closest("article")?.querySelector('[data-action="comment"]');if(cb)cb.textContent="💬 "+W("comment")+" "+st.commentCount}if(input)input.value="";
 if(box){box.style.display="block";loadComments(id,box)}
 }catch(e){toast(lang==="hi"?"Comment save nahi hua, net check karo":"Comment could not save")}
 if(btn)btn.disabled=false;
@@ -518,13 +518,13 @@ if(!btn)return;
 const action=btn.dataset.action,id=btn.dataset.id,s=findStory(id);
 if(!s)return;
 if(action==="thanks"){
-if(!currentUser){requireLogin({type:"thanks",id},lang==="hi"?"Thanks bolne ke liye login karo":"Login to say Thanks");return}
+if(!currentUser){requireLogin({type:"thanks",id},lang==="hi"?"Seekh Mil Gayi bolne ke liye login karo":"Login to say Lesson Learned");return}
 doThanks(id);
 }
 if(action==="share"){
 const text=storyName(s)+" ("+(s.category||"")+")\nMy Mistake: "+(s.q1||s.story||"")+(s.q2&&s.q3?"\n"+s.q2:"")+"\nWhat to Avoid: "+(s.q3||s.q2||s.seekha||"")+"\n\nMushwara par padho: https://mushwara.in";
-if(navigator.share)navigator.share({title:"Mushwara",text}).catch(()=>{});
-else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast(lang==="hi"?"Copy ho gaya, jahan chaaho bhejo":"Copied"));
+const countShare=()=>{s.shares=Number(s.shares||0)+1;btn.textContent="↗ "+W("share")+" "+s.shares;dbPatch("/stories/"+encodeURIComponent(id),{shares:s.shares}).catch(()=>{})};if(navigator.share)navigator.share({title:"Mushwara",text}).then(countShare).catch(()=>{});
+else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>{countShare();toast(lang==="hi"?"Copy ho gaya, jahan chaaho bhejo":"Copied")});
 else alert(text);
 }
 if(action==="photo")window.open(s.photo||s.image,"_blank");
@@ -637,7 +637,7 @@ userPhoto:anonymous?"":(currentUser.photoURL||""),
 category:$("fCategory").value,
 nuksaan:amount,amount,q1,q2:"",q3,story:q1,seekha:q3,
 proof:photoData?"Photo proof":"",
-thanks:0,likes:0,views:0,time:Date.now(),createdAt:Date.now()
+thanks:0,likes:0,views:0,shares:0,time:Date.now(),createdAt:Date.now()
 };
 if(photoData)payload.photo=photoData;
 if(!payload.userPhoto)delete payload.userPhoto;delete payload.q2;if(!payload.proof)delete payload.proof;if(!payload.amount){delete payload.amount;delete payload.nuksaan};delete payload.q3;delete payload.createdAt
