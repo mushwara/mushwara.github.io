@@ -1,0 +1,117 @@
+name: Scam Alert Robot
+
+on:
+  schedule:
+    - cron: "30 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-scam-alert:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update scam.json
+        run: |
+          python3 <<'PY'
+          import json, re, html, urllib.request
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone, timedelta
+          from email.utils import parsedate_to_datetime
+
+          IST = timezone(timedelta(hours=5, minutes=30))
+          today = datetime.now(IST).date()
+
+          FEEDS = [
+              ("PIB", "https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=20"),
+              ("Google News", "https://news.google.com/rss/search?q=India%20online%20scam%20fraud%20OTP%20KYC%20when%3A7d&hl=en-IN&gl=IN&ceid=IN:en"),
+              ("Google News", "https://news.google.com/rss/search?q=India%20cyber%20fraud%20digital%20arrest%20UPI%20QR%20when%3A7d&hl=en-IN&gl=IN&ceid=IN:en"),
+          ]
+
+          RULES = [
+              ("KYC", ["kyc", "re-kyc", "account update"], "KYC fake link, OTP mat dalo • Fraud ho to 1930", "Fake KYC link, do not enter OTP • Fraud? Call 1930"),
+              ("Digital Arrest", ["digital arrest", "cbi", "customs officer", "money laundering"], "Digital arrest ke naam par video call par paisa mat bhejo • 1930", "Do not send money on a digital arrest video call • Call 1930"),
+              ("QR UPI", ["qr code", "upi", "scan and pay", "refund scam"], "Paisa lene me PIN nahi lagta, QR scan mat karo • 1930", "Receiving money needs no PIN, do not scan QR • Call 1930"),
+              ("Naukri", ["job scam", "joining fee", "work from home scam", "fake job"], "Naukri ki joining fees mange to ruk jao • Fraud ho to 1930", "Stop if a job asks joining fees • Fraud? Call 1930"),
+              ("Loan App", ["loan app", "instant loan", "loan fraud"], "Loan app dhamki de to paisa mat bhejo • Fraud ho to 1930", "Do not pay a threatening loan app • Fraud? Call 1930"),
+              ("Investment", ["investment scam", "trading scam", "double money", "stock tip"], "Double paisa wale trading group se bacho • Fraud ho to 1930", "Avoid double-money trading groups • Fraud? Call 1930"),
+              ("Parcel", ["parcel scam", "courier scam", "customs duty", "fedex"], "Parcel customs ke naam par paisa mange to mat bhejo • 1930", "Do not pay parcel customs demands • Call 1930"),
+              ("Bijli Bill", ["electricity bill", "power cut", "bijli bill"], "Bijli bill wale fake message par click mat karo • 1930", "Do not click fake electricity bill messages • Call 1930"),
+              ("Deepfake", ["deepfake", "video call scam", "voice clone", "ai voice"], "Video call par paisa mange to pehle confirm karo • 1930", "Confirm before sending money on a video call • Call 1930"),
+              ("SIM", ["sim swap", "sim block", "sim card fraud"], "SIM band hone ke naam par OTP mat dalo • Fraud ho to 1930", "Do not enter OTP for SIM blocking claims • Call 1930"),
+              ("Credit Card", ["credit card", "card block", "reward points"], "Card band karne wale link par OTP mat dalo • Fraud ho to 1930", "Do not enter OTP on card-block links • Call 1930"),
+              ("OTP", ["otp", "one time password", "bank fraud", "phishing"], "OTP mangne wala bank nahi hota • Fraud ho to 1930", "Anyone asking OTP is not your bank • Fraud? Call 1930"),
+          ]
+          SCAM_WORDS = ["scam", "fraud", "fake", "cyber", "phishing", "cheat", "duped", "alert", "warning", "advisory"]
+
+          def clean(text):
+              text = html.unescape(re.sub(r"<[^>]+>", " ", text or ""))
+              return re.sub(r"\s+", " ", text).strip()
+
+          def fetch_items(source, url):
+              items = []
+              try:
+                  req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 MushwaraScamRobot"})
+                  data = urllib.request.urlopen(req, timeout=20).read()
+                  root = ET.fromstring(data)
+                  for item in root.iter("item"):
+                      title = clean(item.findtext("title"))
+                      link = clean(item.findtext("link"))
+                      pub = clean(item.findtext("pubDate"))
+                      src = clean(item.findtext("source")) or source
+                      when = None
+                      try:
+                          when = parsedate_to_datetime(pub)
+                          if when.tzinfo is None:
+                              when = when.replace(tzinfo=timezone.utc)
+                      except Exception:
+                          pass
+                      if title:
+                          items.append({"title": title, "link": link, "source": src, "when": when})
+              except Exception as e:
+                  print("Feed fail", source, e)
+              return items
+
+          best = None
+          for source, url in FEEDS:
+              for item in fetch_items(source, url):
+                  title_low = item["title"].lower()
+                  if item["when"] and (datetime.now(timezone.utc) - item["when"]).days > 7:
+                      continue
+                  for category, keys, hi, en in RULES:
+                      if not any(k in title_low for k in keys):
+                          continue
+                      score = 2
+                      if any(w in title_low for w in SCAM_WORDS):
+                          score += 3
+                      if source == "PIB":
+                          score += 2
+                      if item["when"]:
+                          score += max(0, 7 - (datetime.now(timezone.utc) - item["when"]).days) / 10
+                      candidate = (score, category, hi, en, item)
+                      if best is None or score > best[0]:
+                          best = candidate
+                      break
+
+          if best and best[0] >= 5:
+              _, category, hi, en, item = best
+              headline = re.sub(r"\s+-\s+[^-]{2,40}$", "", item["title"]).strip()
+              data = {"category": category, "hi": hi, "en": en, "headline": headline, "source": item["source"], "link": item["link"], "updated": str(today)}
+          else:
+              category, keys, hi, en = RULES[today.timetuple().tm_yday % len(RULES)]
+              data = {"category": category, "hi": hi, "en": en, "headline": "Roz ki savdhani", "source": "cybercrime.gov.in", "link": "https://cybercrime.gov.in", "updated": str(today)}
+
+          with open("scam.json", "w", encoding="utf-8") as f:
+              json.dump(data, f, ensure_ascii=False, indent=2)
+              f.write("\n")
+          print(data)
+          PY
+      - name: Commit if changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add scam.json
+          git diff --cached --quiet || git commit -m "Update scam alert"
+          git push
