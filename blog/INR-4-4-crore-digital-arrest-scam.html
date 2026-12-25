@@ -161,7 +161,7 @@ Mushwara ke Panchayat par anonymously apna experience share karein taaki kisi au
 <button disabled>👁 Views <b id="vN">0</b></button>
 </div>
 <script>
-let id="kolkata-4-4-crore-digital-arrest-scam",db="https://mushwara-9ce37-default-rtdb.asia-southeast1.firebasedatabase.app/blogStats/"+id+".json",s=0,v=0;
+let id="inr-4-4-crore-digital-arrest-scam",db="https://mushwara-9ce37-default-rtdb.asia-southeast1.firebasedatabase.app/blogStats/"+id+".json",s=0,v=0;
 let show=()=>{sN.textContent=s;vN.textContent=v;sBtn.classList.toggle("done",localStorage["seekh_"+id]==1)};
 let save=d=>fetch(db,{method:"PATCH",body:JSON.stringify(d)});
 fetch(db).then(r=>r.json()).then(d=>{v=(d&&d.views)||0;s=(d&&d.seekh)||0;if(!sessionStorage["view_"+id]){sessionStorage["view_"+id]=1;save({views:++v})}show()}).catch(show);
