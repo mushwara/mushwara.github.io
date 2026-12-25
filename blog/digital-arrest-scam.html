@@ -85,7 +85,7 @@ Apni galti batao, dusre ka nuksaan roko. Naam chhupa rahega.<br>
 <button id="sBtn">🤝 Seekh Mil Gayi / Lesson Learned <b id="sN">0</b></button>
 <button disabled>👁 Views <b id="vN">0</b></button>
 </div>
-<style>.ba{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 6px}.ba button{border:1.5px solid #800020;background:#fff;color:#800020;border-radius:999px;padding:10px 16px;font-weight:800;font-size:14px;font-family:inherit}.ba button:disabled{opacity:1}.ba .done{background:#800020;color:#FFF8E7}</style>
+<style>body{padding-bottom:84px}.ba{position:fixed;left:0;right:0;bottom:0;z-index:50;background:#FFF8E7;border-top:1px solid #f0dcc8;padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;justify-content:center}.ba button{border:1.5px solid #800020;background:#fff;color:#800020;border-radius:999px;padding:9px 13px;font-weight:800;font-size:13px;font-family:inherit;white-space:nowrap}.ba button:disabled{opacity:1}#sBtn{flex:1;max-width:430px}.ba .done{background:#800020;color:#FFF8E7}</style>
 <script>
 let id="digital-arrest-scam",db="https://mushwara-9ce37-default-rtdb.asia-southeast1.firebasedatabase.app/blogStats/"+id+".json",s=0,v=0;
 let show=()=>{sN.textContent=s;vN.textContent=v;sBtn.classList.toggle("done",localStorage["seekh_"+id]==1)};
