@@ -673,9 +673,9 @@ doPoll(id,choice);
 if(action==="share"){
 const isMushwara=s.kind==="mushwara"||s.category==="Mushwara Chahiye"||String(s.seekha||"").startsWith("Mushwara Chahiye");
 const text=isMushwara?storyName(s)+"\nMushwara Chahiye: "+(s.q1||s.story||s.text||"")+"\nYes ya No? Panchayat me vote karo: https://mushwara.in":storyName(s)+" ("+(s.category||"")+")\nMy Mistake: "+(s.q1||s.story||"")+(s.q2&&s.q3?"\n"+s.q2:"")+"\nWhat to Avoid: "+(s.q3||s.q2||s.seekha||"")+"\n\nMushwara par padho: https://mushwara.in";
-s.shares=Number(s.shares||s.shareCount||0)+1;renderAll();dbPatch("/stories/"+encodeURIComponent(id),{shares:s.shares}).catch(()=>{s.shares=Math.max(0,Number(s.shares||1)-1);renderAll()});
-if(navigator.share)navigator.share({title:"Mushwara",text}).catch(()=>{});
-else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>toast(lang==="hi"?"Copy ho gaya, jahan chaaho bhejo":"Copied"));
+const countShare=()=>{s.shares=Number(s.shares||s.shareCount||0)+1;renderAll();dbPatch("/stories/"+encodeURIComponent(id),{shares:s.shares}).catch(()=>{})};
+if(navigator.share)navigator.share({title:"Mushwara",text}).then(countShare).catch(()=>{});
+else if(navigator.clipboard)navigator.clipboard.writeText(text).then(()=>{countShare();toast(lang==="hi"?"Copy ho gaya, jahan chaaho bhejo":"Copied")});
 else alert(text);
 }
 if(action==="photo")window.open(s.photo||s.image,"_blank");
