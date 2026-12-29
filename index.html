@@ -122,6 +122,8 @@ label{font-weight:900}.head{display:flex;gap:10px;align-items:center;margin-bott
 </div></section>
 
 <section class="view" id="view-blog"><div class="sec"><h2>Mushwara Blog</h2>
+<div class="card"><div class="label">Money &amp; Scams</div><h3>INR 4.4 Crore Digital Arrest Scam</h3><p class="muted">Digital arrest ke naam par dar dikha kar paisa mangne wala pura case padho, aur samjho aisi call aaye to kya karna hai.</p><div class="actions"><a class="act main" style="text-decoration:none;display:inline-block" href="blog/INR-4-4-crore-digital-arrest-scam.html">Pura Blog Padho</a><button class="act" type="button">&#x1F441; Views <span id="blogViews-digitalarrest">0</span></button><button class="act" id="blogReact-digitalarrest" onclick="blogReact('digitalarrest')">&#x1F91D; React <span id="blogReactions-digitalarrest">0</span></button></div></div>
+<div class="card"><div class="label">Money &amp; Scams</div><h3>QR Code Scan Fraud</h3><p class="muted">QR scan karke paisa lene ke naam par fraud kaise hota hai, pura blog padho aur PIN wali galti se bacho.</p><div class="actions"><a class="act main" style="text-decoration:none;display:inline-block" href="blog/qr-code-scan-fraud.html">Pura Blog Padho</a><button class="act" type="button">&#x1F441; Views <span id="blogViews-qrscan">0</span></button><button class="act" id="blogReact-qrscan" onclick="blogReact('qrscan')">&#x1F91D; React <span id="blogReactions-qrscan">0</span></button></div></div>
 <div class="card"><div class="label">Money &amp; Scams</div><h3>OTP mangne wala bank nahi hota</h3><p class="muted">Bank kabhi OTP, PIN ya card ka pura number phone par nahi mangta. Call kaat do, khud bank ke asli number par call karo.</p><div class="actions"><button class="act" type="button">&#x1F441; Views <span id="blogViews-otp">0</span></button><button class="act" id="blogReact-otp" onclick="blogReact('otp')">&#x1F91D; React <span id="blogReactions-otp">0</span></button></div></div>
 <div class="card"><div class="label">Money &amp; Scams</div><h3>QR scan karke paisa milta nahi, jata hai</h3><p class="muted">Paisa lene me PIN kabhi nahi lagta. Paisa lene ke liye QR scan aur PIN, dono mat karo.</p><div class="actions"><button class="act" type="button">&#x1F441; Views <span id="blogViews-qr">0</span></button><button class="act" id="blogReact-qr" onclick="blogReact('qr')">&#x1F91D; React <span id="blogReactions-qr">0</span></button></div></div>
 <div class="card"><div class="label">Money &amp; Scams</div><h3>Udhar dete time 3 baat likh lo</h3><p class="muted">Kitna paisa, kab wapas, kis kaam ke liye. Sirf muh ki baat baad me badal jati hai.</p><div class="actions"><button class="act" type="button">&#x1F441; Views <span id="blogViews-udhar">0</span></button><button class="act" id="blogReact-udhar" onclick="blogReact('udhar')">&#x1F91D; React <span id="blogReactions-udhar">0</span></button></div></div>
@@ -412,7 +414,7 @@ if(prev!==null)localStorage.setItem(key,prev);else localStorage.removeItem(key);
 renderAll();toast(lang==="hi"?"Vote save nahi hua. Net check karo":"Vote could not save")}
 });
 }
-const BLOG_SEED={otp:{views:0,reactions:0},qr:{views:0,reactions:0},udhar:{views:0,reactions:0}};
+const BLOG_SEED={digitalarrest:{views:0,reactions:0},qrscan:{views:0,reactions:0},otp:{views:0,reactions:0},qr:{views:0,reactions:0},udhar:{views:0,reactions:0}};
 function blogCount(id,field){return (BLOG_SEED[id]?BLOG_SEED[id][field]:0)+Number((blogStats[id]||{})[field]||0)}
 function renderBlog(){
 Object.keys(BLOG_SEED).forEach(id=>{
