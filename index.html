@@ -330,7 +330,8 @@ const s=data[id]||{};if(typeof s!=="object")return;
 s.id=id;allStories.push(s);
 });
 allStories.sort((a,b)=>Number(b.time||b.createdAt||0)-Number(a.time||a.createdAt||0));
-try{const cdata=await dbGet("/comments");allStories.forEach(st=>{st.commentCount=(cdata&&cdata[st.id]&&typeof cdata[st.id]==="object")?Object.keys(cdata[st.id]).length:Number(st.commentCount||0)})}catch(e){}
+try{const cdata=await dbGet("/comments");const cnt=k=>(cdata&&cdata[k]&&typeof cdata[k]==="object")?Object.keys(cdata[k]).length:0;allStories.forEach(st=>{st.commentCount=cnt(st.id);st.viewRecords=cnt("view-"+st.id);st.lessonRecords=cnt("lesson-"+st.id);st.shareRecords=cnt("share-"+st.id);const pv=cdata&&cdata["poll-"+st.id];if(pv&&typeof pv==="object"){const latest={};Object.values(pv).forEach(v=>{if(v&&v.uid&&String(v.text||"").startsWith("vote:")){if(!latest[v.uid]||Number(v.time||0)>Number(latest[v.uid].time||0))latest[v.uid]=v}});const pd=pollDataOf(st);const votes=pd.options.map(()=>0);Object.values(latest).forEach(v=>{const c=Number(String(v.text).slice(5));if(votes[c]!==undefined)votes[c]++});if(Object.keys(latest).length){st.seekha=encodePoll(pd.options,votes);st.pollYes=votes[0]||0;st.pollNo=votes[1]||0}}})}catch(e){}
+try{const kdata=await dbGet("/counts");const kcnt=k=>(kdata&&kdata[k]&&typeof kdata[k]==="object")?Object.keys(kdata[k]).length:0;allStories.forEach(st=>{st.viewRecords=Number(st.viewRecords||0)+kcnt("view-"+st.id);st.shareRecords=Number(st.shareRecords||0)+kcnt("share-"+st.id)})}catch(e){}
 storiesLoaded=true;renderAll();renderProfile();
 }catch(e){
 storiesLoaded=true;
@@ -345,27 +346,31 @@ return first.length>110?first.slice(0,107)+"...":first;
 
 function fmtCount(n){return Number(n||0).toLocaleString("en-IN")}
 function displayCounts(s){return{
-views:Number(s.views||0),
+views:Number(s.views||0)+Number(s.viewRecords||0),
 comments:Number(s.commentCount||s.commentsCount||(s.comments&&typeof s.comments==="object"?Object.keys(s.comments).length:0)),
-lesson:Number(s.thanks||s.likes||0),
-shares:Number(s.shares||s.shareCount||0)}}
+lesson:Number(s.thanks||s.likes||0)+Number(s.lessonRecords||0),
+shares:Number(s.shares||s.shareCount||0)+Number(s.shareRecords||0)}}
 const isMushwaraPost=s=>s.kind==="mushwara"||s.category==="Mushwara Chahiye";
 function pollOptionsFor(text){
 const t=String(text||"").toLowerCase();const has=(...ws)=>ws.some(w=>t.includes(w));
+if(has("astrology","jyotish","kundli","vastu","tarot"))return["Seekh kar part-time shuru karo","Abhi full-time mat jao","Pehle logo par try karo"];
+if(has("career","naukri","job","resign","company"))return has("resign","chod","chhod","leave")?["Chod do","Ruk jao","Pehle dusri pakki karo"]:["Kar lo","Mat karo","Pehle seekh kar dekho"];
 if(has("udhar","loan","paisa de","paisa du","dost ko paisa"))return["De do","Mat do","Thoda do, likh kar do"];
-if(has("naukri","job","resign","company"))return["Chod do","Ruk jao","Pehle dusri pakki karo"];
 if(has("phone","iphone","emi","mobile"))return["EMI par le lo","Paisa jod kar lo","Abhi mat lo"];
-if(has("crypto","share","invest","trading","satta"))return["Thoda lagao","Mat lagao","Pehle seekho, phir lagao"];
+if(has("crypto","share market","invest","trading","satta"))return["Thoda lagao","Mat lagao","Pehle seekho, phir lagao"];
 if(has("shaadi","rishta"))return["Haan kar do","Mana kar do","Pehle baat karke dekho"];
 if(has("relationship","girlfriend","boyfriend","breakup","dost","dosti"))return["Baat karke suljhao","Door ho jao","Thoda time do"];
 if(has("ghar","mummy","papa","family","maa","baap"))return["Ghar walo ki mano","Apni baat rakho","Beech ka rasta nikalo"];
 if(has("padhai","exam","college","course","study"))return["Padhai par dhyan do","Course kar lo","Pehle kaam seekho"];
 if(has("dhandha","business","dukaan","shop"))return["Shuru kar do","Ruk jao","Chota shuru karo"];
 if(has("otp","link","scam","fraud","qr","kyc"))return["Bilkul mat karo","Pehle check karo","Bank ko khud call karo"];
-if(has("car","bike","gaadi","gadi"))return["Le lo","Mat lo","Second hand dekho"];
+if(/\b(car|bike|gaadi|gadi)\b/.test(t))return["Le lo","Mat lo","Second hand dekho"];
 if(has("sheher","city","bahar","shift","delhi","mumbai"))return["Chale jao","Yahi ruko","Pehle jaakar dekho"];
 return["Kar do","Mat karo","Thoda ruk kar socho"];
 }
+const OLD_CAT={"Money & Scams":"Paisa","Relationships":"Relationship","Career":"Naukri","Business":"Dhandha","Family":"Dusri Galti","Life Decisions":"Dusri Galti"};
+async function saveStory(payload,oldPayload){try{return await dbPost("/stories",payload)}catch(e){return await dbPost("/stories",oldPayload)}}
+async function patchStory(id,payload,oldPayload){try{return await dbPatch("/stories/"+encodeURIComponent(id),payload)}catch(e){return await dbPatch("/stories/"+encodeURIComponent(id),oldPayload)}}
 function pollDataOf(s){
 if(Array.isArray(s.pollOptions)&&s.pollOptions.length)return{options:s.pollOptions.slice(0,4),votes:s.pollOptions.map((_,i)=>Number((s.pollVotes||[])[i]||0))};
 try{const raw=String(s.seekha||"").replace(/^POLL::/,"");const d=JSON.parse(raw);if(d&&Array.isArray(d.options)&&d.options.length)return{options:d.options.slice(0,4),votes:d.options.map((_,i)=>Number((d.votes||[])[i]||0))}}catch(e){}
@@ -399,10 +404,11 @@ if(prev!==null&&pd.votes[Number(prev)]!==undefined)pd.votes[Number(prev)]=Math.m
 pd.votes[choice]=Number(pd.votes[choice]||0)+1;
 s.seekha=encodePoll(pd.options,pd.votes);s.pollYes=pd.votes[0]||0;s.pollNo=pd.votes[1]||0;
 localStorage.setItem(key,String(choice));renderAll();
-dbPatch("/stories/"+encodeURIComponent(id),{seekha:s.seekha,pollYes:s.pollYes,pollNo:s.pollNo}).catch(()=>{
-s.seekha=oldSeekha;s.pollYes=oldYes;s.pollNo=oldNo;
+dbPatch("/stories/"+encodeURIComponent(id),{seekha:s.seekha,pollYes:s.pollYes,pollNo:s.pollNo}).catch(async()=>{
+try{await dbPost("/comments/poll-"+encodeURIComponent(id),{username:myDisplayName(),uid:currentUser.uid,text:"vote:"+choice,time:Date.now()})}
+catch(e2){s.seekha=oldSeekha;s.pollYes=oldYes;s.pollNo=oldNo;
 if(prev!==null)localStorage.setItem(key,prev);else localStorage.removeItem(key);
-renderAll();toast(lang==="hi"?"Vote save nahi hua. Net check karo":"Vote could not save");
+renderAll();toast(lang==="hi"?"Vote save nahi hua. Net check karo":"Vote could not save")}
 });
 }
 const BLOG_SEED={otp:{views:0,reactions:0},qr:{views:0,reactions:0},udhar:{views:0,reactions:0}};
@@ -415,22 +421,31 @@ if(r)r.textContent=fmtCount(blogCount(id,"reactions"));
 if(b)b.classList.toggle("done",!!(currentUser&&localStorage.getItem("blogReacted_"+currentUser.uid+"_"+id)));
 });
 }
-async function loadBlogStats(){try{const d=await dbGet("/blogStats");if(d&&typeof d==="object")blogStats=d}catch(e){}renderBlog()}
+async function loadBlogStats(){let old={};try{const d=await dbGet("/blogStats");if(d&&typeof d==="object")old=d}catch(e){}
+for(const id of Object.keys(BLOG_SEED)){let v=0,r=0;
+try{const d=await dbGet("/comments/blog-view-"+id);if(d&&typeof d==="object")v=Object.keys(d).length}catch(e){}
+try{const d=await dbGet("/counts/blog-view-"+id);if(d&&typeof d==="object")v+=Object.keys(d).length}catch(e){}
+try{const d=await dbGet("/comments/blog-react-"+id);if(d&&typeof d==="object")r=Object.keys(d).length}catch(e){}
+blogStats[id]={views:Number((old[id]||{}).views||0)+v,reactions:Number((old[id]||{}).reactions||0)+r}}
+renderBlog()}
 function countBlogViews(){
 Object.keys(BLOG_SEED).forEach(id=>{
 const key="blogViewed_"+id;if(sessionStorage.getItem(key))return;
 sessionStorage.setItem(key,"1");
 blogStats[id]=blogStats[id]||{};blogStats[id].views=Number(blogStats[id].views||0)+1;
-dbPatch("/blogStats/"+id,{views:blogStats[id].views}).catch(()=>{});
+dbPost("/counts/blog-view-"+id,{text:"view",time:Date.now()}).catch(()=>{});
 });renderBlog();
 }
-function blogReact(id){
+async function blogReact(id){
 if(!currentUser){requireLogin({type:"blogReact",id},lang==="hi"?"React karne ke liye login karo":"Login to react");return}
-const key="blogReacted_"+currentUser.uid+"_"+id;
+const key="blogReacted_"+currentUser.uid+"_"+id,recKey="blogReactRecord_"+currentUser.uid+"_"+id;
 blogStats[id]=blogStats[id]||{};
-if(localStorage.getItem(key)){localStorage.removeItem(key);blogStats[id].reactions=Math.max(0,Number(blogStats[id].reactions||0)-1)}
-else{localStorage.setItem(key,"1");blogStats[id].reactions=Number(blogStats[id].reactions||0)+1}
-renderBlog();dbPatch("/blogStats/"+id,{reactions:blogStats[id].reactions}).catch(()=>{});
+if(localStorage.getItem(key)){localStorage.removeItem(key);blogStats[id].reactions=Math.max(0,Number(blogStats[id].reactions||0)-1);renderBlog();
+const rec=localStorage.getItem(recKey);localStorage.removeItem(recKey);
+if(rec)dbDelete("/comments/blog-react-"+id+"/"+encodeURIComponent(rec)).catch(()=>{});return}
+localStorage.setItem(key,"1");blogStats[id].reactions=Number(blogStats[id].reactions||0)+1;renderBlog();
+try{const r=await dbPost("/comments/blog-react-"+id,{username:myDisplayName(),uid:currentUser.uid,text:"react",time:Date.now()});if(r&&r.name)localStorage.setItem(recKey,r.name)}
+catch(e){localStorage.removeItem(key);blogStats[id].reactions=Math.max(0,blogStats[id].reactions-1);renderBlog();toast(lang==="hi"?"React save nahi hua":"React could not save")}
 }
 const MUDDE=[
 "Dost ko udhar dena chahiye ya mana kar dena chahiye?",
@@ -449,11 +464,12 @@ const first={username:"Saathi",text:"Aaj ka mudda upar hai. Apni baat seedha lik
 box.innerHTML=[first].concat(muddaMessages).map(m=>'<div class="msg'+(currentUser&&m.uid===currentUser.uid?" me":"")+'"><div class="who">'+esc(m.username||"Anonymous")+'</div>'+esc(m.text||"")+'</div>').join("");
 }
 async function loadMudda(){
-try{
-const data=await dbGet("/muddaChat/"+todayKey());
-muddaMessages=data&&typeof data==="object"?Object.values(data).filter(m=>m&&typeof m==="object"):[]; 
+let all=[];
+for(const p of ["/comments/mudda-"+todayKey(),"/muddaChat/"+todayKey(),"/comments/chaupal"]){
+try{const data=await dbGet(p);if(data&&typeof data==="object")all=all.concat(Object.values(data).filter(m=>m&&typeof m==="object"&&m.text))}catch(e){}}
+const start=new Date();start.setHours(0,0,0,0);
+const seen=new Set();muddaMessages=all.filter(m=>Number(m.time||0)>=start.getTime()).filter(m=>{const k=(m.uid||"")+"|"+m.time+"|"+m.text;if(seen.has(k))return false;seen.add(k);return true});
 muddaMessages.sort((a,b)=>Number(a.time||0)-Number(b.time||0));
-}catch(e){muddaMessages=[]}
 muddaLoaded=true;renderMudda();
 }
 async function sendMudda(){
@@ -461,7 +477,7 @@ const input=$("muddaInput");const text=input.value.trim();if(!text)return;
 if(!currentUser){requireLogin({type:"mudda",text},lang==="hi"?"Mudda chat me likhne ke liye login karo":"Login to write in Mudda chat");return}
 try{
 const msg={username:myDisplayName(),uid:currentUser.uid,text,time:Date.now()};
-await dbPost("/muddaChat/"+todayKey(),msg);
+try{await dbPost("/comments/mudda-"+todayKey(),msg)}catch(e1){await dbPost("/comments/chaupal",msg)}
 muddaMessages.push(msg);muddaLoaded=true;input.value="";renderMudda();
 }catch(e){toast(lang==="hi"?"Message save nahi hua, net check karo":"Message could not save")}
 }
@@ -510,7 +526,7 @@ const key="viewed_"+s.id;
 if(sessionStorage.getItem(key))return;
 sessionStorage.setItem(key,"1");
 s.views=Number(s.views||0)+1;
-dbPatch("/stories/"+encodeURIComponent(s.id),{views:s.views}).catch(()=>{});
+dbPatch("/stories/"+encodeURIComponent(s.id),{views:s.views}).catch(async()=>{try{await dbPost("/counts/view-"+encodeURIComponent(s.id),{text:"view",time:Date.now()});s.views--;s.viewRecords=Number(s.viewRecords||0)+1}catch(e){}});
 }
 function countVisibleViews(){
 if(!storiesLoaded)return;
@@ -545,7 +561,6 @@ if(!text||!currentUser||!s)return;
 try{
 await dbPost("/comments/"+encodeURIComponent(id),{username:myDisplayName(),uid:currentUser.uid,text,time:Date.now()});
 s.commentCount=Number(s.commentCount||0)+1;
-dbPatch("/stories/"+encodeURIComponent(id),{commentCount:s.commentCount}).catch(()=>{});
 renderAll();openComments(id,"sabha",false);
 toast(lang==="hi"?"Comment post ho gaya":"Comment posted");
 }catch(e){toast(lang==="hi"?"Comment save nahi hua, net check karo":"Comment could not save")}
@@ -557,9 +572,10 @@ if(localStorage.getItem(key)){toast(lang==="hi"?"Seekh pehle hi mil gayi hai":"L
 localStorage.setItem(key,"1");
 s.thanks=Number(s.thanks||s.likes||0)+1;s.likes=s.thanks;
 renderAll();
-dbPatch("/stories/"+encodeURIComponent(id),{thanks:s.thanks,likes:s.thanks}).catch(()=>{
-localStorage.removeItem(key);s.thanks--;s.likes=s.thanks;renderAll();
-toast(lang==="hi"?"Seekh save nahi hui, net check karo":"Could not save");
+dbPatch("/stories/"+encodeURIComponent(id),{thanks:s.thanks,likes:s.thanks}).catch(async()=>{
+try{await dbPost("/comments/lesson-"+encodeURIComponent(id),{username:myDisplayName(),uid:currentUser.uid,text:"lesson",time:Date.now()});s.thanks--;s.likes=s.thanks;s.lessonRecords=Number(s.lessonRecords||0)+1;renderAll()}
+catch(e2){localStorage.removeItem(key);s.thanks--;s.likes=s.thanks;renderAll();
+toast(lang==="hi"?"Seekh save nahi hui, net check karo":"Could not save")}
 });
 }
 function openShare(id){
@@ -580,7 +596,7 @@ else{alert(text);done=true}
 if(done){
 s.shares=Number(s.shares||s.shareCount||0)+1;
 renderAll();
-dbPatch("/stories/"+encodeURIComponent(s.id),{shares:s.shares}).catch(()=>{});
+dbPatch("/stories/"+encodeURIComponent(s.id),{shares:s.shares}).catch(async()=>{try{await dbPost("/counts/share-"+encodeURIComponent(s.id),{text:"share",time:Date.now()});s.shares--;s.shareRecords=Number(s.shareRecords||0)+1;renderAll()}catch(e){}});
 $("shareBox").style.display="none";
 }
 }
@@ -658,22 +674,24 @@ submitting=true;$("postBtn").disabled=true;$("postBtn").textContent="Save ho rah
 try{
 if(editingId){
 if(isM){
-const old=findStory(editingId);const oldPd=old?pollDataOf(old):{votes:[]};const opts=pollOptionsFor(question);
-await dbPatch("/stories/"+encodeURIComponent(editingId),{category:postCat,kind:"mushwara",q1:question,story:question,seekha:encodePoll(opts,opts.map((_,i)=>Number(oldPd.votes[i]||0))),editedAt:Date.now()});
+const old=findStory(editingId);const oldPd=old?pollDataOf(old):{votes:[]};const opts=pollOptionsFor(question);const seekha=encodePoll(opts,opts.map((_,i)=>Number(oldPd.votes[i]||0)));
+await patchStory(editingId,{category:postCat,kind:"mushwara",q1:question,story:question,seekha},{category:"Mushwara Chahiye",q1:question,story:question,seekha});
 toast(lang==="hi"?"Sawal badal gaya":"Question updated");
 }else{
-await dbPatch("/stories/"+encodeURIComponent(editingId),{category:postCat,kind:"mistake",q1:mistake,story:mistake,seekha:avoid,editedAt:Date.now()});
+await patchStory(editingId,{category:postCat,kind:"mistake",q1:mistake,story:mistake,seekha:avoid},{category:OLD_CAT[postCat]||"Dusri Galti",q1:mistake,story:mistake,seekha:avoid});
 toast(lang==="hi"?"Story badal gayi":"Story updated");
 }
 }else{
 const own=myMode==="own"&&currentUser.displayName;
-const base={username:own?currentUser.displayName:myAnonymousName,anonymous:!own,userPhoto:own?(currentUser.photoURL||""):"",uid:currentUser.uid,category:postCat,thanks:0,likes:0,views:0,shares:0,commentCount:0,time:Date.now()};
+const base={username:own?currentUser.displayName:myAnonymousName,anonymous:!own,uid:currentUser.uid,category:postCat,thanks:0,likes:0,views:0,time:Date.now()};
+if(own&&currentUser.photoURL)base.userPhoto=currentUser.photoURL;
+const oldBase={username:base.username,anonymous:base.anonymous,uid:currentUser.uid,thanks:0,likes:0,views:0,time:base.time};
 if(isM){
-const opts=pollOptionsFor(question);
-await dbPost("/stories",Object.assign(base,{kind:"mushwara",q1:question,story:question,seekha:encodePoll(opts,opts.map(()=>0)),pollYes:0,pollNo:0}));
+const opts=pollOptionsFor(question);const seekha=encodePoll(opts,opts.map(()=>0));
+await saveStory(Object.assign({},base,{kind:"mushwara",q1:question,story:question,seekha,pollYes:0,pollNo:0}),Object.assign({},oldBase,{category:"Mushwara Chahiye",q1:question,story:question,seekha}));
 toast(lang==="hi"?"Mushwara post ho gaya, Sabha me jawab milega 🤝":"Mushwara posted, Sabha will answer 🤝");
 }else{
-await dbPost("/stories",Object.assign(base,{kind:"mistake",q1:mistake,story:mistake,seekha:avoid}));
+await saveStory(Object.assign({},base,{kind:"mistake",q1:mistake,story:mistake,seekha:avoid}),Object.assign({},oldBase,{category:OLD_CAT[postCat]||"Dusri Galti",q1:mistake,story:mistake,seekha:avoid}));
 toast(lang==="hi"?"Story post ho gayi 🤝":"Story posted 🤝");
 }
 }
