@@ -17,7 +17,7 @@ button{font:inherit}header{position:sticky;top:0;z-index:30;background:#0B0B0B;c
 .big{width:100%;border:0;border-radius:12px;background:#D9A441;color:#111;padding:15px;font-size:16px;font-weight:900;cursor:pointer}
 .big:disabled{opacity:.6}.explore{width:100%;border:0;background:transparent;color:#fff;padding:14px;font-weight:800;cursor:pointer}
 .sec{padding:22px 16px}.sec h2{font-size:24px;margin:0 0 14px}.cats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cat{background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;text-align:left;cursor:pointer;font-size:15px;font-weight:800}
+.cat{color:#111;background:#fff;border:1px solid #eee;border-radius:14px;padding:16px;text-align:left;cursor:pointer;font-size:15px;font-weight:800}
 .cat span{display:block;font-size:24px;margin-bottom:9px}.card{background:#fff;border:1px solid #eee;border-radius:16px;padding:16px;margin-bottom:12px}
 .label{color:#B07D2B;font-size:11px;font-weight:900;letter-spacing:1px;text-transform:uppercase}.card h3{font-size:19px;line-height:1.35;margin:7px 0}
 .muted{color:#777;line-height:1.45}.read{border:0;background:transparent;color:#B07D2B;font-weight:900;padding:8px 0 0;cursor:pointer}
@@ -58,7 +58,7 @@ label{font-weight:900}.head{display:flex;gap:10px;align-items:center;margin-bott
 <div class="head-btns">
 <button id="enBtn" onclick="setLang('en')">EN</button>
 <button id="hiBtn" onclick="setLang('hi')">Hinglish</button>
-<button onclick="openMenu()">â˜° Menu</button>
+<button onclick="openMenu()">&#x2630; Menu</button>
 </div>
 </header>
 
@@ -73,12 +73,12 @@ label{font-weight:900}.head{display:flex;gap:10px;align-items:center;margin-bott
 </div>
 <div class="sec"><h2 data-en="What are you dealing with?" data-hi="Tum kis baat me phase ho?">What are you dealing with?</h2>
 <div class="cats">
-<button class="cat" onclick="catGo('Money &amp; Scams')"><span>ðŸ’°</span>Money &amp; Scams</button>
-<button class="cat" onclick="catGo('Relationships')"><span>â¤ï¸</span>Relationships</button>
-<button class="cat" onclick="catGo('Career')"><span>ðŸ’¼</span>Career</button>
-<button class="cat" onclick="catGo('Business')"><span>ðŸª</span>Business</button>
-<button class="cat" onclick="catGo('Family')"><span>ðŸ‘¨â€ðŸ‘©â€ðŸ‘§</span>Family</button>
-<button class="cat" onclick="catGo('Life Decisions')"><span>ðŸŒ</span>Life Decisions</button>
+<button class="cat" onclick="catGo('Money &amp; Scams')"><span>&#x1F4B0;</span>Money &amp; Scams</button>
+<button class="cat" onclick="catGo('Relationships')"><span>&#x2764;&#xFE0F;</span>Relationships</button>
+<button class="cat" onclick="catGo('Career')"><span>&#x1F4BC;</span>Career</button>
+<button class="cat" onclick="catGo('Business')"><span>&#x1F3EA;</span>Business</button>
+<button class="cat" onclick="catGo('Family')"><span>&#x1F468;&#x200D;&#x1F469;&#x200D;&#x1F467;</span>Family</button>
+<button class="cat" onclick="catGo('Life Decisions')"><span>&#x1F30D;</span>Life Decisions</button>
 </div></div>
 <div class="cta"><h2 data-en="Your experience can save someone else's future." data-hi="Tumhara tajurba kisi aur ka kal bacha sakta hai.">Your experience can save someone else's future.</h2>
 <button class="big" onclick="go('post')" data-en="Share Your Experience" data-hi="Apna Tajurba Batao">Share Your Experience</button></div>
@@ -105,7 +105,7 @@ label{font-weight:900}.head{display:flex;gap:10px;align-items:center;margin-bott
 </div></section>
 
 <section class="view" id="view-sabha">
-<div class="scam" id="scamBar" onclick="scamInfo()">âš ï¸ <span id="scamText">Scam Alert: OTP ya PIN mangne wala bank nahi hota. Fraud ho to 1930 par call karo.</span></div>
+<div class="scam" id="scamBar" onclick="scamInfo()">&#x26A0;&#xFE0F; <span id="scamText">Scam Alert: OTP ya PIN mangne wala bank nahi hota. Fraud ho to 1930 par call karo.</span></div>
 <div class="sec">
 <h2>Sabha</h2>
 <div class="chips" id="sabhaCats"></div>
@@ -122,9 +122,9 @@ label{font-weight:900}.head{display:flex;gap:10px;align-items:center;margin-bott
 </div></section>
 
 <section class="view" id="view-blog"><div class="sec"><h2>Mushwara Blog</h2>
-<div class="card"><div class="label">Money &amp; Scams</div><h3>OTP mangne wala bank nahi hota</h3><p class="muted">Bank kabhi OTP, PIN ya card ka pura number phone par nahi mangta. Call kaat do, khud bank ke asli number par call karo.</p><div class="actions"><button class="act" type="button">ðŸ‘ Views <span id="blogViews-otp">0</span></button><button class="act" id="blogReact-otp" onclick="blogReact('otp')">ðŸ¤ React <span id="blogReactions-otp">0</span></button></div></div>
-<div class="card"><div class="label">Money &amp; Scams</div><h3>QR scan karke paisa milta nahi, jata hai</h3><p class="muted">Paisa lene me PIN kabhi nahi lagta. Paisa lene ke liye QR scan aur PIN, dono mat karo.</p><div class="actions"><button class="act" type="button">ðŸ‘ Views <span id="blogViews-qr">0</span></button><button class="act" id="blogReact-qr" onclick="blogReact('qr')">ðŸ¤ React <span id="blogReactions-qr">0</span></button></div></div>
-<div class="card"><div class="label">Money &amp; Scams</div><h3>Udhar dete time 3 baat likh lo</h3><p class="muted">Kitna paisa, kab wapas, kis kaam ke liye. Sirf muh ki baat baad me badal jati hai.</p><div class="actions"><button class="act" type="button">ðŸ‘ Views <span id="blogViews-udhar">0</span></button><button class="act" id="blogReact-udhar" onclick="blogReact('udhar')">ðŸ¤ React <span id="blogReactions-udhar">0</span></button></div></div>
+<div class="card"><div class="label">Money &amp; Scams</div><h3>OTP mangne wala bank nahi hota</h3><p class="muted">Bank kabhi OTP, PIN ya card ka pura number phone par nahi mangta. Call kaat do, khud bank ke asli number par call karo.</p><div class="actions"><button class="act" type="button">&#x1F441; Views <span id="blogViews-otp">0</span></button><button class="act" id="blogReact-otp" onclick="blogReact('otp')">&#x1F91D; React <span id="blogReactions-otp">0</span></button></div></div>
+<div class="card"><div class="label">Money &amp; Scams</div><h3>QR scan karke paisa milta nahi, jata hai</h3><p class="muted">Paisa lene me PIN kabhi nahi lagta. Paisa lene ke liye QR scan aur PIN, dono mat karo.</p><div class="actions"><button class="act" type="button">&#x1F441; Views <span id="blogViews-qr">0</span></button><button class="act" id="blogReact-qr" onclick="blogReact('qr')">&#x1F91D; React <span id="blogReactions-qr">0</span></button></div></div>
+<div class="card"><div class="label">Money &amp; Scams</div><h3>Udhar dete time 3 baat likh lo</h3><p class="muted">Kitna paisa, kab wapas, kis kaam ke liye. Sirf muh ki baat baad me badal jati hai.</p><div class="actions"><button class="act" type="button">&#x1F441; Views <span id="blogViews-udhar">0</span></button><button class="act" id="blogReact-udhar" onclick="blogReact('udhar')">&#x1F91D; React <span id="blogReactions-udhar">0</span></button></div></div>
 </div></section>
 
 <section class="view" id="view-profile">
@@ -141,11 +141,11 @@ label{font-weight:900}.head{display:flex;gap:10px;align-items:center;margin-bott
 </main>
 
 <nav>
-<button data-tab="post" onclick="go('post')"><span>âœï¸</span>Post</button>
-<button data-tab="sabha" onclick="go('sabha')"><span>ðŸ‘¥</span>Sabha</button>
-<button data-tab="mudda" onclick="go('mudda')"><span>ðŸ’¬</span>Mudda</button>
-<button data-tab="blog" onclick="go('blog')"><span>ðŸ“°</span>Blog</button>
-<button data-tab="profile" onclick="go('profile')"><span>ðŸ‘¤</span>Profile</button>
+<button data-tab="post" onclick="go('post')"><span>&#x270F;&#xFE0F;</span>Post</button>
+<button data-tab="sabha" onclick="go('sabha')"><span>&#x1F465;</span>Sabha</button>
+<button data-tab="mudda" onclick="go('mudda')"><span>&#x1F4AC;</span>Mudda</button>
+<button data-tab="blog" onclick="go('blog')"><span>&#x1F4F0;</span>Blog</button>
+<button data-tab="profile" onclick="go('profile')"><span>&#x1F464;</span>Profile</button>
 </nav>
 
 <div class="overlay" id="menuBox" onclick="if(event.target===this)this.style.display='none'"><div class="sheet">
@@ -221,7 +221,7 @@ const text=scamData?((lang==="hi"?scamData.hi:scamData.en)||scamData.hi||fallbac
 $("scamText").textContent="Scam Alert: "+text;
 }
 async function loadScam(){try{const r=await fetch("scam.json?d="+Date.now(),{cache:"no-store"});if(r.ok){scamData=await r.json();renderScam()}}catch(e){}}
-function scamInfo(){alert("âš ï¸ "+$("scamText").textContent+"\nFraud ho to 1930 par call karo ya cybercrime.gov.in par report karo.")}
+function scamInfo(){alert("\u26a0\ufe0f "+$("scamText").textContent+"\nFraud ho to 1930 par call karo ya cybercrime.gov.in par report karo.")}
 function permanentName(uid){
 const first=["Neon","Silent","Hidden","Calm","Golden","Velvet","Crimson","Amber","Misty","Brave","Quiet","Lucky","Honest","Simple","Strong","Gentle","Steady","Bright","Clever","Patient","Fearless","Kind"];
 const second=["Whisper","River","Mirror","Shadow","Compass","Echo","Orbit","Wave","Lantern","Bridge","Harbor","Meadow","Falcon","Banyan","Monsoon","Candle","Voyager","Anchor","Summit","Garden","Signal","Journey","Shield","Story"];
@@ -229,9 +229,9 @@ let h=5381;for(let i=0;i<uid.length;i++)h=((h<<5)+h+uid.charCodeAt(i))>>>0;
 return first[h%first.length]+second[Math.floor(h/97)%second.length]+(1000+Math.floor(h/131)%9000);
 }
 function avatarForName(name){
-const map={Whisper:"ðŸ¤«",River:"ðŸŒŠ",Mirror:"ðŸªž",Shadow:"ðŸŒ‘",Compass:"ðŸ§­",Echo:"ðŸ”Š",Orbit:"ðŸª",Wave:"ðŸŒŠ",Lantern:"ðŸ®",Bridge:"ðŸŒ‰",Harbor:"âš“",Meadow:"ðŸŒ¼",Falcon:"ðŸ¦…",Banyan:"ðŸŒ³",Monsoon:"ðŸŒ§ï¸",Candle:"ðŸ•¯ï¸",Voyager:"ðŸš€",Anchor:"âš“",Summit:"â›°ï¸",Garden:"ðŸŒ»",Signal:"ðŸ“¶",Journey:"ðŸ›¤ï¸",Shield:"ðŸ›¡ï¸",Story:"ðŸ“–",Saathi:"ðŸ¤"};
+const map={Whisper:"\ud83e\udd2b",River:"\ud83c\udf0a",Mirror:"\ud83e\ude9e",Shadow:"\ud83c\udf11",Compass:"\ud83e\udded",Echo:"\ud83d\udd0a",Orbit:"\ud83e\ude90",Wave:"\ud83c\udf0a",Lantern:"\ud83c\udfee",Bridge:"\ud83c\udf09",Harbor:"\u2693",Meadow:"\ud83c\udf3c",Falcon:"\ud83e\udd85",Banyan:"\ud83c\udf33",Monsoon:"\ud83c\udf27\ufe0f",Candle:"\ud83d\udd6f\ufe0f",Voyager:"\ud83d\ude80",Anchor:"\u2693",Summit:"\u26f0\ufe0f",Garden:"\ud83c\udf3b",Signal:"\ud83d\udcf6",Journey:"\ud83d\udee4\ufe0f",Shield:"\ud83d\udee1\ufe0f",Story:"\ud83d\udcd6",Saathi:"\ud83e\udd1d"};
 const colors=["#F7EDED","#ffe3ec","#e3f2fd","#e8f5e9","#fff3e0","#f3e5f5","#e0f2f1","#fff8e1"];
-let icon="ðŸ‘¤";Object.keys(map).forEach(k=>{if(String(name||"").includes(k))icon=map[k]});
+let icon="\ud83d\udc64";Object.keys(map).forEach(k=>{if(String(name||"").includes(k))icon=map[k]});
 let h=0;const t=String(name||"");for(let i=0;i<t.length;i++)h=(h*31+t.charCodeAt(i))>>>0;
 return{icon,color:colors[h%colors.length]};
 }
@@ -492,19 +492,19 @@ const learned=currentUser&&localStorage.getItem("thanked_"+currentUser.uid+"_"+s
 const avatar=(!s.anonymous&&s.userPhoto)?'<img class="av" src="'+esc(s.userPhoto)+'" alt="">':avatarImg(name,38);
 let h='<article class="card" data-story="'+esc(s.id)+'">';
 h+='<div class="head">'+avatar+'<div><div class="name">'+esc(name)+(s.anonymous===false?' <span class="badge">Own Kiya</span>':"")+'</div><div class="date">'+esc(fmtDate(s.time||s.createdAt))+'</div></div></div>';
-h+='<div class="label">'+esc(cat)+(isM?' â€¢ Mushwara Chahiye':'')+'</div><h3>'+esc(headlineOf(s))+'</h3>';
+h+='<div class="label">'+esc(cat)+(isM?' \u2022 Mushwara Chahiye':'')+'</div><h3>'+esc(headlineOf(s))+'</h3>';
 h+='<p class="muted">'+esc(isM?(lang==="hi"?"Sabha ka jawab do, ek option chuno.":"Give Sabha answer, choose one option."):(avoidOf(s)?avoidOf(s).slice(0,120):(lang==="hi"?"Jo baat pehle pata hoti to nuksaan rukta.":"What I wish I knew earlier.")))+'</p>';
-h+='<button class="read" data-action="read" data-id="'+esc(s.id)+'">'+(isM?(lang==="hi"?"Sawal padho â†’":"Read question â†’"):(lang==="hi"?"Story padho â†’":"Read story â†’"))+'</button>';
+h+='<button class="read" data-action="read" data-id="'+esc(s.id)+'">'+(isM?(lang==="hi"?"Sawal padho \u2192":"Read question \u2192"):(lang==="hi"?"Story padho \u2192":"Read story \u2192"))+'</button>';
 h+='<div class="full" id="full-'+ctx+'-'+esc(s.id)+'">';
 h+='<div class="part"><h4>'+(isM?"MUSHWARA CHAHIYE":"MISTAKE")+'</h4><p>'+esc(mistakeOf(s))+'</p></div>';
 if(!isM&&avoidOf(s))h+='<div class="part"><h4>WHAT TO AVOID</h4><p>'+esc(avoidOf(s))+'</p></div>';
 h+='</div>';
-if(isM)h+='<div class="poll-box"><div class="label">'+(lang==="hi"?"Sabha ka jawab":"Sabha answer")+' ('+fmtCount(pollTotal)+')</div><div class="poll-btns">'+pd.options.map((op,i)=>'<button class="poll-btn'+(myVote===String(i)?" done":"")+'" data-action="poll" data-choice="'+i+'" data-id="'+esc(s.id)+'">'+esc(op)+' â€¢ '+fmtCount(pd.votes[i])+(pollTotal?" ("+Math.round(pd.votes[i]*100/pollTotal)+"%)":"")+'</button>').join("")+'</div></div>';
+if(isM)h+='<div class="poll-box"><div class="label">'+(lang==="hi"?"Sabha ka jawab":"Sabha answer")+' ('+fmtCount(pollTotal)+')</div><div class="poll-btns">'+pd.options.map((op,i)=>'<button class="poll-btn'+(myVote===String(i)?" done":"")+'" data-action="poll" data-choice="'+i+'" data-id="'+esc(s.id)+'">'+esc(op)+' \u2022 '+fmtCount(pd.votes[i])+(pollTotal?" ("+Math.round(pd.votes[i]*100/pollTotal)+"%)":"")+'</button>').join("")+'</div></div>';
 h+='<div class="actions">';
-h+='<button class="act" type="button">ðŸ‘ Views '+fmtCount(views)+'</button>';
-h+='<button class="act" data-action="comment" data-ctx="'+ctx+'" data-id="'+esc(s.id)+'">ðŸ’¬ Comments '+fmtCount(comments)+'</button>';
-h+='<button class="act main'+(learned?" done":"")+'" data-action="lesson" data-id="'+esc(s.id)+'">ðŸ¤ '+(lang==="hi"?"Seekh Mil Gayi":"Lesson Learned")+' '+fmtCount(lesson)+'</button>';
-h+='<button class="act" data-action="share" data-id="'+esc(s.id)+'">â†— Share '+fmtCount(shares)+'</button>';
+h+='<button class="act" type="button">\ud83d\udc41 Views '+fmtCount(views)+'</button>';
+h+='<button class="act" data-action="comment" data-ctx="'+ctx+'" data-id="'+esc(s.id)+'">\ud83d\udcac Comments '+fmtCount(comments)+'</button>';
+h+='<button class="act main'+(learned?" done":"")+'" data-action="lesson" data-id="'+esc(s.id)+'">\ud83e\udd1d '+(lang==="hi"?"Seekh Mil Gayi":"Lesson Learned")+' '+fmtCount(lesson)+'</button>';
+h+='<button class="act" data-action="share" data-id="'+esc(s.id)+'">\u2197 Share '+fmtCount(shares)+'</button>';
 if(isMine(s))h+='<button class="act" data-action="edit" data-id="'+esc(s.id)+'">Edit</button><button class="act danger" data-action="delete" data-id="'+esc(s.id)+'">Delete</button>';
 h+='</div>';
 h+='<div class="comments" id="comments-'+ctx+'-'+esc(s.id)+'"><div class="comment-list"></div><div class="comment-row"><input type="text" maxlength="500" placeholder="'+(lang==="hi"?"Apni raay likho...":"Write your comment...")+'"><button class="send" data-action="sendComment" data-ctx="'+ctx+'" data-id="'+esc(s.id)+'">Send</button></div></div>';
@@ -690,10 +690,10 @@ const oldBase={username:base.username,uid:currentUser.uid,thanks:0,likes:0,views
 if(isM){
 const opts=pollOptionsFor(question);const seekha=encodePoll(opts,opts.map(()=>0));
 await saveStory(Object.assign({},base,{kind:"mushwara",q1:question,story:question,seekha,pollYes:0,pollNo:0}),Object.assign({},oldBase,{category:OLD_CAT[postCat]||"Dusri Galti",q1:question,story:question,seekha}));
-toast(lang==="hi"?"Mushwara post ho gaya, Sabha me jawab milega ðŸ¤":"Mushwara posted, Sabha will answer ðŸ¤");
+toast(lang==="hi"?"Mushwara post ho gaya, Sabha me jawab milega \ud83e\udd1d":"Mushwara posted, Sabha will answer \ud83e\udd1d");
 }else{
 await saveStory(Object.assign({},base,{kind:"mistake",q1:mistake,story:mistake,seekha:avoid}),Object.assign({},oldBase,{category:OLD_CAT[postCat]||"Dusri Galti",q1:mistake,story:mistake,seekha:avoid}));
-toast(lang==="hi"?"Story post ho gayi ðŸ¤":"Story posted ðŸ¤");
+toast(lang==="hi"?"Story post ho gayi \ud83e\udd1d":"Story posted \ud83e\udd1d");
 }
 }
 resetForm();sabhaCat="All";renderCats();
