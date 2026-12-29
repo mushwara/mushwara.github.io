@@ -169,5 +169,32 @@ sBtn.onclick=()=>{let done=localStorage["seekh_"+id]==1;localStorage["seekh_"+id
 </script>
 <footer>Galti Meri, Seekh Tumhari | <a href="https://mushwara.in">mushwara.in</a> | Fraud ho to 1930</footer>
 </div>
+  <script>
+(function(){
+var id="digitalarrest";
+function hideButtons(){
+document.querySelectorAll("button,a").forEach(function(el){
+var t=(el.textContent||"").replace(/\s+/g," ").trim();
+if(t.indexOf("Seekh Mil Gayi")>-1||t.indexOf("Lesson Learned")>-1||/^[^A-Za-z]*Views\s*\d+$/.test(t)){
+var p=el;
+for(var i=0;i<5&&p;i++){
+var pos="";try{pos=getComputedStyle(p).position}catch(e){}
+if(pos==="fixed"||pos==="sticky"){p.style.display="none";return}
+p=p.parentElement;
+}
+el.style.display="none";
+}
+});
+}
+hideButtons();setTimeout(hideButtons,300);setTimeout(hideButtons,1000);setTimeout(hideButtons,2500);
+try{
+var key="blogViewed_"+id;
+if(!sessionStorage.getItem(key)){
+sessionStorage.setItem(key,"1");
+fetch("https://mushwara-9ce37-default-rtdb.asia-southeast1.firebasedatabase.app/counts/blog-view-"+id+".json",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:"view",time:Date.now()}),keepalive:true}).catch(function(){});
+}
+}catch(e){}
+})();
+</script>
 </body>
 </html>
