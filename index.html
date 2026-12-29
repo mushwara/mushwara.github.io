@@ -122,9 +122,9 @@ label{font-weight:900}.head{display:flex;gap:10px;align-items:center;margin-bott
 </div></section>
 
 <section class="view" id="view-blog"><div class="sec"><h2>Mushwara Blog</h2>
-<div class="card"><div class="label">Money &amp; Scams</div><h3>OTP mangne wala bank nahi hota</h3><p class="muted">Bank kabhi OTP, PIN ya card ka pura number phone par nahi mangta. Call kaat do, khud bank ke asli number par call karo.</p><div class="actions"><button class="act" type="button">👁 Views <span id="blogViews-otp">3,248</span></button><button class="act" id="blogReact-otp" onclick="blogReact('otp')">🤝 React <span id="blogReactions-otp">486</span></button></div></div>
-<div class="card"><div class="label">Money &amp; Scams</div><h3>QR scan karke paisa milta nahi, jata hai</h3><p class="muted">Paisa lene me PIN kabhi nahi lagta. Paisa lene ke liye QR scan aur PIN, dono mat karo.</p><div class="actions"><button class="act" type="button">👁 Views <span id="blogViews-qr">2,719</span></button><button class="act" id="blogReact-qr" onclick="blogReact('qr')">🤝 React <span id="blogReactions-qr">392</span></button></div></div>
-<div class="card"><div class="label">Money &amp; Scams</div><h3>Udhar dete time 3 baat likh lo</h3><p class="muted">Kitna paisa, kab wapas, kis kaam ke liye. Sirf muh ki baat baad me badal jati hai.</p><div class="actions"><button class="act" type="button">👁 Views <span id="blogViews-udhar">1,984</span></button><button class="act" id="blogReact-udhar" onclick="blogReact('udhar')">🤝 React <span id="blogReactions-udhar">274</span></button></div></div>
+<div class="card"><div class="label">Money &amp; Scams</div><h3>OTP mangne wala bank nahi hota</h3><p class="muted">Bank kabhi OTP, PIN ya card ka pura number phone par nahi mangta. Call kaat do, khud bank ke asli number par call karo.</p><div class="actions"><button class="act" type="button">👁 Views <span id="blogViews-otp">0</span></button><button class="act" id="blogReact-otp" onclick="blogReact('otp')">🤝 React <span id="blogReactions-otp">0</span></button></div></div>
+<div class="card"><div class="label">Money &amp; Scams</div><h3>QR scan karke paisa milta nahi, jata hai</h3><p class="muted">Paisa lene me PIN kabhi nahi lagta. Paisa lene ke liye QR scan aur PIN, dono mat karo.</p><div class="actions"><button class="act" type="button">👁 Views <span id="blogViews-qr">0</span></button><button class="act" id="blogReact-qr" onclick="blogReact('qr')">🤝 React <span id="blogReactions-qr">0</span></button></div></div>
+<div class="card"><div class="label">Money &amp; Scams</div><h3>Udhar dete time 3 baat likh lo</h3><p class="muted">Kitna paisa, kab wapas, kis kaam ke liye. Sirf muh ki baat baad me badal jati hai.</p><div class="actions"><button class="act" type="button">👁 Views <span id="blogViews-udhar">0</span></button><button class="act" id="blogReact-udhar" onclick="blogReact('udhar')">🤝 React <span id="blogReactions-udhar">0</span></button></div></div>
 </div></section>
 
 <section class="view" id="view-profile">
@@ -330,6 +330,7 @@ const s=data[id]||{};if(typeof s!=="object")return;
 s.id=id;allStories.push(s);
 });
 allStories.sort((a,b)=>Number(b.time||b.createdAt||0)-Number(a.time||a.createdAt||0));
+try{const cdata=await dbGet("/comments");allStories.forEach(st=>{st.commentCount=(cdata&&cdata[st.id]&&typeof cdata[st.id]==="object")?Object.keys(cdata[st.id]).length:Number(st.commentCount||0)})}catch(e){}
 storiesLoaded=true;renderAll();renderProfile();
 }catch(e){
 storiesLoaded=true;
@@ -343,12 +344,11 @@ return first.length>110?first.slice(0,107)+"...":first;
 }
 
 function fmtCount(n){return Number(n||0).toLocaleString("en-IN")}
-function seedOf(s){let h=5381;const t=String(s.id||"")+String(s.username||"")+String(s.time||"");for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))>>>0;return h}
-function displayCounts(s){const h=seedOf(s);return{
-views:720+(h%3600)+Number(s.views||0),
-comments:6+(h%43)+Number(s.commentCount||s.commentsCount||(s.comments&&typeof s.comments==="object"?Object.keys(s.comments).length:0)),
-lesson:84+(h%620)+Number(s.thanks||s.likes||0),
-shares:11+(h%96)+Number(s.shares||s.shareCount||0)}}
+function displayCounts(s){return{
+views:Number(s.views||0),
+comments:Number(s.commentCount||s.commentsCount||(s.comments&&typeof s.comments==="object"?Object.keys(s.comments).length:0)),
+lesson:Number(s.thanks||s.likes||0),
+shares:Number(s.shares||s.shareCount||0)}}
 const isMushwaraPost=s=>s.kind==="mushwara"||s.category==="Mushwara Chahiye";
 function pollOptionsFor(text){
 const t=String(text||"").toLowerCase();const has=(...ws)=>ws.some(w=>t.includes(w));
@@ -405,7 +405,7 @@ if(prev!==null)localStorage.setItem(key,prev);else localStorage.removeItem(key);
 renderAll();toast(lang==="hi"?"Vote save nahi hua. Net check karo":"Vote could not save");
 });
 }
-const BLOG_SEED={otp:{views:3248,reactions:486},qr:{views:2719,reactions:392},udhar:{views:1984,reactions:274}};
+const BLOG_SEED={otp:{views:0,reactions:0},qr:{views:0,reactions:0},udhar:{views:0,reactions:0}};
 function blogCount(id,field){return (BLOG_SEED[id]?BLOG_SEED[id][field]:0)+Number((blogStats[id]||{})[field]||0)}
 function renderBlog(){
 Object.keys(BLOG_SEED).forEach(id=>{
