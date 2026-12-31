@@ -213,8 +213,9 @@ if(v==="profile")renderProfile();
 }
 function openMenu(){$("menuBox").style.display="flex"}
 function catGo(c){sabhaCat=c;renderCats();renderAll();go("sabha")}
+function catCount(c){return c==="All"?allStories.length:allStories.filter(s=>categoryOf(s)===c).length}
 function renderCats(){
-$("sabhaCats").innerHTML=["All"].concat(CATS).map(c=>'<button class="chip'+(sabhaCat===c?" active":"")+'" onclick="sabhaCat=\''+c.replace(/'/g,"\\'")+'\';renderCats();renderAll();countVisibleViews()">'+esc(c)+'</button>').join("");
+$("sabhaCats").innerHTML=["All"].concat(CATS).map(c=>'<button class="chip'+(sabhaCat===c?" active":"")+'" onclick="sabhaCat=\''+c.replace(/'/g,"\\'")+'\';renderCats();renderAll();countVisibleViews()">'+esc(c)+(storiesLoaded?" ("+catCount(c)+")":"")+'</button>').join("");
 $("postCats").innerHTML=CATS.map(c=>'<button class="chip'+(postCat===c?" active":"")+'" onclick="postCat=\''+c.replace(/'/g,"\\'")+'\';renderCats()">'+esc(c)+'</button>').join("");
 }
 function renderScam(){
@@ -335,7 +336,7 @@ s.id=id;allStories.push(s);
 allStories.sort((a,b)=>Number(b.time||b.createdAt||0)-Number(a.time||a.createdAt||0));
 try{const cdata=await dbGet("/comments");const cnt=k=>(cdata&&cdata[k]&&typeof cdata[k]==="object")?Object.keys(cdata[k]).length:0;allStories.forEach(st=>{st.commentCount=cnt(st.id);st.viewRecords=cnt("view-"+st.id);st.lessonRecords=cnt("lesson-"+st.id);st.shareRecords=cnt("share-"+st.id);const pv=cdata&&cdata["poll-"+st.id];if(pv&&typeof pv==="object"){const latest={};Object.values(pv).forEach(v=>{if(v&&v.uid&&String(v.text||"").startsWith("vote:")){if(!latest[v.uid]||Number(v.time||0)>Number(latest[v.uid].time||0))latest[v.uid]=v}});const pd=pollDataOf(st);const votes=pd.options.map(()=>0);Object.values(latest).forEach(v=>{const c=Number(String(v.text).slice(5));if(votes[c]!==undefined)votes[c]++});if(Object.keys(latest).length){st.seekha=encodePoll(pd.options,votes);st.pollYes=votes[0]||0;st.pollNo=votes[1]||0}}})}catch(e){}
 try{const kdata=await dbGet("/counts");const kcnt=k=>(kdata&&kdata[k]&&typeof kdata[k]==="object")?Object.keys(kdata[k]).length:0;allStories.forEach(st=>{st.viewRecords=Number(st.viewRecords||0)+kcnt("view-"+st.id);st.shareRecords=Number(st.shareRecords||0)+kcnt("share-"+st.id)})}catch(e){}
-storiesLoaded=true;renderAll();renderProfile();
+storiesLoaded=true;renderCats();renderAll();renderProfile();
 }catch(e){
 storiesLoaded=true;
 $("feed").innerHTML='<div class="empty">Stories load nahi hui. Net check karke page refresh karo.</div>';
